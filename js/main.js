@@ -1,0 +1,1718 @@
+/* ==========================================================================
+   朝陽科技大學秘書處 — 原生 JavaScript 互動模組
+   整合 Motion Library 動態行為（皆完整尊重 prefers-reduced-motion 與頁首取消動畫開關）：
+   - kj-117: Shrinking Sticky Header
+   - kj-211: Back to Top Reading Progress Ring
+   - db-tab-pill: Two-Spring Sliding Tab Indicator
+   - db-pagination-dots: Two-Edge Spring Pill & Strip Carousel（首頁橫幅）
+   - 站內即時搜尋（搭配 Bootstrap 5 Modal）
+   - 全站「取消動畫」快速切換鈕（持久化於 localStorage）
+   ========================================================================== */
+
+(() => {
+  /* ------------------------------------------------------------------------
+     0. Global Motion Preference Controller (OS + Header Toggle)
+     ------------------------------------------------------------------------ */
+  const MOTION_STORAGE_KEY = 'cyut-reduce-motion';
+  const osMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionToggleBtn = document.getElementById('motionToggleBtn');
+
+  const getStoredMotionPref = () => {
+    try {
+      return localStorage.getItem(MOTION_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  let motionReduced = (() => {
+    const stored = getStoredMotionPref();
+    if (stored === '1') return true;
+    if (stored === '0') return false;
+    return osMotionQuery.matches;
+  })();
+
+  const isMotionReduced = () => motionReduced;
+
+  const syncMotionToggleUI = () => {
+    document.documentElement.classList.toggle('reduce-motion', motionReduced);
+    document.documentElement.classList.toggle('motion-enabled', !motionReduced);
+    if (!motionToggleBtn) return;
+    const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+    motionToggleBtn.classList.toggle('is-motion-off', motionReduced);
+    motionToggleBtn.setAttribute('aria-pressed', motionReduced ? 'true' : 'false');
+    if (motionReduced) {
+      motionToggleBtn.setAttribute('title', isEn ? 'Animations disabled (click to enable)' : '已取消動畫（點擊恢復）');
+      motionToggleBtn.setAttribute('aria-label', isEn ? 'Animations disabled, click to enable animations' : '已取消動畫，點擊恢復網站動畫');
+    } else {
+      motionToggleBtn.setAttribute('title', isEn ? 'Disable animations' : '取消動畫');
+      motionToggleBtn.setAttribute('aria-label', isEn ? 'Disable website animations' : '取消網站動畫');
+    }
+  };
+
+  const setMotionReduced = (reduced, persist = true) => {
+    motionReduced = !!reduced;
+    if (persist) {
+      try {
+        localStorage.setItem(MOTION_STORAGE_KEY, motionReduced ? '1' : '0');
+      } catch {
+        // ignore storage errors
+      }
+    }
+    syncMotionToggleUI();
+    window.dispatchEvent(new CustomEvent('cyut:motionchange', { detail: { reduced: motionReduced } }));
+  };
+
+  syncMotionToggleUI();
+
+  if (motionToggleBtn) {
+    motionToggleBtn.addEventListener('click', () => {
+      setMotionReduced(!motionReduced, true);
+    });
+  }
+
+  if (osMotionQuery.addEventListener) {
+    osMotionQuery.addEventListener('change', (e) => {
+      if (getStoredMotionPref() === null) {
+        setMotionReduced(e.matches, false);
+      }
+    });
+  }
+
+  window.addEventListener('cyut:langchange', syncMotionToggleUI);
+
+  /* ------------------------------------------------------------------------
+     0b. Language Switcher Sliding Pill (Smooth Weighted Glide, Zero Bounce)
+     ------------------------------------------------------------------------ */
+  const easeOutExpoCurve = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+  document.querySelectorAll('.lang-switch-group').forEach((group) => {
+    let pill = group.querySelector('.lang-switch-pill');
+    if (!pill) {
+      pill = document.createElement('span');
+      pill.className = 'lang-switch-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      group.insertBefore(pill, group.firstChild);
+    }
+    const btns = [...group.querySelectorAll('.lang-switch-btn')];
+    if (btns.length === 0) return;
+
+    let curX = 0;
+    let curW = 0;
+    let initialized = false;
+    let langRaf = null;
+
+    const renderLangPill = (x, w) => {
+      pill.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      pill.style.width = `${Math.max(0, w).toFixed(2)}px`;
+    };
+
+    const syncLangPill = (animate = false) => {
+      const activeBtn = btns.find((b) => b.classList.contains('is-active')) || btns[0];
+      if (!activeBtn || activeBtn.offsetWidth <= 0) return;
+
+      const targetX = activeBtn.offsetLeft;
+      const targetW = activeBtn.offsetWidth;
+
+      if (langRaf) {
+        window.cancelAnimationFrame(langRaf);
+        langRaf = null;
+      }
+
+      group.classList.add('has-pill');
+
+      if (!animate || !initialized || isMotionReduced() || (Math.abs(curX - targetX) < 0.5 && Math.abs(curW - targetW) < 0.5)) {
+        curX = targetX;
+        curW = targetW;
+        initialized = true;
+        renderLangPill(curX, curW);
+        return;
+      }
+
+      const startX = curX;
+      const startW = curW;
+      const startTime = performance.now();
+      const duration = 280;
+
+      const tick = (now) => {
+        if (isMotionReduced()) {
+          curX = targetX;
+          curW = targetW;
+          renderLangPill(curX, curW);
+          langRaf = null;
+          return;
+        }
+        const rawT = Math.min(1, (now - startTime) / duration);
+        const e = easeOutExpoCurve(rawT);
+        curX = startX + (targetX - startX) * e;
+        curW = startW + (targetW - startW) * e;
+        renderLangPill(curX, curW);
+
+        if (rawT < 1) {
+          langRaf = window.requestAnimationFrame(tick);
+        } else {
+          curX = targetX;
+          curW = targetW;
+          renderLangPill(curX, curW);
+          langRaf = null;
+        }
+      };
+
+      langRaf = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('cyut:langchange', () => syncLangPill(true));
+    window.addEventListener('resize', () => syncLangPill(false));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncLangPill(false));
+    }
+    syncLangPill(false);
+  });
+
+  /* ------------------------------------------------------------------------
+     0c. Top Viewport Blue Loading Progress Bar (PJAX + Full Navigation)
+     ------------------------------------------------------------------------ */
+  const TopProgress = (() => {
+    let bar = document.getElementById('topProgressBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'top-progress-bar';
+      bar.id = 'topProgressBar';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    const NAV_PROG_KEY = 'cyut-top-progress';
+    let state = 'idle'; // 'idle' | 'trickling' | 'completing' | 'fading'
+    let value = 0;
+    let opacity = 0;
+    let rafId = null;
+    let lastTs = 0;
+    let phaseStart = 0;
+    let phaseStartVal = 0;
+
+    const paint = () => {
+      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, value)).toFixed(4)})`;
+      bar.style.opacity = Math.max(0, Math.min(1, opacity)).toFixed(3);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+
+      if (state === 'trickling') {
+        // Asymptotic trickle toward 0.86 so bar always feels alive during network fetch
+        value += (0.86 - value) * (1 - Math.exp(-3.4 * dt));
+        opacity = 1;
+        paint();
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      if (state === 'completing') {
+        const dur = isMotionReduced() ? 60 : 210;
+        const t = Math.min(1, (now - phaseStart) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        value = phaseStartVal + (1 - phaseStartVal) * eased;
+        opacity = 1;
+        paint();
+        if (t < 1) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          state = 'fading';
+          phaseStart = now;
+          rafId = window.requestAnimationFrame(tick);
+        }
+        return;
+      }
+
+      if (state === 'fading') {
+        const hold = isMotionReduced() ? 20 : 85;
+        const fadeDur = isMotionReduced() ? 80 : 240;
+        const elapsed = now - phaseStart;
+        if (elapsed < hold) {
+          opacity = 1;
+          paint();
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          const ft = Math.min(1, (elapsed - hold) / fadeDur);
+          opacity = 1 - ft;
+          paint();
+          if (ft < 1) {
+            rafId = window.requestAnimationFrame(tick);
+          } else {
+            state = 'idle';
+            value = 0;
+            opacity = 0;
+            paint();
+            rafId = null;
+          }
+        }
+        return;
+      }
+
+      rafId = null;
+    };
+
+    const start = (initial = 0.14) => {
+      const wasTrickling = state === 'trickling';
+      stopLoop();
+      state = 'trickling';
+      value = wasTrickling ? Math.max(initial, Math.min(value, 0.72)) : initial;
+      opacity = 1;
+      paint();
+      lastTs = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const done = () => {
+      stopLoop();
+      if (state === 'idle' && value <= 0) {
+        value = 0.28;
+      }
+      state = 'completing';
+      phaseStartVal = Math.max(value, 0.24);
+      phaseStart = performance.now();
+      lastTs = phaseStart;
+      opacity = 1;
+      paint();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    // Show blue progress completion on initial load or handoff from previous full-page click
+    let fromNav = false;
+    try {
+      const raw = sessionStorage.getItem(NAV_PROG_KEY);
+      if (raw) {
+        sessionStorage.removeItem(NAV_PROG_KEY);
+        if (Date.now() - Number(raw) < 6000) fromNav = true;
+      }
+    } catch {
+      fromNav = false;
+    }
+
+    value = fromNav ? 0.56 : 0.22;
+    opacity = 1;
+    paint();
+    window.requestAnimationFrame(() => {
+      done();
+    });
+
+    // Trigger blue progress bar on any non-intercepted full-page internal navigation
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.hasAttribute('download') || a.getAttribute('data-bs-toggle') === 'dropdown') return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+      try {
+        const u = new URL(a.href, window.location.href);
+        if (u.origin !== window.location.origin) return;
+        if (u.pathname === window.location.pathname && u.search === window.location.search) return;
+        sessionStorage.setItem(NAV_PROG_KEY, String(Date.now()));
+      } catch {
+        // ignore URL/storage errors
+      }
+      start(0.18);
+    });
+
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        stopLoop();
+        state = 'idle';
+        value = 0;
+        opacity = 0;
+        paint();
+      }
+    });
+
+    return { start, done };
+  })();
+
+  /* ------------------------------------------------------------------------
+     1 & 2. Unified rAF-Throttled Scroll Handler (kj-117 Header + kj-211 Ring)
+     ------------------------------------------------------------------------ */
+  const header = document.getElementById('siteHeader');
+  const bttBtn = document.getElementById('backToTopBtn');
+  const arc = bttBtn ? bttBtn.querySelector('.progress-arc') : null;
+  const radius = arc ? (parseFloat(arc.getAttribute('r')) || 26) : 26;
+  const circumference = 2 * Math.PI * radius;
+
+  if (arc) {
+    arc.style.strokeDasharray = `${circumference}`;
+    arc.style.strokeDashoffset = `${circumference}`;
+  }
+
+  let scrollTicking = false;
+  const syncScrollUI = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (header) {
+      header.classList.toggle('is-shrunk', scrollTop > 36);
+    }
+    if (bttBtn) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      bttBtn.classList.toggle('is-visible', scrollTop > 260);
+      if (arc) {
+        arc.style.strokeDashoffset = `${circumference * (1 - progress)}`;
+      }
+    }
+    scrollTicking = false;
+  };
+
+  const requestScrollSync = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(syncScrollUI);
+    }
+  };
+
+  if (header || bttBtn) {
+    window.addEventListener('scroll', requestScrollSync, { passive: true });
+    window.addEventListener('resize', requestScrollSync, { passive: true });
+    syncScrollUI();
+  }
+
+  if (bttBtn) {
+    bttBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: isMotionReduced() ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2b. Restrained Scroll Reveal via IntersectionObserver (reveal once)
+     ------------------------------------------------------------------------ */
+  const revealNodes = [...document.querySelectorAll('[data-reveal]')];
+  if (revealNodes.length > 0 && !isMotionReduced() && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.06,
+      rootMargin: '0px 0px -24px 0px'
+    });
+
+    revealNodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+
+    window.addEventListener('cyut:motionchange', (e) => {
+      if (e.detail && e.detail.reduced) {
+        revealNodes.forEach((el) => el.classList.add('is-revealed'));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. db-tab-pill: Two-Spring Sliding Pill Indicator for Tab Switchers
+     ------------------------------------------------------------------------ */
+  const initSpringTabs = (root = document) => {
+    root.querySelectorAll('[data-spring-tabs]').forEach((container) => {
+      if (container.dataset.springTabsInit === '1') return;
+      const pill = container.querySelector('.spring-tab-pill');
+      const tabs = [...container.querySelectorAll('[role="tab"]')];
+      const panelGroup = container.getAttribute('data-spring-tabs');
+      const panels = panelGroup
+        ? [...document.querySelectorAll(`[data-tab-panel="${panelGroup}"]`)]
+        : [];
+
+      if (!pill || tabs.length === 0) return;
+      container.dataset.springTabsInit = '1';
+
+      const A = { x: 0, v: 0, t: 0, k: 400, c: 30 };
+      const B = { x: 0, v: 0, t: 0, k: 400, c: 30 };
+      let cur = Math.max(0, tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'));
+      let rafId = null;
+      let lastTime = performance.now();
+
+      const tune = (s, k, c) => {
+        s.k = k;
+        s.c = isMotionReduced() ? 2 * Math.sqrt(k) : c;
+      };
+
+      const step = (s, dt) => {
+        const a = -s.k * (s.x - s.t) - s.c * s.v;
+        s.v += a * dt;
+        s.x += s.v * dt;
+      };
+
+      const renderPill = () => {
+        pill.style.transform = `translateX(${A.x.toFixed(2)}px)`;
+        pill.style.width = `${Math.max(0, B.x - A.x).toFixed(2)}px`;
+      };
+
+      const tick = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 1 / 30);
+        lastTime = now;
+        const sub = 4;
+        for (let i = 0; i < sub; i++) {
+          step(A, dt / sub);
+          step(B, dt / sub);
+        }
+        renderPill();
+        const settled =
+          Math.abs(A.x - A.t) < 0.15 && Math.abs(A.v) < 0.5 &&
+          Math.abs(B.x - B.t) < 0.15 && Math.abs(B.v) < 0.5;
+        if (!settled) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          A.x = A.t; B.x = B.t; A.v = 0; B.v = 0;
+          renderPill();
+          rafId = null;
+        }
+      };
+
+      const selectTab = (index, snap = false) => {
+        const dir = index > cur ? 1 : -1;
+        cur = index;
+        tabs.forEach((btn, i) => {
+          const active = i === index;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        const targetId = tabs[index].getAttribute('data-target-pane');
+        panels.forEach((p) => {
+          const show = p.id === targetId;
+          p.hidden = !show;
+          p.classList.toggle('d-none', !show);
+        });
+
+        const el = tabs[index];
+        A.t = el.offsetLeft;
+        B.t = el.offsetLeft + el.offsetWidth;
+
+        if (snap || isMotionReduced()) {
+          A.x = A.t; B.x = B.t; A.v = 0; B.v = 0;
+          renderPill();
+        } else {
+          if (dir > 0) {
+            tune(B, 620, 40);
+            tune(A, 170, 19);
+          } else {
+            tune(A, 620, 40);
+            tune(B, 170, 19);
+          }
+          lastTime = performance.now();
+          if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      tabs.forEach((btn, i) => {
+        btn.addEventListener('click', () => selectTab(i, false));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (i + 1) % tabs.length;
+            selectTab(next, false);
+            tabs[next].focus();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = (i - 1 + tabs.length) % tabs.length;
+            selectTab(prev, false);
+            tabs[prev].focus();
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        if (document.body.contains(container)) selectTab(cur, true);
+      });
+      selectTab(cur, true);
+    });
+  };
+
+  initSpringTabs(document);
+
+  /* ------------------------------------------------------------------------
+     3b. Top Navbar Stretchy Two-Edge Spring Underline (Active Page + Cross-Page Only)
+     ------------------------------------------------------------------------ */
+  const makeSpring = (x, k = 400, c = 30) => ({ x, v: 0, t: x, k, c });
+  const tuneSpring = (s, k, c) => {
+    s.k = k;
+    s.c = isMotionReduced() ? 2 * Math.sqrt(k) : c;
+  };
+  const stepSpring = (s, dt) => {
+    const a = -s.k * (s.x - s.t) - s.c * s.v;
+    s.v += a * dt;
+    s.x += s.v * dt;
+  };
+  const clampNum = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  const navWrap = document.getElementById('siteNavWrap');
+  const navUnderline = document.getElementById('siteNavUnderline');
+
+  if (navWrap && navUnderline) {
+    const NAV_STORE_KEY = 'cyut-nav-underline-prev';
+    const navLinks = [...navWrap.querySelectorAll('.site-nav > .nav-item > .nav-link')];
+    const activeLink = navLinks.find((el) => el.classList.contains('active')) || null;
+
+    const NL = makeSpring(0, 400, 30);
+    const NR = makeSpring(0, 400, 30);
+    let navBaseWidth = 1;
+    let navRafId = null;
+    let navLast = performance.now();
+
+    const measureNavLink = (el) => {
+      if (!el || navWrap.offsetParent === null) return null;
+      const wr = navWrap.getBoundingClientRect();
+      const lr = el.getBoundingClientRect();
+      if (lr.width <= 0) return null;
+      const inset = 12;
+      const left = Math.max(0, lr.left - wr.left + inset);
+      const right = Math.max(left + 12, lr.right - wr.left - inset);
+      return { left, right };
+    };
+
+    // Pure GPU transform (translate3d + scaleX) — zero layout reflow per frame
+    const renderNavLine = () => {
+      const w = Math.max(1, NR.x - NL.x);
+      const sx = w / navBaseWidth;
+      navUnderline.style.transform = `translate3d(${NL.x.toFixed(2)}px, 0, 0) scaleX(${sx.toFixed(4)})`;
+    };
+
+    const setNavBaseWidth = (w) => {
+      navBaseWidth = Math.max(1, w);
+      navUnderline.style.width = `${navBaseWidth.toFixed(2)}px`;
+    };
+
+    const navTick = (now) => {
+      const dt = Math.min((now - navLast) / 1000, 1 / 30);
+      navLast = now;
+
+      if (isMotionReduced()) {
+        NL.x = NL.t; NL.v = 0;
+        NR.x = NR.t; NR.v = 0;
+        renderNavLine();
+        navRafId = null;
+        return;
+      }
+
+      const sub = 4;
+      for (let i = 0; i < sub; i++) {
+        stepSpring(NL, dt / sub);
+        stepSpring(NR, dt / sub);
+      }
+      renderNavLine();
+
+      const settled =
+        Math.abs(NL.x - NL.t) < 0.15 && Math.abs(NL.v) < 0.5 &&
+        Math.abs(NR.x - NR.t) < 0.15 && Math.abs(NR.v) < 0.5;
+      if (!settled) {
+        navRafId = window.requestAnimationFrame(navTick);
+      } else {
+        NL.x = NL.t; NL.v = 0;
+        NR.x = NR.t; NR.v = 0;
+        renderNavLine();
+        navRafId = null;
+      }
+    };
+
+    const snapNavToActive = () => {
+      if (!activeLink) {
+        navUnderline.classList.remove('is-visible');
+        return;
+      }
+      const m = measureNavLink(activeLink);
+      if (!m) return;
+      setNavBaseWidth(m.right - m.left);
+      NL.x = NL.t = m.left; NL.v = 0;
+      NR.x = NR.t = m.right; NR.v = 0;
+      navUnderline.classList.add('is-visible');
+      renderNavLine();
+    };
+
+    const saveActiveNavOrigin = () => {
+      if (!activeLink) return;
+      const m = measureNavLink(activeLink);
+      if (!m) return;
+      try {
+        sessionStorage.setItem(NAV_STORE_KEY, JSON.stringify({
+          navId: activeLink.getAttribute('data-nav-id') || '',
+          left: m.left,
+          right: m.right,
+          ts: Date.now()
+        }));
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    // Initialize underline on active category; animate cross-page stretch after initial paint settles
+    const initNavLine = () => {
+      if (!activeLink) {
+        navUnderline.classList.remove('is-visible');
+        return;
+      }
+      let prev = null;
+      try {
+        const raw = sessionStorage.getItem(NAV_STORE_KEY);
+        if (raw) {
+          sessionStorage.removeItem(NAV_STORE_KEY);
+          const parsed = JSON.parse(raw);
+          if (parsed && Date.now() - parsed.ts < 4000) prev = parsed;
+        }
+      } catch {
+        prev = null;
+      }
+
+      const activeId = activeLink.getAttribute('data-nav-id') || '';
+      const targetRect = measureNavLink(activeLink);
+      if (!targetRect) return;
+
+      if (prev && !isMotionReduced() && prev.navId && prev.navId !== activeId) {
+        const prevEl = navLinks.find((l) => l.getAttribute('data-nav-id') === prev.navId);
+        const startRect = prevEl ? measureNavLink(prevEl) : { left: prev.left, right: prev.right };
+        if (startRect) {
+          setNavBaseWidth(targetRect.right - targetRect.left);
+          NL.x = startRect.left; NL.v = 0; NL.t = targetRect.left;
+          NR.x = startRect.right; NR.v = 0; NR.t = targetRect.right;
+          navUnderline.classList.add('is-visible');
+          renderNavLine();
+
+          const dir = ((targetRect.left + targetRect.right) >= (startRect.left + startRect.right)) ? 1 : -1;
+          if (dir > 0) {
+            tuneSpring(NR, 620, 34);
+            tuneSpring(NL, 140, 16);
+          } else {
+            tuneSpring(NL, 620, 34);
+            tuneSpring(NR, 140, 16);
+          }
+
+          // Wait for first paint to finish before starting rAF spring so frame 1 is silky smooth
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              navLast = performance.now();
+              navRafId = window.requestAnimationFrame(navTick);
+            });
+          });
+          return;
+        }
+      }
+      snapNavToActive();
+    };
+
+    // Save current page's active nav position before navigating anywhere internally
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || a.getAttribute('data-bs-toggle') === 'dropdown') return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+      saveActiveNavOrigin();
+    });
+
+    window.addEventListener('resize', snapNavToActive);
+    window.addEventListener('cyut:langchange', () => {
+      window.requestAnimationFrame(snapNavToActive);
+    });
+
+    initNavLine();
+  }
+
+  /* ------------------------------------------------------------------------
+     3c. Left Sidebar Persistent Black Pill (db-sidebar-collapse spring: k=380, c=28)
+         + Zero-Flicker In-Place PJAX Switch & Tactile Click Press Scale
+     ------------------------------------------------------------------------ */
+  const sidebarWrap = document.querySelector('.docs-sidebar-sticky .sidebar-nav-wrap');
+  const sidebarPill = sidebarWrap ? sidebarWrap.querySelector('.sidebar-active-pill') : null;
+
+  if (sidebarWrap && sidebarPill) {
+    const sbGroup = sidebarWrap.getAttribute('data-sidebar-group') || '';
+    const sbLinks = [...sidebarWrap.querySelectorAll('.sidebar-nav-link')];
+    const mobileSidebarLinks = [...document.querySelectorAll('.mobile-section-accordion .sidebar-nav-link')];
+    const currentRoot = document.body.getAttribute('data-root') || '';
+    const canPjax = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+    // Exact spring parameters from references/demos/db-sidebar-collapse.html: S(0, 380, 28)
+    const SB_Y = makeSpring(0, 380, 28);
+    const SB_H = makeSpring(0, 380, 28);
+    let sbActive = sbLinks.find((el) => el.classList.contains('active')) || null;
+    let pillInitialized = false;
+    let sbRafId = null;
+    let sbLastTime = performance.now();
+    let activeController = null;
+
+    const normalizePath = (href) => {
+      try {
+        const u = new URL(href, window.location.href);
+        return u.pathname;
+      } catch {
+        return href;
+      }
+    };
+
+    const isSameSectionInternalLink = (a) => {
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:')) return false;
+      try {
+        const u = new URL(a.href, window.location.href);
+        if (u.origin !== window.location.origin) return false;
+        if (/\.(pdf|doc|docx|odt|xls|xlsx|zip)$/i.test(u.pathname)) return false;
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    // Layout-based offsetTop / offsetHeight (matches db-sidebar-collapse; unaffected by :active scale)
+    const measureLink = (el) => {
+      if (!el || sidebarWrap.offsetParent === null) return null;
+      const h = el.offsetHeight;
+      if (h <= 0) return null;
+      let top = 0;
+      let node = el;
+      while (node && node !== sidebarWrap) {
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return { top, height: h };
+    };
+
+    const paintPill = () => {
+      sidebarPill.style.transform = `translate3d(0, ${SB_Y.x.toFixed(2)}px, 0)`;
+      sidebarPill.style.height = `${Math.max(0, SB_H.x).toFixed(2)}px`;
+    };
+
+    const sbTick = (now) => {
+      const dt = Math.min((now - sbLastTime) / 1000, 1 / 30);
+      sbLastTime = now;
+
+      if (isMotionReduced()) {
+        SB_Y.x = SB_Y.t; SB_Y.v = 0;
+        SB_H.x = SB_H.t; SB_H.v = 0;
+        paintPill();
+        sbRafId = null;
+        return;
+      }
+
+      const sub = 4;
+      for (let k = 0; k < sub; k++) {
+        stepSpring(SB_Y, dt / sub);
+        stepSpring(SB_H, dt / sub);
+      }
+      paintPill();
+
+      const settled =
+        Math.abs(SB_Y.x - SB_Y.t) < 0.08 && Math.abs(SB_Y.v) < 0.35 &&
+        Math.abs(SB_H.x - SB_H.t) < 0.08 && Math.abs(SB_H.v) < 0.35;
+
+      if (!settled) {
+        sbRafId = window.requestAnimationFrame(sbTick);
+      } else {
+        SB_Y.x = SB_Y.t; SB_Y.v = 0;
+        SB_H.x = SB_H.t; SB_H.v = 0;
+        paintPill();
+        sbRafId = null;
+      }
+    };
+
+    const movePillTo = (targetEl, animate = true) => {
+      if (!targetEl) return;
+      const m = measureLink(targetEl);
+      if (!m) return;
+
+      SB_Y.t = m.top;
+      SB_H.t = m.height;
+      tuneSpring(SB_Y, 380, 28);
+      tuneSpring(SB_H, 380, 28);
+
+      if (!animate || !pillInitialized || isMotionReduced()) {
+        if (sbRafId) {
+          window.cancelAnimationFrame(sbRafId);
+          sbRafId = null;
+        }
+        SB_Y.x = SB_Y.t; SB_Y.v = 0;
+        SB_H.x = SB_H.t; SB_H.v = 0;
+        pillInitialized = true;
+        paintPill();
+        sidebarWrap.classList.add('has-pill');
+        return;
+      }
+
+      sidebarWrap.classList.add('has-pill');
+      sbLastTime = performance.now();
+      if (!sbRafId) {
+        sbRafId = window.requestAnimationFrame(sbTick);
+      }
+    };
+
+    const setActiveLinkByPath = (pathname, animate = true) => {
+      const targetDesktop = sbLinks.find((l) => isSameSectionInternalLink(l) && normalizePath(l.href) === pathname) || null;
+      if (targetDesktop) {
+        sbLinks.forEach((l) => {
+          const isAct = l === targetDesktop;
+          l.classList.toggle('active', isAct);
+          if (isAct) l.setAttribute('aria-current', 'page');
+          else l.removeAttribute('aria-current');
+        });
+        sbActive = targetDesktop;
+        movePillTo(targetDesktop, animate);
+      }
+
+      mobileSidebarLinks.forEach((l) => {
+        const isAct = isSameSectionInternalLink(l) && normalizePath(l.href) === pathname;
+        l.classList.toggle('active', isAct);
+        if (isAct) l.setAttribute('aria-current', 'page');
+        else l.removeAttribute('aria-current');
+      });
+
+      // Keep desktop navbar dropdown & mobile drawer sublink active highlights in sync
+      document.querySelectorAll('.site-nav .dropdown-item, .mobile-sublinks a').forEach((item) => {
+        if (!item.getAttribute('href') || item.target === '_blank') return;
+        const match = normalizePath(item.href) === pathname;
+        item.classList.toggle('active', match);
+      });
+    };
+
+    const pjaxNavigate = async (targetUrl, { push = true, animatePill = true } = {}) => {
+      const targetPath = normalizePath(targetUrl);
+      const currentPath = normalizePath(window.location.href);
+      if (targetPath === currentPath) {
+        if (window.scrollY > 40) {
+          window.scrollTo({ top: 0, behavior: isMotionReduced() ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      // Immediately glide the persistent sidebar pill & start top blue progress bar
+      setActiveLinkByPath(targetPath, animatePill);
+      TopProgress.start(0.16);
+
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+      const controller = activeController;
+
+      try {
+        const res = await fetch(targetUrl, { signal: controller.signal, credentials: 'same-origin' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const htmlText = await res.text();
+        if (controller.signal.aborted) return;
+
+        const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+        const nextRoot = doc.body ? (doc.body.getAttribute('data-root') || '') : '';
+        const nextSidebarWrap = doc.querySelector('.docs-sidebar-sticky .sidebar-nav-wrap');
+        const nextGroup = nextSidebarWrap ? (nextSidebarWrap.getAttribute('data-sidebar-group') || '') : '';
+
+        const curHeaderBand = document.querySelector('#main-content .page-header-band');
+        const nextHeaderBand = doc.querySelector('#main-content .page-header-band');
+        const curMainCol = document.querySelector('#main-content .col-12.col-lg-9');
+        const nextMainCol = doc.querySelector('#main-content .col-12.col-lg-9');
+
+        // Fall back to standard navigation if page crosses into a different section/depth
+        if (nextRoot !== currentRoot || nextGroup !== sbGroup || !curHeaderBand || !nextHeaderBand || !curMainCol || !nextMainCol) {
+          window.location.href = targetUrl;
+          return;
+        }
+
+        curHeaderBand.innerHTML = nextHeaderBand.innerHTML;
+        curMainCol.innerHTML = nextMainCol.innerHTML;
+
+        // Reveal any [data-reveal] blocks immediately & initialize dynamic widgets (e.g. spring tabs)
+        curMainCol.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-revealed'));
+        initSpringTabs(curMainCol);
+
+        // Gentle opacity settle on swapped right column (never touches left sidebar!)
+        if (!isMotionReduced()) {
+          curMainCol.classList.remove('pjax-content-enter');
+          void curMainCol.offsetWidth;
+          curMainCol.classList.add('pjax-content-enter');
+        }
+
+        const newTitle = doc.title || document.title;
+        document.title = newTitle;
+        if (window.CYUT_I18N) {
+          if (typeof window.CYUT_I18N.setOriginalTitle === 'function') {
+            window.CYUT_I18N.setOriginalTitle(newTitle);
+          }
+          if (window.CYUT_I18N.getLang() === 'en' && typeof window.CYUT_I18N.reapply === 'function') {
+            window.CYUT_I18N.reapply();
+          }
+        }
+
+        if (push) {
+          window.history.pushState({ sidebarPjax: true, url: targetUrl }, '', targetUrl);
+        }
+
+        // Collapse mobile section accordion if open
+        const mobileCollapse = document.getElementById('mobileSectionCollapse');
+        if (mobileCollapse && mobileCollapse.classList.contains('show') && window.bootstrap) {
+          const inst = window.bootstrap.Collapse.getInstance(mobileCollapse);
+          if (inst) inst.hide();
+        }
+
+        if (window.scrollY > 120) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        requestScrollSync();
+        TopProgress.done();
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        console.warn('[sidebar-pjax] falling back to full navigation:', err);
+        window.location.href = targetUrl;
+      }
+    };
+
+    // Tactile click press scale + zero-flicker PJAX bind on desktop & mobile sidebar links
+    const bindSidebarLinks = (links) => {
+      links.forEach((link) => {
+        link.addEventListener('pointerdown', () => {
+          if (!isMotionReduced()) link.classList.add('is-pressing');
+        });
+        const clearPress = () => link.classList.remove('is-pressing');
+        link.addEventListener('pointerup', clearPress);
+        link.addEventListener('pointerleave', clearPress);
+        link.addEventListener('pointercancel', clearPress);
+
+        link.addEventListener('click', (e) => {
+          if (!canPjax || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (!isSameSectionInternalLink(link)) return;
+          e.preventDefault();
+          pjaxNavigate(link.href, { push: true, animatePill: true });
+        });
+      });
+    };
+
+    bindSidebarLinks(sbLinks);
+    bindSidebarLinks(mobileSidebarLinks);
+
+    // Also allow header dropdown items & in-page buttons pointing to a sibling in the same sidebar group to glide seamlessly
+    const siblingPaths = new Set(sbLinks.filter(isSameSectionInternalLink).map((l) => normalizePath(l.href)));
+    document.addEventListener('click', (e) => {
+      if (!canPjax || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const a = e.target && e.target.closest('.site-nav .dropdown-item[href], #main-content .col-12.col-lg-9 a[href]');
+      if (!a || !isSameSectionInternalLink(a)) return;
+      if (!siblingPaths.has(normalizePath(a.href))) return;
+      e.preventDefault();
+      // Close open Bootstrap dropdown cleanly
+      const ddToggle = a.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]');
+      if (ddToggle && window.bootstrap) {
+        const dd = window.bootstrap.Dropdown.getInstance(ddToggle);
+        if (dd) dd.hide();
+      }
+      pjaxNavigate(a.href, { push: true, animatePill: true });
+    });
+
+    // Browser Back / Forward support
+    window.addEventListener('popstate', () => {
+      const targetPath = normalizePath(window.location.href);
+      if (siblingPaths.has(targetPath)) {
+        pjaxNavigate(window.location.href, { push: false, animatePill: true });
+      } else {
+        window.location.reload();
+      }
+    });
+
+    // Keep persistent pill pixel-locked across viewport resizes, font load & language switches
+    const resyncPill = () => {
+      if (sbActive) movePillTo(sbActive, false);
+    };
+    window.addEventListener('resize', resyncPill);
+    window.addEventListener('cyut:langchange', () => window.requestAnimationFrame(resyncPill));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(resyncPill);
+    }
+
+    // Synchronous initial snap: zero flash, zero handoff
+    if (sbActive) movePillTo(sbActive, false);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Homepage Pagination Dots Spring Carousel (db-pagination-dots physics)
+        + Direct In-Place Spring Zoom (lifts & enlarges the real carousel itself)
+     ------------------------------------------------------------------------ */
+  const heroPagerSlot = document.getElementById('heroPagerSlot');
+  const heroZoomBackdrop = document.getElementById('heroZoomBackdrop');
+  const heroPager = document.getElementById('heroPager');
+  const heroPagerView = document.getElementById('heroPagerView');
+  const heroStrip = document.getElementById('heroPagerStrip');
+  const heroDotsWrap = document.getElementById('heroPagerDots');
+  const heroActPill = document.getElementById('heroPagerAct');
+
+  if (heroPager && heroPagerView && heroStrip && heroDotsWrap && heroActPill) {
+    const inspectBtn = document.getElementById('heroInspectBtn');
+    const inspectLabel = inspectBtn ? inspectBtn.querySelector('.hero-inspect-label') : null;
+    const dotsRow = heroPager.querySelector('.hero-pager-dots-row');
+    const slides = [...heroStrip.querySelectorAll('.hero-pager-slide')];
+    const btns = [...heroDotsWrap.querySelectorAll('.hero-pager-dot')];
+    const total = slides.length;
+
+    // Pre-decode all display-sized banner images eagerly to eliminate slide hitching
+    slides.forEach((sl) => {
+      const img = sl.querySelector('img');
+      if (img && typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+
+    const AUTOPLAY_SEC = 5.5;
+    const USER_PAUSE_SEC = 10;
+
+    // Weighted glide tuned for full-width panoramic banner + stretchy two-edge pill
+    const P = makeSpring(0, 120, 20);
+    const A = makeSpring(0, 400, 30);
+    const B = makeSpring(0, 400, 30);
+
+    // Direct in-place spring zoom state ('closed' | 'open' | 'closing')
+    let zoomState = 'closed';
+    const Z = makeSpring(0, 260, 26);
+    const O = makeSpring(0, 320, 34);
+    let flipDx = 0;
+    let flipDy = 0;
+    let flipStartScale = 0.85;
+    let origGap = 16;
+    let zoomedGap = 24;
+    let zoomedViewH = 0;
+    let zoomedCenterY = 0;
+    let zoomedDotsTop = 0;
+    let capturedOrigViewRect = null;
+    let capturedOrigDotsRect = null;
+    let zoomRafId = null;
+    let zoomLast = performance.now();
+
+    let cur = 0;
+    let clock = 0;
+    let userUntil = 0;
+    let autoTimer = AUTOPLAY_SEC;
+    let ready = false;
+    let isHovered = false;
+    let lastTime = performance.now();
+
+    const syncDotsAria = (idx) => {
+      btns.forEach((b, k) => {
+        b.setAttribute('aria-selected', k === idx ? 'true' : 'false');
+        b.setAttribute('tabindex', k === idx ? '0' : '-1');
+      });
+    };
+
+    const syncInspectBtnLabel = () => {
+      if (!inspectBtn || !inspectLabel) return;
+      const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+      const zoomed = zoomState === 'open';
+      inspectBtn.setAttribute('aria-expanded', zoomed ? 'true' : 'false');
+      inspectBtn.setAttribute('aria-label', zoomed
+        ? (isEn ? 'Collapse banner view' : '收起放大橫幅')
+        : (isEn ? 'Expand banner view' : '放大檢視此橫幅'));
+      inspectLabel.textContent = zoomed
+        ? (isEn ? 'Collapse' : '收起')
+        : (isEn ? 'Inspect' : '檢視');
+    };
+
+    // Percentage offset ensures zero 1-frame jump when #heroPagerView switches width between normal & zoomed
+    const renderPager = (settled = false) => {
+      const pct = settled ? -(cur * 100) : -(P.x * 100);
+      heroStrip.style.transform = `translate3d(${pct.toFixed(4)}%, 0, 0)`;
+      heroActPill.style.transform = `translate3d(${A.x.toFixed(2)}px, 0, 0)`;
+      heroActPill.style.width = `${Math.max(8, B.x - A.x).toFixed(2)}px`;
+    };
+
+    const go = (i, snap = false) => {
+      const targetIdx = ((i % total) + total) % total;
+      const dir = targetIdx >= cur ? 1 : -1;
+      cur = targetIdx;
+      syncDotsAria(cur);
+
+      P.t = cur;
+      const b = btns[cur];
+      if (b) {
+        const w = 20;
+        const center = b.offsetLeft + b.offsetWidth / 2;
+        A.t = center - w / 2;
+        B.t = center + w / 2;
+      }
+
+      if (snap || isMotionReduced()) {
+        P.x = P.t; P.v = 0;
+        A.x = A.t; A.v = 0;
+        B.x = B.t; B.v = 0;
+        renderPager(true);
+      } else {
+        tuneSpring(P, 120, 20);
+        if (dir > 0) {
+          tuneSpring(B, 460, 32);
+          tuneSpring(A, 130, 17);
+        } else {
+          tuneSpring(A, 460, 32);
+          tuneSpring(B, 130, 17);
+        }
+      }
+    };
+
+    const userGo = (i) => {
+      userUntil = clock + USER_PAUSE_SEC;
+      autoTimer = AUTOPLAY_SEC;
+      go(i, false);
+    };
+
+    const computeZoomMetrics = (useSlotFallback = false) => {
+      const prevTransform = heroPagerView.style.transform;
+      const prevDotsTransform = dotsRow ? dotsRow.style.transform : '';
+      heroPagerView.style.transform = 'none';
+      if (dotsRow) dotsRow.style.transform = 'none';
+      const zoomedRect = heroPagerView.getBoundingClientRect();
+      const dotsRect = dotsRow ? dotsRow.getBoundingClientRect() : null;
+      heroPagerView.style.transform = prevTransform;
+      if (dotsRow) dotsRow.style.transform = prevDotsTransform;
+
+      if (zoomedRect.width <= 0) return;
+
+      let origW, origH, origCenterX, origCenterY, origBottom, origDTop;
+      if (!useSlotFallback && capturedOrigViewRect && capturedOrigViewRect.width > 0) {
+        origW = capturedOrigViewRect.width;
+        origH = capturedOrigViewRect.height;
+        origCenterX = capturedOrigViewRect.left + origW / 2;
+        origCenterY = capturedOrigViewRect.top + origH / 2;
+        origBottom = capturedOrigViewRect.bottom;
+        origDTop = capturedOrigDotsRect ? capturedOrigDotsRect.top : origBottom + 16;
+      } else if (heroPagerSlot) {
+        const sr = heroPagerSlot.getBoundingClientRect();
+        origW = sr.width;
+        origH = sr.width * (2330 / 6460);
+        origCenterX = sr.left + origW / 2;
+        origCenterY = sr.top + origH / 2;
+        origBottom = sr.top + origH;
+        origDTop = origBottom + 16;
+      } else {
+        return;
+      }
+
+      zoomedCenterY = zoomedRect.top + zoomedRect.height / 2;
+      zoomedViewH = zoomedRect.height;
+      zoomedDotsTop = dotsRect ? dotsRect.top : zoomedRect.bottom + 24;
+      origGap = origDTop - origBottom;
+      zoomedGap = zoomedDotsTop - zoomedRect.bottom;
+
+      const zoomCenterX = zoomedRect.left + zoomedRect.width / 2;
+      flipDx = origCenterX - zoomCenterX;
+      flipDy = origCenterY - zoomedCenterY;
+      flipStartScale = clampNum(origW / zoomedRect.width, 0.25, 1);
+      heroPager.style.setProperty('--orig-view-w', `${origW.toFixed(2)}px`);
+    };
+
+    const renderZoomFrame = () => {
+      const p = Z.x;
+      const o = clampNum(O.x, 0, 1);
+      const tx = flipDx * (1 - p);
+      const ty = flipDy * (1 - p);
+      const sc = Math.max(0.2, flipStartScale + (1 - flipStartScale) * p);
+      const invScale = 1 / sc;
+
+      heroPagerView.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+      heroPager.style.setProperty('--zoom-inv-scale', invScale.toFixed(4));
+
+      // Promptly fade backdrop blur/dimming and image outer shadow in sync with collapse (zero lingering haze)
+      const visualO = zoomState === 'closing' ? clampNum((o - 0.04) / 0.96, 0, 1) : o;
+      heroPager.style.setProperty('--zoom-shadow-o', visualO.toFixed(3));
+      if (heroZoomBackdrop) {
+        heroZoomBackdrop.style.opacity = visualO.toFixed(3);
+        heroZoomBackdrop.style.setProperty('--backdrop-o', visualO.toFixed(3));
+        if (zoomState === 'closing' && visualO <= 0.005) {
+          heroZoomBackdrop.classList.remove('is-active');
+        }
+      }
+
+      // Continuous caption & soft bottom-left vignette visibility (counter-scaled in place: zero shift/jump)
+      const captionVis = zoomState === 'closing'
+        ? clampNum(1 - visualO * 1.25, 0, 1)
+        : clampNum(1 - visualO * 1.85, 0, 1);
+      heroPager.style.setProperty('--caption-vis', captionVis.toFixed(3));
+
+      // Anchor dots row smoothly below live transformed bottom edge using monotonic gap interpolation (zero jitter)
+      if (dotsRow && zoomedViewH > 0) {
+        const liveBottom = zoomedCenterY + ty + (zoomedViewH * sc) / 2;
+        const gap = origGap + (zoomedGap - origGap) * o;
+        const dotsDy = (liveBottom + gap) - zoomedDotsTop;
+        dotsRow.style.transform = `translate3d(0, ${dotsDy.toFixed(2)}px, 0)`;
+      }
+    };
+
+    const finalizeZoomClose = () => {
+      zoomState = 'closed';
+      if (zoomRafId) {
+        window.cancelAnimationFrame(zoomRafId);
+        zoomRafId = null;
+      }
+      Z.x = Z.t = Z.v = 0;
+      O.x = O.t = O.v = 0;
+
+      heroPager.classList.remove('is-zoomed', 'is-zoom-open', 'is-btn-near');
+      heroPager.style.removeProperty('--caption-vis');
+      heroPager.style.removeProperty('--zoom-shadow-o');
+      heroPager.style.removeProperty('--zoom-inv-scale');
+      heroPager.style.removeProperty('--orig-view-w');
+      heroPagerView.style.transform = '';
+      if (dotsRow) dotsRow.style.transform = '';
+      if (heroPagerSlot) heroPagerSlot.style.height = '';
+      if (heroZoomBackdrop) {
+        heroZoomBackdrop.style.opacity = '0';
+        heroZoomBackdrop.style.removeProperty('--backdrop-o');
+        heroZoomBackdrop.classList.remove('is-active', 'is-interactive');
+      }
+
+      capturedOrigViewRect = null;
+      capturedOrigDotsRect = null;
+      syncInspectBtnLabel();
+      if (inspectBtn) inspectBtn.focus({ preventScroll: true });
+    };
+
+    const zoomLoop = (now) => {
+      const dt = Math.min((now - zoomLast) / 1000, 1 / 30);
+      zoomLast = now;
+
+      if (isMotionReduced()) {
+        if (zoomState === 'open') {
+          Z.x = Z.t = 1; Z.v = 0;
+          O.x = O.t = 1; O.v = 0;
+          heroPagerView.style.transform = 'none';
+          if (dotsRow) dotsRow.style.transform = '';
+          heroPager.style.setProperty('--caption-vis', '0');
+          heroPager.style.setProperty('--zoom-shadow-o', '1');
+          heroPager.style.setProperty('--zoom-inv-scale', '1');
+          if (heroZoomBackdrop) {
+            heroZoomBackdrop.style.opacity = '1';
+            heroZoomBackdrop.style.setProperty('--backdrop-o', '1');
+          }
+          zoomRafId = null;
+        } else {
+          finalizeZoomClose();
+        }
+        return;
+      }
+
+      const sub = 4;
+      for (let k = 0; k < sub; k++) {
+        stepSpring(Z, dt / sub);
+        stepSpring(O, dt / sub);
+      }
+      renderZoomFrame();
+
+      const zSettled = Math.abs(Z.x - Z.t) < 0.0015 && Math.abs(Z.v) < 0.012;
+      const oSettled = Math.abs(O.x - O.t) < 0.003 && Math.abs(O.v) < 0.015;
+
+      if (zoomState === 'closing' && zSettled && oSettled) {
+        finalizeZoomClose();
+        return;
+      }
+
+      if (zoomState === 'open' && zSettled && oSettled) {
+        Z.x = 1; Z.v = 0;
+        O.x = 1; O.v = 0;
+        heroPagerView.style.transform = 'none';
+        if (dotsRow) dotsRow.style.transform = '';
+        heroPager.style.setProperty('--caption-vis', '0');
+        heroPager.style.setProperty('--zoom-shadow-o', '1');
+        heroPager.style.setProperty('--zoom-inv-scale', '1');
+        if (heroZoomBackdrop) {
+          heroZoomBackdrop.style.opacity = '1';
+          heroZoomBackdrop.style.setProperty('--backdrop-o', '1');
+        }
+        zoomRafId = null;
+        return;
+      }
+
+      zoomRafId = window.requestAnimationFrame(zoomLoop);
+    };
+
+    const startZoomLoop = () => {
+      zoomLast = performance.now();
+      if (!zoomRafId) zoomRafId = window.requestAnimationFrame(zoomLoop);
+    };
+
+    const openHeroZoom = () => {
+      if (zoomState === 'open') return;
+      const wasClosed = zoomState === 'closed';
+
+      if (wasClosed) {
+        // Measure exact on-page boxes BEFORE lifting carousel (and never toggle html overflow so page never shakes!)
+        capturedOrigViewRect = heroPagerView.getBoundingClientRect();
+        capturedOrigDotsRect = dotsRow ? dotsRow.getBoundingClientRect() : null;
+        if (heroPagerSlot) heroPagerSlot.style.height = `${heroPagerSlot.offsetHeight}px`;
+
+        if (heroZoomBackdrop) heroZoomBackdrop.classList.add('is-active', 'is-interactive');
+        heroPager.classList.remove('is-btn-near');
+        heroPager.classList.add('is-zoomed', 'is-zoom-open');
+
+        computeZoomMetrics(false);
+
+        Z.x = 0; Z.v = 0;
+        O.x = 0; O.v = 0;
+      } else {
+        heroPager.classList.add('is-zoom-open');
+        if (heroZoomBackdrop) heroZoomBackdrop.classList.add('is-active', 'is-interactive');
+      }
+
+      zoomState = 'open';
+      syncInspectBtnLabel();
+
+      if (isMotionReduced()) {
+        Z.x = Z.t = 1; Z.v = 0;
+        O.x = O.t = 1; O.v = 0;
+        heroPagerView.style.transform = 'none';
+        if (dotsRow) dotsRow.style.transform = '';
+        heroPager.style.setProperty('--caption-vis', '0');
+        heroPager.style.setProperty('--zoom-shadow-o', '1');
+        heroPager.style.setProperty('--zoom-inv-scale', '1');
+        if (heroZoomBackdrop) {
+          heroZoomBackdrop.style.opacity = '1';
+          heroZoomBackdrop.style.setProperty('--backdrop-o', '1');
+        }
+      } else {
+        // Smooth, well-damped tactile spring bloom (gentle settle, zero multi-cycle wobble)
+        tuneSpring(Z, 260, 26);
+        tuneSpring(O, 340, 36);
+        Z.t = 1;
+        O.t = 1;
+        renderZoomFrame();
+        startZoomLoop();
+      }
+    };
+
+    const closeHeroZoom = () => {
+      if (zoomState !== 'open') return;
+      zoomState = 'closing';
+      // Remove .is-zoom-open IMMEDIATELY so dots & active pill transition back to original dark ink in sync with backdrop fade
+      heroPager.classList.remove('is-zoom-open', 'is-btn-near');
+      syncInspectBtnLabel();
+      if (heroZoomBackdrop) heroZoomBackdrop.classList.remove('is-interactive');
+
+      if (isMotionReduced()) {
+        finalizeZoomClose();
+        return;
+      }
+
+      computeZoomMetrics(!capturedOrigViewRect);
+      // Fast, critically damped backdrop & shadow fade-out so dark vignette disappears promptly on collapse
+      tuneSpring(Z, 340, 34);
+      tuneSpring(O, 680, 52);
+      Z.t = 0;
+      O.t = 0;
+      renderZoomFrame();
+      startZoomLoop();
+    };
+
+    // Block background scroll cleanly while zoomed WITHOUT mutating html overflow/scrollbar (zero page shake!)
+    document.addEventListener('wheel', (e) => {
+      if (zoomState !== 'closed') e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('touchmove', (e) => {
+      if (zoomState !== 'closed') e.preventDefault();
+    }, { passive: false });
+
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => userGo(i));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (cur + 1) % total;
+          userGo(next);
+          btns[next].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (cur - 1 + total) % total;
+          userGo(prev);
+          btns[prev].focus();
+        }
+      });
+    });
+
+    if (inspectBtn) {
+      inspectBtn.addEventListener('click', () => {
+        if (zoomState === 'open') {
+          closeHeroZoom();
+        } else {
+          openHeroZoom();
+        }
+      });
+    }
+
+    // Reveal collapse button only when pointer approaches bottom-right corner while zoomed
+    heroPagerView.addEventListener('pointermove', (e) => {
+      if (zoomState !== 'open') return;
+      const r = heroPagerView.getBoundingClientRect();
+      const nearRight = (r.right - e.clientX) <= 190;
+      const nearBottom = (r.bottom - e.clientY) <= 120;
+      heroPager.classList.toggle('is-btn-near', nearRight && nearBottom);
+    });
+
+    heroPagerView.addEventListener('pointerleave', () => {
+      if (zoomState === 'open') heroPager.classList.remove('is-btn-near');
+    });
+
+    if (heroZoomBackdrop) {
+      heroZoomBackdrop.addEventListener('click', closeHeroZoom);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (zoomState === 'closed') return;
+      if (e.key === 'Escape' && zoomState === 'open') {
+        e.preventDefault();
+        closeHeroZoom();
+      } else if (e.key === 'ArrowRight' && zoomState === 'open') {
+        e.preventDefault();
+        userGo((cur + 1) % total);
+      } else if (e.key === 'ArrowLeft' && zoomState === 'open') {
+        e.preventDefault();
+        userGo((cur - 1 + total) % total);
+      } else if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+      }
+    });
+
+    heroPager.addEventListener('mouseenter', () => { isHovered = true; });
+    heroPager.addEventListener('mouseleave', () => { isHovered = false; });
+
+    window.addEventListener('resize', () => {
+      if (ready) go(cur, true);
+      if (zoomState !== 'closed') {
+        capturedOrigViewRect = null;
+        capturedOrigDotsRect = null;
+        computeZoomMetrics(true);
+      }
+    });
+
+    window.addEventListener('cyut:langchange', syncInspectBtnLabel);
+
+    window.addEventListener('cyut:motionchange', () => {
+      if (isMotionReduced()) {
+        go(cur, true);
+        if (zoomState === 'open') {
+          Z.x = Z.t = 1; Z.v = 0;
+          O.x = O.t = 1; O.v = 0;
+          heroPagerView.style.transform = 'none';
+          if (dotsRow) dotsRow.style.transform = '';
+          heroPager.style.setProperty('--caption-vis', '0');
+          heroPager.style.setProperty('--zoom-shadow-o', '1');
+          heroPager.style.setProperty('--zoom-inv-scale', '1');
+          if (heroZoomBackdrop) {
+            heroZoomBackdrop.style.opacity = '1';
+            heroZoomBackdrop.style.setProperty('--backdrop-o', '1');
+          }
+        } else if (zoomState === 'closing') {
+          finalizeZoomClose();
+        }
+      } else {
+        autoTimer = AUTOPLAY_SEC;
+      }
+    });
+
+    const loop = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 1 / 30);
+      lastTime = now;
+
+      if (!ready && btns[0] && btns[0].offsetWidth > 0) {
+        go(0, true);
+        ready = true;
+      }
+
+      if (ready) {
+        clock += dt;
+
+        // Keep auto-switching slides even when visual animations are disabled (snaps cleanly without spring glide)
+        if (!isHovered && zoomState === 'closed' && !document.querySelector('.modal.show')) {
+          if (clock >= userUntil) {
+            autoTimer -= dt;
+            if (autoTimer <= 0) {
+              autoTimer = AUTOPLAY_SEC;
+              go((cur + 1) % total, false);
+            }
+          }
+        }
+
+        if (!isMotionReduced()) {
+          const isSettled =
+            Math.abs(P.x - P.t) < 0.0004 && Math.abs(P.v) < 0.001 &&
+            Math.abs(A.x - A.t) < 0.08 && Math.abs(A.v) < 0.4 &&
+            Math.abs(B.x - B.t) < 0.08 && Math.abs(B.v) < 0.4;
+
+          if (!isSettled) {
+            const sub = 4;
+            for (let k = 0; k < sub; k++) {
+              stepSpring(P, dt / sub);
+              stepSpring(A, dt / sub);
+              stepSpring(B, dt / sub);
+            }
+            renderPager(false);
+          } else if (P.x !== P.t || A.x !== A.t || B.x !== B.t) {
+            P.x = P.t; P.v = 0;
+            A.x = A.t; A.v = 0;
+            B.x = B.t; B.v = 0;
+            renderPager(true);
+          }
+        }
+      }
+
+      window.requestAnimationFrame(loop);
+    };
+
+    syncDotsAria(0);
+    window.requestAnimationFrame(loop);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Site-Wide Live Search (Modal + Footer Search Form)
+     ------------------------------------------------------------------------ */
+  const searchModalEl = document.getElementById('siteSearchModal');
+  const searchInput = document.getElementById('siteSearchInput');
+  const searchResults = document.getElementById('siteSearchResults');
+  const searchCount = document.getElementById('siteSearchCount');
+  const rootPrefix = document.body.getAttribute('data-root') || '';
+
+  const renderSearchResults = (query) => {
+    if (!searchResults || !Array.isArray(window.CYUT_SEARCH_INDEX)) return;
+    const q = (query || '').trim().toLowerCase();
+    const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+    const tr = (s) => (window.CYUT_I18N ? window.CYUT_I18N.translate(s) : s);
+    const items = q
+      ? window.CYUT_SEARCH_INDEX.filter((item) => {
+          const hay = `${item.title} ${tr(item.title)} ${item.section} ${tr(item.section)} ${item.keywords || ''}`.toLowerCase();
+          return q.split(/\s+/).every(tok => hay.includes(tok));
+        })
+      : window.CYUT_SEARCH_INDEX.slice(0, 12);
+
+    if (searchCount) {
+      searchCount.textContent = q
+        ? (isEn ? `Found ${items.length} results for "${query.trim()}"` : `找到 ${items.length} 筆符合「${query.trim()}」的結果`)
+        : (isEn ? `${window.CYUT_SEARCH_INDEX.length} indexed items (type keywords to filter)` : `全站共收錄 ${window.CYUT_SEARCH_INDEX.length} 個公開項目（輸入關鍵字即時篩選）`);
+    }
+
+    if (items.length === 0) {
+      const safeQ = query.trim().replace(/[<>&"]/g, '');
+      const suggestions = isEn
+        ? ['Regulations', 'Seal', 'Gender Equity', 'Document Format', 'Meetings', 'Secretary General']
+        : ['法規', '用印', '性平', '文書格式', '會議', '廖經芳'];
+      const chipsHtml = suggestions
+        .map((kw) => `<button type="button" class="search-chip-btn" data-search-suggest="${kw}">${kw}</button>`)
+        .join('');
+      searchResults.innerHTML = `
+        <li class="search-empty-state">
+          <div class="search-empty-title">${isEn ? `No results for "${safeQ}"` : `查無符合「${safeQ}」的站內項目`}</div>
+          <div class="search-empty-hint">${isEn ? 'Try one of these common topics instead:' : '可點擊下方常用關鍵字快速篩選：'}</div>
+          <div class="search-suggest-chips">${chipsHtml}</div>
+        </li>`;
+      return;
+    }
+
+    searchResults.innerHTML = items.slice(0, 28).map((item) => {
+      const href = item.external ? item.url : `${rootPrefix}${item.url}`;
+      const targetAttr = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+      const badge = item.badge
+        ? `<span class="format-chip ${item.badge === 'PDF' ? 'format-chip-pdf' : ''}">${item.badge}</span>`
+        : '';
+      return `
+        <li class="editorial-list-item">
+          <a class="editorial-row-link" href="${href}"${targetAttr}>
+            <div class="editorial-row-main">
+              <div class="editorial-row-title">${tr(item.title)}</div>
+              <div class="editorial-row-meta">
+                <span>${tr(item.section)}</span>
+                ${badge}
+              </div>
+            </div>
+            <span class="editorial-row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      `;
+    }).join('');
+  };
+
+  if (searchModalEl && searchInput) {
+    searchModalEl.addEventListener('shown.bs.modal', () => {
+      searchInput.focus();
+      renderSearchResults(searchInput.value);
+    });
+    searchInput.addEventListener('input', () => renderSearchResults(searchInput.value));
+    if (searchResults) {
+      searchResults.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-search-suggest]');
+        if (!chip) return;
+        searchInput.value = chip.getAttribute('data-search-suggest') || '';
+        renderSearchResults(searchInput.value);
+        searchInput.focus();
+      });
+    }
+  }
+
+  // Lock root scroll & prevent layout jitter when any Bootstrap modal opens/closes
+  const clearModalPaddingJitter = (modalEl) => {
+    document.body.style.paddingRight = '';
+    if (modalEl) modalEl.style.paddingRight = '';
+  };
+
+  document.addEventListener('show.bs.modal', (e) => {
+    document.documentElement.classList.add('modal-scroll-lock');
+    window.requestAnimationFrame(() => clearModalPaddingJitter(e.target));
+  });
+
+  document.addEventListener('shown.bs.modal', (e) => {
+    clearModalPaddingJitter(e.target);
+  });
+
+  document.addEventListener('hidden.bs.modal', () => {
+    if (!document.querySelector('.modal.show')) {
+      document.documentElement.classList.remove('modal-scroll-lock');
+    }
+    clearModalPaddingJitter();
+  });
+
+  // Prevent wheel & touch scroll from leaking to background anywhere while modal is open
+  const canScrollWithinModal = (target, deltaY) => {
+    const scrollable = target && target.closest('.search-result-list');
+    if (!scrollable) return false;
+    const { scrollTop, scrollHeight, clientHeight } = scrollable;
+    if (scrollHeight <= clientHeight) return false;
+    if (deltaY < 0 && scrollTop <= 0) return false;
+    if (deltaY > 0 && scrollTop + clientHeight >= scrollHeight - 1) return false;
+    return true;
+  };
+
+  document.addEventListener('wheel', (e) => {
+    if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
+    if (!canScrollWithinModal(e.target, e.deltaY)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  let modalTouchStartY = 0;
+  document.addEventListener('touchstart', (e) => {
+    if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
+    if (e.touches.length === 1) modalTouchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (!document.documentElement.classList.contains('modal-scroll-lock')) return;
+    if (e.touches.length !== 1) return;
+    const deltaY = modalTouchStartY - e.touches[0].clientY;
+    if (!canScrollWithinModal(e.target, deltaY)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Keyboard shortcut "/" or Cmd/Ctrl+K opens site search when not typing in an input
+  document.addEventListener('keydown', (e) => {
+    if (!searchModalEl || !window.bootstrap) return;
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    const isInput = tag === 'input' || tag === 'textarea' || document.activeElement?.isContentEditable;
+    if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !isInput)) {
+      e.preventDefault();
+      const modal = window.bootstrap.Modal.getOrCreateInstance(searchModalEl);
+      modal.show();
+    }
+  });
+})();

@@ -1,0 +1,1106 @@
+{
+  "auditDate": "2026-12-07",
+  "sourceBase": "https://secret.cyut.edu.tw/index.php?Lang=zh-tw",
+  "banners": [
+    {
+      "key": "banner-1",
+      "src": "assets/images/banner-01-impact-ranking.jpg",
+      "alt": "本校連續6年進榜世界大學影響力排名",
+      "hasText": true,
+      "width": 6460,
+      "height": 2330,
+      "originalUrl": "https://secret.cyut.edu.tw/var/file/58/1058/randimg/mobileadv_5072_9488247_84305.jpg"
+    },
+    {
+      "key": "banner-2",
+      "src": "assets/images/banner-02-qs-ranking.jpg",
+      "alt": "本校榮登QS世界大學排名  私立科大唯一進榜第一",
+      "hasText": true,
+      "width": 6460,
+      "height": 2330,
+      "originalUrl": "https://secret.cyut.edu.tw/var/file/58/1058/randimg/mobileadv_4368_4892734_84338.jpg"
+    },
+    {
+      "key": "banner-3",
+      "src": "assets/images/banner-03-campus-001.jpg",
+      "alt": "朝陽科技大學校園景觀",
+      "hasText": false,
+      "width": 6460,
+      "height": 2330,
+      "originalUrl": "https://secret.cyut.edu.tw/var/file/58/1058/randimg/mobileadv_5972_4651455_84375.jpg"
+    },
+    {
+      "key": "banner-4",
+      "src": "assets/images/banner-04-campus-1.jpg",
+      "alt": "朝陽科技大學行政大樓與校園風光",
+      "hasText": false,
+      "width": 6460,
+      "height": 2330,
+      "originalUrl": "https://secret.cyut.edu.tw/var/file/58/1058/randimg/mobileadv_5973_9283749_84392.jpg"
+    },
+    {
+      "key": "banner-5",
+      "src": "assets/images/banner-05-campus.jpg",
+      "alt": "朝陽科技大學綠意校園一隅",
+      "hasText": false,
+      "width": 6460,
+      "height": 2330,
+      "originalUrl": "https://secret.cyut.edu.tw/var/file/58/1058/randimg/mobileadv_5974_5248012_85192.jpg"
+    }
+  ],
+  "standaloneFiles": {
+    "meetingSchedulePdf": {
+      "id": "doc-006",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/115-1meeting.pdf",
+      "label": "115學年度第1學期行政暨學術主管聯席會議、校務會議、校務工作研（檢）討會召開日程表",
+      "labels": [
+        "115學年度第1學期行政暨學術主管聯席會議、校務會議、校務工作研（檢）討會召開日程表"
+      ],
+      "local": "assets/files/doc-006.pdf",
+      "ext": "PDF",
+      "size": 144502,
+      "ok": true
+    },
+    "geCommitteeMembersPdf": {
+      "id": "doc-007",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/892480615.pdf",
+      "label": "性別平等教育委員會委員",
+      "labels": [
+        "性別平等教育委員會委員"
+      ],
+      "local": "assets/files/doc-007.pdf",
+      "ext": "PDF",
+      "size": 169450,
+      "ok": true
+    },
+    "gePlan113Pdf": {
+      "id": "doc-009",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/747626905.pdf",
+      "label": "朝陽科技大學113學年度性別平等教育工作計畫及經費預算",
+      "labels": [
+        "朝陽科技大學113學年度性別平等教育工作計畫及經費預算"
+      ],
+      "local": "assets/files/doc-009.pdf",
+      "ext": "PDF",
+      "size": 183691,
+      "ok": true
+    },
+    "gePlan112Pdf": {
+      "id": "doc-010",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/581125842.pdf",
+      "label": "朝陽科技大學112學年度性別平等教育工作計畫及經費預算",
+      "labels": [
+        "朝陽科技大學112學年度性別平等教育工作計畫及經費預算"
+      ],
+      "local": "assets/files/doc-010.pdf",
+      "ext": "PDF",
+      "size": 433075,
+      "ok": true
+    },
+    "ledBoardFormDoc": {
+      "id": "doc-008",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/809031538.doc",
+      "label": "電子看板播放申請表",
+      "labels": [
+        "電子看板播放申請表"
+      ],
+      "local": "assets/files/doc-008.doc",
+      "ext": "DOC",
+      "size": 40960,
+      "ok": true
+    },
+    "geLaw1": {
+      "id": "doc-001",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/850627291.pdf",
+      "label": "朝陽科大性平教育實施要點",
+      "labels": [
+        "朝陽科大性平教育實施要點"
+      ],
+      "local": "assets/files/doc-001.pdf",
+      "ext": "PDF",
+      "size": 329880,
+      "ok": true
+    },
+    "geLaw2": {
+      "id": "doc-002",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/311031927.pdf",
+      "label": "朝陽科大性別平等教育委員會設置要點",
+      "labels": [
+        "朝陽科大性別平等教育委員會設置要點"
+      ],
+      "local": "assets/files/doc-002.pdf",
+      "ext": "PDF",
+      "size": 723754,
+      "ok": true
+    },
+    "geLaw3": {
+      "id": "doc-003",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/811312411.pdf",
+      "label": "朝陽科大校園性侵害性騷擾或性霸凌防治規定",
+      "labels": [
+        "朝陽科大校園性侵害性騷擾或性霸凌防治規定"
+      ],
+      "local": "assets/files/doc-003.pdf",
+      "ext": "PDF",
+      "size": 3632839,
+      "ok": true
+    },
+    "geLaw4": {
+      "id": "doc-004",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/481738167.pdf",
+      "label": "朝陽科大校園性別平等教育委員會設置要點英文版",
+      "labels": [
+        "朝陽科大校園性別平等教育委員會設置要點英文版"
+      ],
+      "local": "assets/files/doc-004.pdf",
+      "ext": "PDF",
+      "size": 104789,
+      "ok": true
+    },
+    "geLaw5": {
+      "id": "doc-005",
+      "url": "https://secret.cyut.edu.tw/var/file/58/1058/img/218551686.pdf",
+      "label": "朝陽科大校園性別事件防治規定英文版",
+      "labels": [
+        "朝陽科大校園性別事件防治規定英文版"
+      ],
+      "local": "assets/files/doc-005.pdf",
+      "ext": "PDF",
+      "size": 204467,
+      "ok": true
+    }
+  },
+  "secretaryGeneral": {
+    "bioTitle": "廖經芳助理副校長兼秘書長-學經歷與學術專長",
+    "bioSourceUrl": "https://secret.cyut.edu.tw/p/404-1058-29239.php?Lang=zh-tw",
+    "bioHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div><h2>學歷</h2>\n\n<div class=\"table-responsive editorial-table-wrap\"><table class=\"table editorial-table\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><strong>畢／肄業學校</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>國別</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>主修學門系所</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>學位</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>起訖年月(西元年/月)</strong></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>University of Michigan, Ann Arbor</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>美國</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業工程系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>博士</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>1990/09至1994/08</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>國立成功大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>台灣</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業管理科學系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>碩士</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>1985/09至1987/06</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>國立成功大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>台灣</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業管理科學系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>學士</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>1981/09至1985/06</p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table></div>\n\n\n\n<h2>經歷</h2>\n\n<div class=\"table-responsive editorial-table-wrap\"><table class=\"table editorial-table\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><strong>服務機關</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>服務部門／系所</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>職稱</strong></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><strong>起訖年月</strong></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>秘書處</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>秘書長</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2019/ 08 迄今</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>教務處</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>教務長</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2014 / 08至2019/07</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>國際暨兩岸合作處</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>國際長</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2011 / 08至2014/07</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>研究發展處</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>研發長</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2003 / 08至2011/07</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業工程與管理系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>系主任</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2000 / 08至2003/07</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業工程與管理系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>教授</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2000 / 02 迄今</p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>朝陽科技大學</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>工業工程與管理系</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>副教授</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>1994 / 09至2000/02</p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table></div>\n\n<h2>學術專長</h2>\n\n<div class=\"table-responsive editorial-table-wrap\"><table class=\"table editorial-table\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p>1.工業工程與管理</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>2.作業研究</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>3.生產排程</p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p>4.最佳化</p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table></div>\n\n\n</div>\n\t\n\t\n\t\n</div>",
+    "pubTitle": "廖經芳助理副校長兼秘書長-研究成果及著作",
+    "pubSourceUrl": "https://secret.cyut.edu.tw/p/404-1058-29243.php?Lang=zh-tw",
+    "pubHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div>\n\n<p><span><b><span lang=\"EN-US\"><span></b><span><b><span lang=\"EN-US\">(A)</b></span></span><b>期刊論文<span lang=\"EN-US\"></span></b></span></span></span></p>\n\n<ol>\n\t<li><span> </span><span>Bradley S. Stewart, <b>Ching-Fang Liaw</b>, and Chelsea C. White, III., &ldquo;A bibliography of heuristic search research through 1992&rdquo;, <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, Vol. 24, No. 2, p. 268-293, 1994. (SCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, Bradley S. Stewart, and Chelsea C. White, III.,&nbsp; &ldquo;Multiobjective heuristic search in AND/OR graphs&rdquo;, <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, Vol. 25, No. 11, p. 1513-1521, 1995. (SCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b> and Chelsea C. White, III.,&nbsp; &ldquo;A heuristic search approach for solving a minimum path problem requiring arc cost determination&rdquo;, <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, Vol. 26, No. 5, p. 545-551, 1996. (SCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, James Banders, and Chelsea C. White, III.,&nbsp; &ldquo;A decision support system for the bimodal dial-a-ride problem&rdquo;, <i>IEEE Transactions on Systems, Man, and Cybernetics</i>, Vol. 26, No. 5, pp 552-565, 1996. (SCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>,&nbsp; &ldquo;An iterative improvement approach for the nonpreemptive open shop scheduling problem&rdquo;, <i>European Journal of Operational Research</i>, Vol. 111, No. 3, p. 89-97, 1998. (SCIE) ( NSC 86-2213-E-324-001)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>,&nbsp; &ldquo;A Tabu search algorithm for the open shop scheduling problem&rdquo;, <i>Computers and Operations Research</i>, Vol. 26, No. 2, p. 109-126, 1999. (SCIE) (NSC 87-2213-E-324-005)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>,&nbsp; &ldquo;A branch-and-bound algorithm for the single machine earliness and tardiness scheduling problem&rdquo;, <i>Computers and Operations Research</i>, Vol. 26, p. 679-693, 1999. (SCIE) (NSC 88-2213-E-324-011)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>,&nbsp; &ldquo;Applying simulated annealing to the open shop scheduling problem&rdquo;, <i>IIE Transactions, Scheduling and Logistics, </i>Vol. 31, No. 5, p. 457-465, 1999. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>,&nbsp; &ldquo;A hybrid genetic algorithm for the open shop scheduling problem&rdquo;, <i>European Journal of Operational Research, </i>Vol. 124, p. 28-42, 2000. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, and An-Hsiang Lin, &quot;Scheduling open shops to minimize total weighted tardiness&quot;, Journal of the Chinese Institute of Industrial Engineers, Vol. 18, No. 6, p. 29-42, 2001. (EI) (NSC 89-2213-E-324-012)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, Chun-Yuan Cheng and Mingchih Chen , &ldquo;The total completion time open shop scheduling problem with a given sequence of jobs on one machine&rdquo;,<i> Computers and Operations Research</i> , Vol. 29, No. 9, p. 137-152, 2002. (SCIE) (NSC 90-2218-E-324-008)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, Yang-Kuei Lin, Chun-Yuan Cheng and Mingchih Chen , &ldquo;Scheduling Unrelated Parallel Machines to Minimize Total Weighted Tardiness&rdquo;,<i> Computers and Operations Research</i> , Vol. 30, No. 12, p. 1777-1789, 2003. (SCIE) (NSC 89-2213-E-324-044) </span></li>\n\t<li><span> <b>Ching-Fang Liaw, </b>&ldquo;An Efficient Tabu Search Approach for the Two-Machine Preemptive Open Shop Scheduling Problem&rdquo;, <i>Computers and Operations Research</i> , Vol. 30, No. 14, p. 2081-2095, 2003. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw, </b>&ldquo;Scheduling two-machine preemptive open shops to minimize total completion time&rdquo;, <i>Computers and Operations Research</i>, Vol. 31, p. 1349-1363, 2004. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, &ldquo;Scheduling Preemptive Open Shops to Minimize Total Tardiness&rdquo;, <i>European Journal of Operational Research</i>, Vol. 162, p. 173-183, 2005. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw, </b>&ldquo;Scheduling two-machine no-wait open shops to minimize makespan&rdquo;, <i>Computers and Operations Research</i>, Vol. 32, p. 901-917, 2005. (SCIE)</span></li>\n\t<li><span> <b>Ching-Fang Liaw, &ldquo;</b>An Efficient Simple Metaheuristic for Minimizing the Makespan in Two-Machine No-Wait Job Shops&rdquo;, <i>Computers and Operations Research</i> , Vol. 35, p. 3276-3283, 2008. (SCIE)</span></li>\n\t<li><span> </span><span><span><st1:personname productid=\"Ching-Fang Liaw\" w:st=\"on\"><span><b>Ching-Fang Liaw</b></st1:personname></span></span></span><span><b>, &ldquo;</b>An improved branch-and-bound algorithm for the preemptive open shop total completion time scheduling problem&rdquo;, <i>Journal of Industrial and Production Engineering</i>, 30(5), p. 327-335, 2013. (TSSCI)</span></li>\n\t<li><span> </span><span><span><st1:personname productid=\"Ching-Fang Liaw\" w:st=\"on\"><span><b>Ching-Fang Liaw</b></st1:personname></span></span></span><span><b>, &ldquo;</b>A Fast Heuristic to Minimize Number of Tardy Jobs in Preemptive Open Shops&rdquo;,<i> Journal of Industrial and Production Engineering</i>, 31(1), p. 27-35, 2014. (TSSCI)</span></li>\n\t<li><span> </span><span><span><st1:personname productid=\"Ching-Fang Liaw\" w:st=\"on\"><span><b>Ching-Fang Liaw</b></st1:personname></span></span></span><span><b>, </b>&ldquo;A branch-and-bound algorithm for identical parallel-machine total completion time scheduling problem with preemption and release times&rdquo;,<i> Journal of Industrial and Production Engineering</i>, 33(6), p. 383-390, 2016. (TSSCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw, </b>&ldquo;A branch-and-bound algorithm for identical parallel-machine total tardiness scheduling problem with preemption&rdquo;,<i> Journal of Industrial and Production Engineering</i>, 33(6), p. 426-434, 2016. (TSSCI)</span></li>\n\t<li><span> Tao-Ming Cheng, Hsing-Yu Hou, Dinesh Chandra Agrawal, <b>Ching-Fang Liaw</b> and Rung-Ching Chen, &ldquo;Remedial education for high-risk university freshmen &ndash; the case of a university of technology in Taiwan&rdquo;, <i>Asia Pacific Journal of Education</i>, 38(2), p. 241-256, 2018.</span></li>\n\t<li><span> <b>Ching-Fang Liaw</b>, Wan-Chi Jackie Hsu and Huai-Wei Lo, &ldquo;A Hybrid MCDM Model to Evaluate and Classify Outsourcing Providers in Manufacturing&rdquo;, <i>Symmetry</i> 2020, 12, 1962, 2020.</span></li>\n\t<li><span> Huai-Wei Lo, <b>Ching-Fang Liaw</b>, Muhammet Gul and Kuan-Yu Lin, &ldquo;Sustainable supplier evaluation and transportation planning in multi-level supply chain networks using multi-attribute- and multi-objective decision making&rdquo;, <i>Computers &amp; Industrial Engineering</i>, 162 (2021) 107756, 2021. (SCI)</span></li>\n\t<li><span> <b>Ching-Fang Liaw, </b>&ldquo;Two-Machine Open Shop Scheduling with Proportionally Deteriorating Jobs and Makespan Objective&rdquo;,<i> Journal of Optimization in Industrial Engineering</i>, 15(2), p. 313-321, 2022. (Scopus)</span></li>\n\t<li><span> <span lang=\"EN-US\"><span>Huai-Wei Lo, <span lang=\"EN-US\">Muhammet Gul,</span><b> </b><span lang=\"EN-US\">MelihYucesan, and</span><b><span lang=\"EN-US\"> Ching-Fang Liaw</span></b><span lang=\"EN-US\">, &ldquo;</span><span lang=\"EN-US\">An </span><a name=\"_Hlk62574065\"></a><span lang=\"EN-US\">assessment model</span><span lang=\"EN-US\"> with dependent failure modes</span><span lang=\"EN-US\"> for the manufacturing and design process of medical equipment</span><span lang=\"EN-US\">&rdquo;, <i>International Journal on Interactive Design and Manufacturing</i> (2024),</span><span lang=\"EN-US\"><span> https://doi.org/10.1007/s12008-024-01919-7</span></span><span lang=\"EN-US\">.</span><span lang=\"EN-US\"> (Scopus)</span></span></span></span></li>\n</ol>\n\n<p><span></span></p>\n\n<p><span><b><span lang=\"EN-US\">(B) <span>研討會論文</b><span lang=\"EN-US\"></span></span></span></span></p>\n\n<ol>\n\t<li><span> 鄭純媛、<b>廖經芳</b>、游擱鴻，</span><span>1997</span><span>，「半導體晶圓生產週期管理之研究」，邁向二十一世紀的品質與管理技術應用研討會(</span><span>1997</span><span>)論文集，第</span><span>418</span><span>頁至第</span><span>429</span><span>頁.</span></li>\n\t<li><span> </span><span><b>Ching-Fang Liaw</b>, 1998, &ldquo;A Hybrid Genetic Algorithm for the Open Shop Scheduling Problem&rdquo;, Proceedings of the Chinese Institute of Industrial Engineers, National Conference, 1998, pp. 36-41.</span><span></span></li>\n\t<li><span> 施大維，<b>廖經芳</b>，</span><span>1999</span><span>，「開放工廠加權總流程時間最小化排程問題之研究」，</span><span>88</span><span>年度工業工程年會論文集。</span></li>\n\t<li><span> 林安祥，<b>廖經芳</b>，</span><span>1999</span><span>，「開放工廠總加權延遲最小化排程問題之研究」，</span><span>88</span><span>年度工業工程年會論文集。</span></li>\n\t<li><span> </span><span><b>Ching-Fang Liaw</b>, Yang-Kue Lin and Mingchih Chen, 2000, &quot;A branch-and-bound algorithm for unrelated parallel-machine total weighted tardiness scheduling problem&quot;, Proceedings of the 5<sup>th</sup> Annual International Conference on Industrial Engineering-Theory, Applications and Practice.</span></li>\n\t<li><span> Chun-Ching Lin, <b>Ching-Fang Liaw</b>, Mingchih Chen, 2000, &quot;A Genetic Algorithm Approach to Minimize Total Weighted Tardiness for Unrelated Parallel Machines&quot;, Proceedings of the 5<sup>th</sup> Annual International Conference on Industrial Engineering-Theory, Applications and Practice.</span></li>\n\t<li><span> <b>Ching-Fang Liaw,</b> 2002,<b> </b>&ldquo;An Efficient Tabu Search Approach for the Two-Machine Preemptive Open Shop Scheduling Problem&rdquo;, Proceedings of the 9<sup>th</sup> Bellman Continuum: International Workshop on Uncertain Systems and Soft Computing, </span><span><span><st1:place w:st=\"on\"><st1:city w:st=\"on\"><span>Beijing</st1:city>, <st1:country-region w:st=\"on\">China</st1:country-region></st1:place></span></span></span><span>.</span></li>\n\t<li><span> Mingchih Chen, Chun-Yuan Cheng, <b>Ching-Fang Liaw</b>, Chun-Ching Lin, 2002, &nbsp;&ldquo;The Parameterization Method of Multi-Objective Genetic Algorithm for Unrelated Parallel Machines Scheduling Problem&rdquo;, Proceedings of the 4<sup>th</sup> Asia-Pacific Conference on the Industrial Engineering and Management Systems, Taipei, Taiwan.</span></li>\n\t<li><span> Chun-Yuan Cheng, <b>Ching-Fang Liaw</b>, Min Wang, 2004, &ldquo;Periodic Preventive Maintenance Models for Deteriorating Systems With Considering Failure Limit&rdquo;, 4<sup>th</sup> International Conference on Mathematical Methods in Reliability&mdash;Methodology and Practices, Santa Fe, New Mexico, Jun. 21-25, 2004.</span></li>\n\t<li><span> Chun-Yuan Cheng and <b>Ching-Fang Liaw</b>, 2005, &ldquo;Statistical Estimation on Imperfectly Maintained System&rdquo;, European Safety &amp; Reliability Conference 2005 (ESREL 2005), </span><span><span><st1:place w:st=\"on\"><st1:city w:st=\"on\"><span>Tri-City</st1:city>, <st1:country-region w:st=\"on\">Poland</st1:country-region></st1:place></span></span></span><span>, Jun. 27-30, pp 351-356, 2005.</span></li>\n</ol>\n\n<p><span></span></p>\n\n<p><span><b><span lang=\"EN-US\">(C) <span>專書及專書論文</b><span lang=\"EN-US\"></span></span></span></span></p>\n\n<ol>\n\t<li><span> </span><span><b>Ching</b><b>-Fang Liaw</b>, 1994, &ldquo;Heuristic search and its transit applications,&rdquo;Ph.D. Dissertation, </span><span><span><st1:placetype w:st=\"on\"><span>University</st1:placetype> of <st1:placename w:st=\"on\">Michigan</st1:placename>, <st1:place w:st=\"on\"><st1:city w:st=\"on\">Ann Arbor</st1:city>, <st1:state w:st=\"on\">Michigan</st1:state></st1:place></span></span></span><span>.</span></li>\n</ol>\n\n<p><span><span lang=\"EN-US\"></span></span></p>\n\n<p><span><b><span lang=\"EN-US\">(D) <span>技術報告及其他<span lang=\"EN-US\"></span></b></span></span></span></p>\n\n<p><span><span lang=\"EN-US\"></span></span></p>\n\n<ol>\n\t<li><span> 鄭純媛、<b>廖經芳</b>，</span><span>1996</span><span>，「半導體晶圓生產週期管理之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 85-2213-E-324-001.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>1997</span><span>，「不可分割開放式工廠排程問題啟發式演算法之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 86-2213-E-324-001.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>1998</span><span>，「塔布搜尋法應用於開放式工廠排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 87-2213-E-324-005.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>1999</span><span>，「單機總加權提前及延遲最小化排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 88-2213-E-324-011.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2000</span><span>，「開放工廠總加權延遲極小化排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 89-2213-E-324-012.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2001</span><span>，「不相關平行機器總加權延遲最小化排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 89-2213-E-324-044.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2002</span><span>，「考慮先後順序限制之開放工廠總完工時間最小化排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 90-2218-E-324-008.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2003</span><span>，「可中斷開放工廠排程問題之研究(1/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 91-2213-E-324-017.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2004</span><span>，「可中斷開放工廠排程問題之研究(2/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 92-2213-E-324-003.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2005</span><span>，「可中斷開放工廠排程問題之研究(3/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 93-2213-E-324-002.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2006</span><span>，「雙機連續性製程工廠排程問題之研究(1/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 94-2213-E-324-012.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2007</span><span>，「雙機連續性製程工廠排程問題之研究(2/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 95-2221-E-324-027.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2008</span><span>，「雙機連續性製程工廠排程問題之研究(3/3)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 96-2221-E-324-017.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2009</span><span>，「作業處理可分割之開放工廠排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 97-2221-E-324-019-MY3.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2010</span><span>，「作業處理可分割之開放工廠排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 97-2221-E-324-019-MY3.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2011</span><span>，「作業處理可分割之開放工廠排程問題之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 97-2221-E-324-019-MY3.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2012</span><span>，「可中斷式開放工廠排程問題理論性質與求解方法之研究(I)」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 100-2221-E-324-015.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2013</span><span>，「可中斷式開放工廠排程問題求解方法之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 101-2221-E-324-010-MY2.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2014</span><span>，「可中斷式開放工廠排程問題求解方法之研究」，國科會專題研究計畫成果報告。計畫編號：</span><span>NSC 101-2221-E-324-010-MY2.</span></li>\n\t<li><span> <b>廖經芳</b>，</span><span>2016</span><span>，「作業處理可分割相同平行機器排程問題求解方法之探討」，科技部專題研究計畫成果報告。計畫編號：</span><span>NSC 105-2221-E-324-015.</span></li>\n</ol>\n\n\n</div>\n\t\n\t\n\t\n</div>"
+  },
+  "articles": {
+    "12291": {
+      "slug": "12291",
+      "title": "書函稿－校內",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12291,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "書函稿格式－校內.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Melk1TDNCMFlWOHpORFF6Tmw4NU9EUTJNamMxWHpVeE5qZzNMbVJ2WXc9PQ==&fname=WSGGHGGH0040A1KKDGLKIGYWZS30WTHGDGJCTW10VX25FG40ZWROQOB4WWOOB0OKWW54FHZXB004ICKKRKPKTSJGKL3410GCCCYTXWTSNK30VS50IGSW24DCICPO01HDFGLKSXZWTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-035.doc",
+          "ext": "DOC",
+          "size": 32256
+        },
+        {
+          "label": "書函稿格式－校內.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Melk1TDNCMFlWOHpORFF6TjE4M09UazNNVFl6WHpVeE5qZzNMbTlrZEE9PQ==&fname=WSGGHGGH0040A1KKDGLKIGYWZS30WTHGDGJCTW10VX25FG40ZWROQOB4WWOOB0OKWW54FHZXB004ICKKRKPKTSJGKL3410GCCCYTXWTSNK30VS50IGSW24DCUSPO012550PODCWTTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-036.odt",
+          "ext": "ODT",
+          "size": 15545
+        }
+      ]
+    },
+    "12292": {
+      "slug": "12292",
+      "title": "簽",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12292,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "簽.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN3TDNCMFlWOHpORFF6TUY4NU1URTNNVFkzWHpVeE5UZ3hMbVJ2WXc9PQ==&fname=WSGGUWQKMK44TXNPGGVWFC14QOPKMKLKWXQK35YWXXFDNLNL&cg=3067",
+          "localPath": "assets/files/doc-029.doc",
+          "ext": "DOC",
+          "size": 32256
+        },
+        {
+          "label": "簽.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN3TDNCMFlWOHpORFF6TVY4NU5UUTNOVGt3WHpVeE5UZ3lMbTlrZEE9PQ==&fname=WSGGUWQKMK44TXNPGGVWKK14WW30LO3520FG35MOXXFDNLNL&cg=3067",
+          "localPath": "assets/files/doc-030.odt",
+          "ext": "ODT",
+          "size": 14106
+        }
+      ]
+    },
+    "12293": {
+      "slug": "12293",
+      "title": "便簽",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12293,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "便簽.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN4TDNCMFlWOHpORFF6TWw4Mk5qRTFNekl6WHpVeE5qSXpMbVJ2WXc9PQ==&fname=WSGGNKA0IC40OO25EDLKUSLOMKDGOOMKWSUWSSGCA1GDFGFCSSECVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-031.doc",
+          "ext": "DOC",
+          "size": 29696
+        },
+        {
+          "label": "便簽.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN4TDNCMFlWOHpORFF6TTE4MU1UTTJPVEE1WHpVeE5qSXpMbTlrZEE9PQ==&fname=WSGGNKA0IC40OO25EDLKUSLOMKDGOOMKWSUWXSHCA1IDOKA0KPROVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-032.odt",
+          "ext": "ODT",
+          "size": 11773
+        }
+      ]
+    },
+    "12294": {
+      "slug": "12294",
+      "title": "簽稿會核單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12294,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "簽稿會核單.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHpNek13WHpJMk5URXpNekpmTVRrM01USXVaRzlq&fname=WSGGUWQKMK4441NPEDLKKP24STJGWTWW34UWXSNKCCNPFG40ZWROFCB4WWOOA0OKWW00XT0520A054XSIGSWJGICST34NORLUTJDA52114NO1111&cg=3067",
+          "localPath": "assets/files/doc-033.doc",
+          "ext": "DOC",
+          "size": 33280
+        },
+        {
+          "label": "簽稿會核單.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHpNek14WHpRM01UazBNemhmTVRrM01USXViMlIw&fname=WSGGUWQKMK4441NPEDLKKP24STJGWTWW34UWXSNKCCNPFG40ZWROFCB4WWOOA0OKWW00XT0520A0RO2434PKMKICIGRKNO24UTJDA52114NO1111&cg=3067",
+          "localPath": "assets/files/doc-034.odt",
+          "ext": "ODT",
+          "size": 14425
+        }
+      ]
+    },
+    "12295": {
+      "slug": "12295",
+      "title": "通告",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12295,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "通告.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN6TDNCMFlWOHpORFEwTUY4eU56YzNNelk0WHpVeE56UTBMbVJ2WXc9PQ==&fname=DGGGVWTSYW4441JHHCLKJGMO34MOOO35WSUWSSGCA1GDFGFCSSECVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-041.doc",
+          "ext": "DOC",
+          "size": 31744
+        },
+        {
+          "label": "通告.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN6TDNCMFlWOHpORFEwTVY4Mk5UWXdNakF4WHpVeE56UTBMbTlrZEE9PQ==&fname=DGGGVWTSYW4441JHHCLKJGMO34MOOO35WSUWXSHCA1IDOKA0KPROVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-042.odt",
+          "ext": "ODT",
+          "size": 15338
+        }
+      ]
+    },
+    "12296": {
+      "slug": "12296",
+      "title": "通知",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12296,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "通知.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMwTDNCMFlWOHpORFF6T0Y4M09ESTFOelV3WHpVeE56RTVMbVJ2WXc9PQ==&fname=DGGGVWTSYW4441JHEDLKJCMOYWMOOOKKWSUWSSGCA1GDFGFCSSECVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-039.doc",
+          "ext": "DOC",
+          "size": 32256
+        },
+        {
+          "label": "通知.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMwTDNCMFlWOHpORFF6T1Y4ME1UazVNRGsxWHpVeE56RTVMbTlrZEE9PQ==&fname=DGGGVWTSYW4441JHEDLKJCMOYWMOOOKKWSUWXSHCA1IDOKA0KPROVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-040.odt",
+          "ext": "ODT",
+          "size": 15555
+        }
+      ]
+    },
+    "12297": {
+      "slug": "12297",
+      "title": "開會通知單－校內",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12297,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "開會通知單－校內.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMxTDNCMFlWOHpORFF6TkY4MU1ESTFNakk0WHpVeE5qVTJMbVJ2WXc9PQ==&fname=DGGGROTSYWLKA1YXLOLKOKXTTW302514YSB0CCYSQP51PO40OKB4A0FGWWOOA0OKWW00TX05B004ICKKRKPKTSJGKL3410GCCCYTXWTSNK30VS50IGSW24DCICPO01HDFGLKSXZWTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-037.doc",
+          "ext": "DOC",
+          "size": 33280
+        },
+        {
+          "label": "開會通知單－校內.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMxTDNCMFlWOHpORFF6TlY4Mk1EQTRPVEF3WHpVeE5qVTJMbTlrZEE9PQ==&fname=DGGGROTSYWLKA1YXLOLKOKXTTW302514YSB0CCYSQP51PO40OKB4A0FGWWOOA0OKWW00TX05B004ICKKRKPKTSJGKL3410GCCCYTXWTSNK30VS50IGSW24DCUSPO012550PODCWTTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-038.odt",
+          "ext": "ODT",
+          "size": 16703
+        }
+      ]
+    },
+    "12298": {
+      "slug": "12298",
+      "title": "聘書",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12298,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "聘書稿.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMyTDNCMFlWOHlOVFl4TUY4eE5ERXlOemswWHpJd09UUXhMbVJ2WTNnPQ==&fname=DGGGVWWXYWKK41IHLOLKSWXTVW30WT14DGJCTW10A125WSTSWSB0YSVWOOHG14WXVW00CDHDVSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-043.docx",
+          "ext": "DOCX",
+          "size": 17614
+        },
+        {
+          "label": "聘書稿.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMyTDNCMFlWOHlOVFl4TVY4Mk9UVXdOak0zWHpJd09UUXhMbTlrZEE9PQ==&fname=DGGGVWWXYWKK41IHLOLKSWXTVW30WT14DGJCTW10A125WSTSA0B0LOSWWSOKHGPKYWCCCD11VSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-044.odt",
+          "ext": "ODT",
+          "size": 14696
+        }
+      ]
+    },
+    "12299": {
+      "slug": "12299",
+      "title": "聘函",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12299,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "聘函稿.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMzTDNCMFlWOHlOVFl3T0Y4NU5ERXpOemt6WHpJd09UQTRMbVJ2WTNnPQ==&fname=DGGGVWWXYWKK41IHDGLKIGYWZS30WTHGDGJCTW10A125WSTSWSB0YSVWOOHG14WXVW00CDHDVSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-045.docx",
+          "ext": "DOCX",
+          "size": 17897
+        },
+        {
+          "label": "聘函稿.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMzTDNCMFlWOHlOVFl3T1Y4M056ZzBNalV3WHpJd09UQTVMbTlrZEE9PQ==&fname=DGGGVWWXYWKK41IHDGLKIGYWZS30WTHGDGJCTW10A125WSTSA0B0LOSWWSOKHGPKYWCCCD11VSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-046.odt",
+          "ext": "ODT",
+          "size": 14942
+        }
+      ]
+    },
+    "12303": {
+      "slug": "12303",
+      "title": "各單位蓋用印信申請單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12303,c3820.php?Lang=zh-tw",
+      "section": "downloads-seal",
+      "sectionTitle": "印信管理相關表單",
+      "backUrl": "../downloads-seal.html",
+      "backLabel": "返回印信管理相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "蓋用印信申請單.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd4TDNCMFlWOHpOelk0T0Y4eU5qYzRNelE1WHpjd016STNMbVJ2WTNnPQ==&fname=DGGGROWXYWCCA1YXEDLKFCMOIGMOWTWWYSB0SSHCTXGDDC40DCA4LOFG00OOFCEGPOPOHH00DG04ICHCFC30TSIG50B0GC35UTMPA4CCYSA4RKSWWSKKUSSSRK40SS44&cg=3820",
+          "localPath": "assets/files/doc-055.docx",
+          "ext": "DOCX",
+          "size": 25498
+        },
+        {
+          "label": "蓋用印信申請單.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd4TDNCMFlWOHpOelk0T1Y4ME1ETTNNREZmTnpBek1qZ3ViMlIw&fname=DGGGROWXYWCCA1YXEDLKFCMOIGMOWTWWYSB0SSHCTXGDDC40DCA4LOFG00OOFCEGPOPOHH00DG04ICHCFC30TSIG50B0GC35UTMPA4CC34A401OOOOA4XXWXROPOSSOO&cg=3820",
+          "localPath": "assets/files/doc-056.odt",
+          "ext": "ODT",
+          "size": 21297
+        },
+        {
+          "label": "蓋用印信申請單.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd4TDNCMFlWOHpOelk1TUY4NU1UUXdOemc1WHpjd016STRMbkJrWmc9PQ==&fname=DGGGROWXYWCCA1YXEDLKFCMOIGMOWTWWYSB0SSHCTXGDDC40DCA4LOFG00OOFCEGPOPOHH00DG04ICHCFC30TSIG50B0GC35UTMPA4CCWSA434UWOOA4KLFCZT10SSOO&cg=3820",
+          "localPath": "assets/files/doc-057.pdf",
+          "ext": "PDF",
+          "size": 160167
+        }
+      ]
+    },
+    "12304": {
+      "slug": "12304",
+      "title": "學生教務文件影本用印申請單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12304,c3820.php?Lang=zh-tw",
+      "section": "downloads-seal",
+      "sectionTitle": "印信管理相關表單",
+      "backUrl": "../downloads-seal.html",
+      "backLabel": "返回印信管理相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "學生教務文件（影本）用印申請表.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOakl5TWw4M05EazJPRE0wWHpVM05qRXhMbkJrWmc9PQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGG34UWYSGCCCYTXW40A0YW01UWLO10NKOKWW00IHHHA404FG141430TSGGDG24QLMO41JDXWTS14MKRK01FHPOXSFCUSKKOO25LOA0SWYWTWJCHCXSUSB004MPJDGDQPFGLKB4USB434OKCDUSNOPOQPYXDGFGVWYWVWXSRLYSWSRO35RLMLMPPOSSSSRO54SWUSDCROFCNOXW41KKWW04DHHG&cg=3820",
+          "localPath": "assets/files/doc-058.pdf",
+          "ext": "PDF",
+          "size": 139726
+        },
+        {
+          "label": "學生教務文件（影本）用印申請表.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOakl5TTE4MU1ESTNPVEl4WHpVM05qRXhMbVJ2WTNnPQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGG34UWYSGCCCYTXW40A0YW01UWLO10NKOKWW00IHHHA404FG141430TSGGDG24QLMO41JDXWTS14MKRK01FHPOXSFCUSKKOO25LOA0SWYWTWJCHCXSUSB004MPJDGDQPFGLKB4USB434OKCDUSNOPOQPYXDGFGVWYWVWXSRLYSWSRO35RLMLMPPOSSSSROLLUWOOPOYSTSNO10OO15WW04DHHG&cg=3820",
+          "localPath": "assets/files/doc-059.docx",
+          "ext": "DOCX",
+          "size": 17289
+        },
+        {
+          "label": "學生教務文件（影本）用印申請表.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOakl5TkY4M01UVTRNRGczWHpVM05qRXhMbTlrZEE9PQ==&fname=WSGGTSB00010A1KKEDLKFCMOQOMOWTGG34UWYSGCCCYTXW40A0YW01UWLO10NKOKWW00IHHHA404FG141430TSGGDG24QLMO41JDXWTS14MKRK01FHPOXSFCUSKKOO25LOA0SWYWTWJCHCXSUSB004MPJDGDQPFGLKB4USB434OKCDUSNOPOQPYXDGFGVWYWVWXSRLYSWSRO35RLMLMPPOSSSSROZWA0USDCRPPKNOSS41KKWW04DHHG&cg=3820",
+          "localPath": "assets/files/doc-060.odt",
+          "ext": "ODT",
+          "size": 17705
+        }
+      ]
+    },
+    "12305": {
+      "slug": "12305",
+      "title": "單位戳章換（補）發申請表",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12305,c3820.php?Lang=zh-tw",
+      "section": "downloads-seal",
+      "sectionTitle": "印信管理相關表單",
+      "backUrl": "../downloads-seal.html",
+      "backLabel": "返回印信管理相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "單位戳章換（補）發申請表.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd6TDNCMFlWOHpOakl5T0Y4eU1qYzFNRFkxWHpVM09EWTJMbkJrWmc9PQ==&fname=LOGGROOKUSLK41YX50LKRKHGSTTWWTB1PKUWXSICVX05PO40US30OPUWLOLKZWOKDGKKEHXXB004ICKKRKPKTSXWB0MONKHC44RL30A0POB0CDSWFHHGYWFCDGPOGGOODGA054WSZS30HCYS1434YSLK4435UTROSSUSYSEGWSA4LKQKKKCGA500IG04GD34VWJGGDB1B430A1A1&cg=3820",
+          "localPath": "assets/files/doc-061.pdf",
+          "ext": "PDF",
+          "size": 117626
+        },
+        {
+          "label": "單位戳章換（補）發申請表.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd6TDNCMFlWOHpOakl5T1Y4eE9UZ3lPVEEwWHpVM09EWTJMbVJ2WTNnPQ==&fname=LOGGROOKUSLK41YX50LKRKHGSTTWWTB1PKUWXSICVX05PO40US30OPUWLOLKZWOKDGKKEHXXB004ICKKRKPKTSXWB0MONKHC44RL30A0POB0CDSWFHHGYWFCDGPOGGOODGA054WSZS30HCYS1434YSLK4435UTROSSUSYSEGWSA4LKQKWW40UT0000B0LOIGYWB4GDXWB430A1A1&cg=3820",
+          "localPath": "assets/files/doc-062.docx",
+          "ext": "DOCX",
+          "size": 20135
+        },
+        {
+          "label": "單位戳章換（補）發申請表.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd6TDNCMFlWOHpOakl6TUY4MU56TTNORE0xWHpVM09EWTNMbTlrZEE9PQ==&fname=LOGGROOKUSLK41YX50LKRKHGSTTWWTB1PKUWXSICVX05PO40US30OPUWLOLKZWOKDGKKEHXXB004ICKKRKPKTSXWB0MONKHC44RL30A0POB0CDSWFHHGYWFCDGPOGGOODGA054WSZS30HCYS1434YSLK4435UTROSSUSYSEGWSA4LKQKRO40A5HHDG04HG24VWJGGDB1B430A1A1&cg=3820",
+          "localPath": "assets/files/doc-063.odt",
+          "ext": "ODT",
+          "size": 18901
+        }
+      ]
+    },
+    "12306": {
+      "slug": "12306",
+      "title": "調案單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12306,c3069.php?Lang=zh-tw",
+      "section": "downloads-archive",
+      "sectionTitle": "檔案管理相關表單",
+      "backUrl": "../downloads-archive.html",
+      "backLabel": "返回檔案管理相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "調案單.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcwTDNCMFlWOHpOakl6TVY4NU1EVTBOVFF3WHpVM09USXhMbkJrWmc9PQ==&fname=DGGGSWWXMK10OO25LOLKJGZWZSMOWTHGFGB0DC10GGGDWSTSWTFGLOEGECOKNOOKYWCCCD11VSPKDHDH&cg=3069",
+          "localPath": "assets/files/doc-064.pdf",
+          "ext": "PDF",
+          "size": 76933
+        },
+        {
+          "label": "調案單.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcwTDNCMFlWOHpOakl6TWw4Mk5UZzJOVGN4WHpVM09USXhMbVJ2WTNnPQ==&fname=DGGGSWWXMK10OO25LOLKJGZWZSMOWTHGFGB0DC10GGGDWSTSWSB0YSVWOOHG14WXVW00CDHDVSPKDHDH&cg=3069",
+          "localPath": "assets/files/doc-065.docx",
+          "ext": "DOCX",
+          "size": 15504
+        },
+        {
+          "label": "調案單.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcwTDNCMFlWOHpOakl6TTE4eU1ETXlNRFl6WHpVM09USXlMbTlrZEE9PQ==&fname=DGGGSWWXMK10OO25LOLKJGZWZSMOWTHGFGB0DC10GGGDWSTSA0B0LOSWWSOKHGPKYWCCCD11VSPKDHDH&cg=3069",
+          "localPath": "assets/files/doc-066.odt",
+          "ext": "ODT",
+          "size": 14466
+        }
+      ]
+    },
+    "12307": {
+      "slug": "12307",
+      "title": "檔案分類表增修申請單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12307,c3069.php?Lang=zh-tw",
+      "section": "downloads-archive",
+      "sectionTitle": "檔案管理相關表單",
+      "backUrl": "../downloads-archive.html",
+      "backLabel": "返回檔案管理相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "檔案分類表增修申請單.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcxTDNCMFlWOHpOakl6TkY4MU56WXdNemN5WHpVM09Ua3dMbkJrWmc9PQ==&fname=WSGGXWGHYW1041ZXLOLKJGZWZSMOWTHGYSB0XSXSQPA1CC40ZWROOP540054B4SSZTCCWW01A404FCJGZSHCTSYWECB0FHXSUTMPDCTSWSB0B4OKFHHGB5PKLO40UXZXDGA0EGGDZSTWCG35WX24ZWYS44UXSSTSFC3030US20GCHHHH&cg=3069",
+          "localPath": "assets/files/doc-067.pdf",
+          "ext": "PDF",
+          "size": 122154
+        },
+        {
+          "label": "檔案分類表增修申請單.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcxTDNCMFlWOHpOakl6TlY4MU1UQTNORFUzWHpVM09Ua3dMbVJ2WTNnPQ==&fname=WSGGXWGHYW1041ZXLOLKJGZWZSMOWTHGYSB0XSXSQPA1CC40ZWROOP540054B4SSZTCCWW01A404FCJGZSHCTSYWECB0FHXSUTMPDCTSWSB0B4OKFHHGB5PKLO40UXZXDGA0EGGDZSTWCG35WX2404HCA1UXNOA0KPZWEGFG20GCHHHH&cg=3069",
+          "localPath": "assets/files/doc-068.docx",
+          "ext": "DOCX",
+          "size": 17230
+        },
+        {
+          "label": "檔案分類表增修申請單.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcxTDNCMFlWOHpOakl6Tmw4NE1EUXhORGcxWHpVM09Ua3dMbTlrZEE9PQ==&fname=WSGGXWGHYW1041ZXLOLKJGZWZSMOWTHGYSB0XSXSQPA1CC40ZWROOP540054B4SSZTCCWW01A404FCJGZSHCTSYWECB0FHXSUTMPDCTSWSB0B4OKFHHGB5PKLO40UXZXDGA0EGGDZSTWCG35WX24POHCXT3500TSWSUS30VS20GCHHHH&cg=3069",
+          "localPath": "assets/files/doc-069.odt",
+          "ext": "ODT",
+          "size": 15131
+        }
+      ]
+    },
+    "12308": {
+      "slug": "12308",
+      "title": "行政或校務會議提案表",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12308,c3822.php?Lang=zh-tw",
+      "section": "downloads-proposal",
+      "sectionTitle": "會議提案相關表單",
+      "backUrl": "../downloads-proposal.html",
+      "backLabel": "返回會議提案相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "行政或校務會議提案表.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcyTDNCMFlWODBNakV3TlY4NU5UZzROak15WHpnNE1EVTRMbVJ2WTNnPQ==&fname=DGGGSWWXYWKK41YXLOLKFCXTKODGWTWWPKUWXSICQPRLFG40ZWROLOB4WWOOKLOKYW54HHZX2004FGLORKPKTS34B0MONONPMLMPXWA0ZWA4JGFCUSOOXSFCSSPOIDYXHCA0UWIGZSSWGDMOWX2404HCA1UXNOA0KPZWEGFG20GCHHHH&cg=3822",
+          "localPath": "assets/files/doc-070.docx",
+          "ext": "DOCX",
+          "size": 20017
+        },
+        {
+          "label": "行政或校務會議提案表.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemcyTDNCMFlWODBNakV3Tmw4M01qQTVNVEUwWHpnNE1EVTRMbTlrZEE9PQ==&fname=DGGGSWWXYWKK41YXLOLKFCXTKODGWTWWPKUWXSICQPRLFG40ZWROLOB4WWOOKLOKYW54HHZX2004FGLORKPKTS34B0MONONPMLMPXWA0ZWA4JGFCUSOOXSFCSSPOIDYXHCA0UWIGZSSWGDMOWX24POHCXT3500TSWSUS30VS20GCHHHH&cg=3822",
+          "localPath": "assets/files/doc-071.odt",
+          "ext": "ODT",
+          "size": 20294
+        }
+      ]
+    },
+    "12309": {
+      "slug": "12309",
+      "title": "法規小組會議提案表",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12309,c3822.php?Lang=zh-tw",
+      "section": "downloads-proposal",
+      "sectionTitle": "會議提案相關表單",
+      "backUrl": "../downloads-proposal.html",
+      "backLabel": "返回會議提案相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "法規小組會議提案表.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemczTDNCMFlWODBOekEwTVY4NU1EYzVPRGMzWHpZM09UVTNMbVJ2WTNnPQ==&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14QO34CC20CCJDPO40YSQOPP54WW54NKOKWW54DHHHDG04LOLOIGSWTS24RKB0FHNKGG35XWTSYS2030B0FH10B5PKUS4044YXTSLKA0TXKKJG5035B0MOUSMKJDQLA5A4&cg=3822",
+          "localPath": "assets/files/doc-072.docx",
+          "ext": "DOCX",
+          "size": 20783
+        },
+        {
+          "label": "法規小組會議提案表.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemczTDNCMFlWODBOekEwTWw4ek9UVTNNRGsyWHpZM09UVTNMbTlrZEE9PQ==&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14QO34CC20CCJDPO40YSQOPP54WW54NKOKWW54DHHHDG04LOLOIGSWTS24RKB0FHNKGG35XWTSYS2030B0FH10B5PKUS4044YXTSLKEGTXXSJC251414FGNKIC2135A5A4&cg=3822",
+          "localPath": "assets/files/doc-073.odt",
+          "ext": "ODT",
+          "size": 32837
+        }
+      ]
+    },
+    "12310": {
+      "slug": "12310",
+      "title": "法規格式",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12310,c3822.php?Lang=zh-tw",
+      "section": "downloads-proposal",
+      "sectionTitle": "會議提案相關表單",
+      "backUrl": "../downloads-proposal.html",
+      "backLabel": "返回會議提案相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "法規格式.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memc0TDNCMFlWOHpNelUyWHpFME1UQTNOakpmTXpjMk5EQXVaRzlq&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14YSUWGGYSQP05LK40USNKCDSWECOOSWGHSSPOGD35HCPOLO14MOMOQL00&cg=3822",
+          "localPath": "assets/files/doc-074.doc",
+          "ext": "DOC",
+          "size": 49152
+        },
+        {
+          "label": "法規格式.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memc0TDNCMFlWOHpNelUzWHpVNE9UUXpPVE5mTXpjMk5ERXViMlIw&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14YSUWGGYSQP05LK40USNKCDSWECOOSWGHLOWWGGIHFGFGROMOMOMOQL00&cg=3822",
+          "localPath": "assets/files/doc-075.odt",
+          "ext": "ODT",
+          "size": 28449
+        }
+      ]
+    },
+    "12311": {
+      "slug": "12311",
+      "title": "法規修正對照表格式",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-12311,c3822.php?Lang=zh-tw",
+      "section": "downloads-proposal",
+      "sectionTitle": "會議提案相關表單",
+      "backUrl": "../downloads-proposal.html",
+      "backLabel": "返回會議提案相關表單",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "法規修正對照表格式.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memc1TDNCMFlWOHlNVFUyTmw4ME56Z3hPRGd4WHpBd01qVTFMbVJ2WTNnPQ==&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14KLB0MPNPCCGDFG40OKROLOPOLO10B0OKPOCCGGOOVS04XWWW34XSTS34B0MOLKMOZTYTXWA0YS2050UWFHPOWXFCRKXWDH25TSLKA0TXKKJG5035B0MOUSMKJDQLA5A4&cg=3822",
+          "localPath": "assets/files/doc-076.docx",
+          "ext": "DOCX",
+          "size": 23140
+        },
+        {
+          "label": "法規修正對照表格式.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memc1TDNCMFlWOHlNVFUyTjE4M05USXhNekExWHpBd01qVTFMbTlrZEE9PQ==&fname=WSGGIGGHYWCC11ZX50POTSXWFC30WT14KLB0MPNPCCGDFG40OKROLOPOLO10B0OKPOCCGGOOVS04XWWW34XSTS34B0MOLKMOZTYTXWA0YS2050UWFHPOWXFCRKXWDH25TSLKEGTXXSJC251414FGNKIC2135A5A4&cg=3822",
+          "localPath": "assets/files/doc-077.odt",
+          "ext": "ODT",
+          "size": 22891
+        }
+      ]
+    },
+    "15677": {
+      "slug": "15677",
+      "title": "獎狀",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-15677,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "獎狀.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell3TDNCMFlWOHlOVFl3TWw4MU9Ea3pNRFF4WHpJd09EQXpMbVJ2WTNnPQ==&fname=WSGGXXQKWW10OOYXEDLKSW34PK30OO25WSUWSSGCA1GDPOFCUWDCVTKLUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-047.docx",
+          "ext": "DOCX",
+          "size": 18001
+        },
+        {
+          "label": "獎狀.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell3TDNCMFlWOHlOVFl3TTE4NE56ZzROakUwWHpJd09EQXpMbTlrZEE9PQ==&fname=WSGGXXQKWW10OOYXEDLKSW34PK30OO25WSUWXSHCA1IDOKA0KPROVTPOUSSSPKPO&cg=3067",
+          "localPath": "assets/files/doc-048.odt",
+          "ext": "ODT",
+          "size": 15453
+        }
+      ]
+    },
+    "15678": {
+      "slug": "15678",
+      "title": "感謝狀",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-15678,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "感謝狀.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell4TDNCMFlWODJOVFV4WHpFME5ERTROVEJmTVRVME5UQXVaRzlqZUE9PQ==&fname=WSGG50FGYWPO111550POOKXWOO30WT1414JC40NKA1ZTWSTSWSB0YSVWOOHG14WXVW00CDHDVSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-049.docx",
+          "ext": "DOCX",
+          "size": 20549
+        },
+        {
+          "label": "感謝狀.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell4TDNCMFlWODJOVFV5WHprMk9Ua3lOekJmTVRVME5UQXViMlIw&fname=WSGG50FGYWPO111550POOKXWOO30WT1414JC40NKA1ZTWSTSA0B0LOSWWSOKHGPKYWCCCD11VSPKDHDH&cg=3067",
+          "localPath": "assets/files/doc-050.odt",
+          "ext": "ODT",
+          "size": 16157
+        }
+      ]
+    },
+    "15679": {
+      "slug": "15679",
+      "title": "證明書（敘述式）",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-15679,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "證明書（敘述式）.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell5TDNCMFlWOHlOVFl3TkY4MU9ETXdPVFl5WHpJd09EUXlMbVJ2WTNnPQ==&fname=DGGG30WXWW101100LOLKKPXTKO30WTWW34UW04NKQPGDIG40A0QOLLSWWW54NKOKZTPOYX10DG041014MOHCTS2434B0QLYWCC3530TSPOB0CDSWGGTS24DCICPO01HDFGLKWW14QOPKSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-051.docx",
+          "ext": "DOCX",
+          "size": 19804
+        },
+        {
+          "label": "證明書（敘述式）.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell5TDNCMFlWOHlOVFl3TlY4eE1EVTBNalU1WHpJd09EUXpMbTlrZEE9PQ==&fname=DGGG30WXWW101100LOLKKPXTKO30WTWW34UW04NKQPGDIG40A0QOLLSWWW54NKOKZTPOYX10DG041014MOHCTS2434B0QLYWCC3530TSPOB0CDSWGGTS24DCUSPO012550PODCWTTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-052.odt",
+          "ext": "ODT",
+          "size": 15278
+        }
+      ]
+    },
+    "15680": {
+      "slug": "15680",
+      "title": "證明書（條列式）",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-15680,c3067.php?Lang=zh-tw",
+      "section": "downloads-doc-format",
+      "sectionTitle": "文書格式",
+      "backUrl": "../downloads-doc-format.html",
+      "backLabel": "返回文書格式列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "證明書（條列式）.docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWOHlOVFl3Tmw4M01EUTBNRE5mTWpBNE5qY3VaRzlqZUE9PQ==&fname=DGGG30WXWW101100LOLKKPXTKO30WTWW34UW04NKQPGDIG40A0QOLLSWWW54DGOKDGCCDHXXA404NKXTVWPKTSGG34B0QLYWCC3530TSPOB0CDSWGGTS24DCICPO01HDFGLKWW14QOPKSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-053.docx",
+          "ext": "DOCX",
+          "size": 20431
+        },
+        {
+          "label": "證明書（條列式）.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWOHlOVFl3TjE4eE9USXhPRFZmTWpBNE5qY3ViMlIw&fname=DGGG30WXWW101100LOLKKPXTKO30WTWW34UW04NKQPGDIG40A0QOLLSWWW54DGOKDGCCDHXXA404NKXTVWPKTSGG34B0QLYWCC3530TSPOB0CDSWGGTS24DCUSPO012550PODCWTTWFGSWHCUS30A110&cg=3067",
+          "localPath": "assets/files/doc-054.odt",
+          "ext": "ODT",
+          "size": 16960
+        }
+      ]
+    },
+    "49145": {
+      "slug": "49145",
+      "title": "學校校長及教職員工違反與性或性別有關之專業倫理防治指引",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-49145,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news.html",
+      "backLabel": "返回性平會最新消息",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div>一、 性別平等教育法（以下簡稱性平法）第21條規定：「（第1項）為預防與處理校園性別事件，中央主管機關應訂定校園性別事件之防治準則；其內容應包括學校安全規劃、校內外教學與活動及人際互動注意事項、校長及教職員工與性或性別有關專業倫理事項、主動迴避陳報事項、校園性別事件之處理機制、程序及救濟方法。<br />\n二、 113年3月6日修正發布校園性別事件防治準則（以下簡稱防治準則）第8條規定：「（第1項）校長或教職員工與未成年學生，在與性或性別有關之人際互動上，不得發展以性行為或情感為基礎等有違專業倫理之關係。（第2項）校長或教職員工於執行教學、指導、訓練、評鑑、管理、輔導學生或提供學生工作機會而有地位、知識、年齡、體力、身分、族群、或資源之不對等權勢關係時，與成年學生在與性或性別有關之人際互動上，不得發展以性行為或情感為基礎等有違專業倫理之關係。（第3項）校長或教職員工發現其與學生之關係有違反前二項專業倫理之虞，應主動迴避及陳報學校或學校主管機關處理。」</div>\n\t\n\t\n\t\n</div>",
+      "plainText": "一、 性別平等教育法（以下簡稱性平法）第21條規定：「（第1項）為預防與處理校園性別事件，中央主管機關應訂定校園性別事件之防治準則；其內容應包括學校安全規劃、校內外教學與活動及人際互動注意事項、校長及教職員工與性或性別有關專業倫理事項、主動迴避陳報事項、校園性別事件之處理機制、程序及救濟方法。 二、 113年3月6日修正發布校園性別事件防治準則（以下簡稱防治準則）第8條規定：「（第1項）校長或教職員工與未成年學生，在與性或性別有關之人際互動上，不得發展以性行為或情感為基礎等有違專業倫理之關係。（第2項）校長或教職員工於執行教學、指導、訓練、評鑑、管理、輔導學生或提供學生工作機會而有地位、知識、年齡、體力、身分、族群、或資源之不對等權勢關係時，與成年學生在與性或性別有關之人際互動上，不得發展以性行為或情感為基礎等有違專業倫理之關係。（第3項）校長或教職員工發現其與學生之關係有違反前二項專業倫理之虞，應主動迴避及陳報學校或學校主管機關處理。」",
+      "attachments": [
+        {
+          "label": "學校校長及教職員工違反與性或性別有關之專業倫理防治指引.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWOHpORFkyTTE4M016SXhNRFV4WHpBd01qazBMbkJrWmc9PQ==&fname=WSGGTSB00010A1KKLOLKUSZWMKMOWTRLYSUWCCYSTXUXOO40YSTSYW54LOLKKLOKDGKKXXKK2004XWLOZSXSTS14FGMOLKXW44VXXWA0WSECVSVSFHPOWXFCWWXWXXZXHCA041XWVWSWHC25WSB044MK21GDUT44LKUSZSTWIG0045USKKWS21YXDGFG34GDTW14MO25QORO35NOZTVX04CCROB430LL14DC01QKPKQOTXHH24B0NK24TWPKHC25WSJCICYSUT25SWTSROB4FDPOOOOKFCSTLOTSUTZXTS0454KKRKPKMO35WSMOB12401JD30VSNKB034TWSSHGYWA0MK005115LOA054MKMKHCCGYSRKQKYWMPNPUXLK5034B4ZWPKFGCCFCROUSDCPL35WWLKPKYS&cg=6616",
+          "localPath": "assets/files/doc-021.pdf",
+          "ext": "PDF",
+          "size": 544237
+        }
+      ]
+    },
+    "49147": {
+      "slug": "49147",
+      "title": "大專校院校園跟蹤騷擾事件處理指引",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-49147,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news-2.html",
+      "backLabel": "返回性平會最新消息（第 2 頁）",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div>為因應跟蹤騷擾防制法111年6月1日施行<br />\n查跟蹤騷擾防制法第2條第2項第4款規定：「教育主管機關：各級學校跟蹤騷擾防制教育之推動、跟蹤騷擾被害人就學權益維護及學校輔導諮商支持、校園跟蹤騷擾事件處理之改善等相關事宜。」</div>\n\t\n\t\n\t\n</div>",
+      "plainText": "為因應跟蹤騷擾防制法111年6月1日施行 查跟蹤騷擾防制法第2條第2項第4款規定：「教育主管機關：各級學校跟蹤騷擾防制教育之推動、跟蹤騷擾被害人就學權益維護及學校輔導諮商支持、校園跟蹤騷擾事件處理之改善等相關事宜。」",
+      "attachments": [
+        {
+          "label": "大專校院校園跟蹤騷擾事件處理指引.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelkxTDNCMFlWOHpORFkyT1Y4M05UazVOemN6WHpBd05UTTFMbkJrWmc9PQ==&fname=WSGGXWB0USPO11XXHCLKUSJGZSMOWTHGYSUWCCYSTXUXOO40QKTSLOB4WW54DGOKPOCCIHXXA404GDXTVWPKTSB1B0MOXSNKNPRLNOA0SWZW01FGFHTSWXPKPKPOOOLPDGA0HGZWRKJG351014B0UW104435QPRO34B4CD54IGLKYSUSA4DCXTYXDGFGA0SXKOJGMOHCQOROJDNOQPUX04RKXWB4ZWUSDG54DGWXWWQOPP1000ZSIGMOIGDGJDLO&cg=6616",
+          "localPath": "assets/files/doc-027.pdf",
+          "ext": "PDF",
+          "size": 240399
+        }
+      ]
+    },
+    "49148": {
+      "slug": "49148",
+      "title": "性騷擾防治措施申訴及裁處流程指引",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-49148,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news-2.html",
+      "backLabel": "返回性平會最新消息（第 2 頁）",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div>一、 依據該部113年4月30日衛部護字第1131460484號函辦理。<br />\n二、 因應112年8月16日性騷擾防治法修正施行，該部業於113年3月6日修正發布性騷擾防治法施行細則及性騷擾防治準則，為利民眾、各政府機關(構)、部隊、學校處理性騷擾事件之參考，爰訂定旨揭指引。</div>\n\t\n\t\n\t\n</div>",
+      "plainText": "一、 依據該部113年4月30日衛部護字第1131460484號函辦理。 二、 因應112年8月16日性騷擾防治法修正施行，該部業於113年3月6日修正發布性騷擾防治法施行細則及性騷擾防治準則，為利民眾、各政府機關(構)、部隊、學校處理性騷擾事件之參考，爰訂定旨揭指引。",
+      "attachments": [
+        {
+          "label": "性騷擾防治措施申訴及裁處流程指引.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelkyTDNCMFlWOHpORFkzTUY4eU56WTJOelExWHpBd05qRTBMbkJrWmc9PQ==&fname=WSGG50FGUS4411XXHCPOKPZWRK30WTIG34UWIC24VXIDOO40QKTS24EGWW5450OKTWCCZX152004LO24YWB4TSWWKL34GCIC41VXDCTSWSB0B4OKFHHGB5PKRK4000LPDGA0TXGDQOKO35XS1434WSLKQPGDUTVWPOUSJG453454STUSNOKKDH05DGFGMOSXTW14RLYSQOROJDNOQPUX04RKXWB4ZWUSDG54DGWXWWQOPP1000ZSIGMOIGDGJDLO&cg=6616",
+          "localPath": "assets/files/doc-028.pdf",
+          "ext": "PDF",
+          "size": 2830036
+        }
+      ]
+    },
+    "49149": {
+      "slug": "49149",
+      "title": "校園性別事件防治實務手冊-身體活動指導篇",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-49149,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news.html",
+      "backLabel": "返回性平會最新消息",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "校園性別事件防治實務手冊-身體活動指導篇.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelkzTDNCMFlWOHpORFkzTVY4Mk9UZ3lNVGt4WHpBd09EZzBMbkJrWmc9PQ==&fname=WSGGXWGHUS44A110HCLKOKMOFC30WTIGPKUWCC35CC25XW40QKYWA0EGWWOOUSOKLOTS00HHA404FG141430TSGGWXIC3535GGMPXWTSWS2050VWFHDCWXFCTWCCGGYXDGA041GDTWMOHCNP50B0QKGC4435QPROLKB4ECTW00GGLKQKVWPOYTKK50B0MOWTQO14KKKKYSEGFHMO44NPROFCDCUSWXB4GG54DGB0YWXWTXJH2004JCNOXSMOA1B1QOUW40KKIHUXCCTSA0MKFCSWOOKKA0QKZTCCYX10VSTWDHDH&cg=6616",
+          "localPath": "assets/files/doc-020.pdf",
+          "ext": "PDF",
+          "size": 8395695
+        }
+      ]
+    },
+    "49153": {
+      "slug": "49153",
+      "title": "朝陽科技大學校園性別事件檢舉申訴書",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-49153,c6617.php?Lang=zh-tw",
+      "section": "gender-equity-downloads",
+      "sectionTitle": "性平會下載專區",
+      "backUrl": "../gender-equity-downloads.html",
+      "backLabel": "返回性平會下載專區",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科大性別事件申請調查書-1150520(依性平法第2.3章更新).docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN4TDNCMFlWODBORGMxTjE4M01qVTNNekk1WHpnMk16WTBMbVJ2WTNnPQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40NKROA0B4LO10ZWOKPOCCGG01A404NKXT34PKTS24ECB0ICNKQP35XWTSSWZWGHB4US00YWFCNPPO44OOHCA0UWIGTWMODC351434UWLKHDJDQPFGHGECNKEG34TSSTUSZTSSYT10IG10FCZWQOJGPKKKYSJCHGGC44NPPOB0DCB4TSEG50DC01SS00WWPPKKEDXWWTMORKMOZTGCWSJCSSXSIH25GGCCFCB4GHPO20OKFCTTRKWWTT35DGVWNK14STTWEGHCWSMOFH24UTMP30FCSWB020VWEC54YWB0MK00DDXXWWJCUW34RK30JGGCSTA0GGWSHD51ML44&cg=6617",
+          "localPath": "assets/files/doc-023.docx",
+          "ext": "DOCX",
+          "size": 34057
+        }
+      ]
+    },
+    "49154": {
+      "slug": "49154",
+      "title": "朝陽科技大學疑似校園性別事件告知單",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-49154,c6617.php?Lang=zh-tw",
+      "section": "gender-equity-downloads",
+      "sectionTitle": "性平會下載專區",
+      "backUrl": "../gender-equity-downloads.html",
+      "backLabel": "返回性平會下載專區",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科技大學疑似校園性別事件告知單.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWODBORFV6TkY4M05UQXdNRFk1WHpnMU9EZ3lMbVJ2WXc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSWTSLOOPB0GCGC0035XWA0SWZWGHSWFHPOXSFC00POHHKKDGA0EGGDTWJC35YS50B0ZWGCJDGDQP44LKB4ZSTW34TSGHUSA41041054410RKGDVWXS543520ROTWXSQPMP0450YSB4VSSW14DC01QKWWTSFDJH50LKWTHGFC3025XWYSB0UWNKGGFDA0VSKPNO1145&cg=6617",
+          "localPath": "assets/files/doc-024.doc",
+          "ext": "DOC",
+          "size": 41984
+        }
+      ]
+    },
+    "49155": {
+      "slug": "49155",
+      "title": "朝陽科技大學校園性別事件申請調查或申復委任書",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-49155,c6617.php?Lang=zh-tw",
+      "section": "gender-equity-downloads",
+      "sectionTitle": "性平會下載專區",
+      "backUrl": "../gender-equity-downloads.html",
+      "backLabel": "返回性平會下載專區",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科技大學校園性別事件申請調查或申復委任書.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN6TDNCMFlWOHpORFkzTlY4M09UY3dOVFV6WHpBME5USTFMbVJ2WXc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSWTSLOKL3410GCCCYTXWTSSWEC45SWUSGG24FC2040CCKKDGA041GDZSKODCIC14B0UW104435QPRO34B4CD54IGLKCDUSNOPOQPYXDGFGVWYWVWXSRLYSWSROJDRL44NP04SS3430VSUW14DC01QKRKQOXT1024NOWWMOFC30NPKOWSJCWWXSNPGDSWB5ROB4OP54WS54FCEGMKPOTX05B004A4WWIGZWTS14ECRKMPNK0035NO40RO3050B4SSOKHHTT&cg=6617",
+          "localPath": "assets/files/doc-026.doc",
+          "ext": "DOC",
+          "size": 48128
+        }
+      ]
+    },
+    "49156": {
+      "slug": "49156",
+      "title": "朝陽科技大學事件撤回申請書",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-49156,c6617.php?Lang=zh-tw",
+      "section": "gender-equity-downloads",
+      "sectionTitle": "性平會下載專區",
+      "backUrl": "../gender-equity-downloads.html",
+      "backLabel": "返回性平會下載專區",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科技大學事件撤回申請書.doc",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMwTDNCMFlWOHpORFkzTmw4NE56QTJPVEV6WHpBME56RXhMbVJ2WXc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSWTSLOECB0ICNKQP35XWTSSWZWGHB4US00XSFC444401YXDGA0EGGDTWMO40LKUSB004MPLPGDUTSWSSUS45VWIGGGSTUSZTSSYT10IG10UWZWXS30MKGCDG34RKHC21GDNLRK&cg=6617",
+          "localPath": "assets/files/doc-025.doc",
+          "ext": "DOC",
+          "size": 35328
+        }
+      ]
+    },
+    "49157": {
+      "slug": "49157",
+      "title": "朝陽科技大學事件申復申請書",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/405-1058-49157,c6617.php?Lang=zh-tw",
+      "section": "gender-equity-downloads",
+      "sectionTitle": "性平會下載專區",
+      "backUrl": "../gender-equity-downloads.html",
+      "backLabel": "返回性平會下載專區",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科技大學申復申請書-1150521(依性平法第2.3章更新).docx",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemMxTDNCMFlWODBORGMxT0Y4eU1qZ3pNamxmT0RZME1USXVaRzlqZUE9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSWTSLOOPB0WSGC00MPXWA014MKRKKLUSCCYWFCNPPO44OOHCA0UWIGTWMODC3550B0YSXSUT35PKQPZWB445SW00SWVWQKICCCUXXXEDLKA0MOQOJGFHRL20RO10HCNPRL04DCSSB4LKPODGDC01SSSSLKFDXX24B0SXMOSTTWJG00WSJCUSHC0005ML31OKB0FCEGOOECFCQORKWWXT3550B0A4WWIGZWOOWSOPRKGDGCGGRLROB0YSZW50SW5054WXPKICLKMP1550A0PKICPKB0QLQL&cg=6617",
+          "localPath": "assets/files/doc-022.docx",
+          "ext": "DOCX",
+          "size": 36905
+        }
+      ]
+    },
+    "49896": {
+      "slug": "49896",
+      "title": "教育部性別平等教育委員會受理學生提案機制",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-49896,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news.html",
+      "backLabel": "返回性平會最新消息",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div>依教育部臺教學(三)字第1132805020號來函辦理</div>\n\t\n\t\n\t\n</div>",
+      "plainText": "依教育部臺教學(三)字第1132805020號來函辦理",
+      "attachments": [
+        {
+          "label": "教育部性平會受理學生提案來文.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek00TDNCMFlWOHpOVEl6T0Y4NE9UYzNNakJmTnpFMU9ERXVjR1Jt&fname=WSGGHGGHYW0011IH50PO30YWKKMO25HGYSB0NO24VX25LK4014JCA0B4LO10B0OKNOTSHH052004FGLORKPKTS34DGB0FH20TX35DCTSWSB030QKFHDCWXFCMKPOCDNLDGA054WSVW30HCLK50B044GCCCGDQPOOLKECYSSW1400GHUSDGQOHDXXDGVWYSGDTWB4PKYSQOJCTWICZTA1LKQPSWYWKORK00SSPKROKK04POPO&cg=6616",
+          "localPath": "assets/files/doc-017.pdf",
+          "ext": "PDF",
+          "size": 80392
+        },
+        {
+          "label": "教育部性平會受理學生提案流程圖.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek00TDNCMFlWOHpOVEl6T1Y4M05EVTNOVGM1WHpjeE5UZ3lMbkJrWmc9PQ==&fname=WSGGHGGHYW0011IH50PO30YWKKMO25HGYSB0NO24VX25LK4014JCA0B4LO10B0OKNOTSHH052004FGLORKPKTS34DGB0FH20TX35DCTSWSB030QKFHDCWXFCMKPOCDNLDGA054WSVW30HCLK50B044GCCCGDQPOOLKECYSSW1400STUSNOKKDH05DGFGMOSXTW14RLYS20RO50XSUTUXPOB0SSRO54SWUSDCROFCNOXW41KKWW04DHHG&cg=6616",
+          "localPath": "assets/files/doc-018.pdf",
+          "ext": "PDF",
+          "size": 121467
+        },
+        {
+          "label": "教育部性平會受理學生個人提案單.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek00TDNCMFlWOHpOVEkwTUY4M01URTVNRFUyWHpjeE5UZ3lMbTlrZEE9PQ==&fname=WSGGHGGHYW0011IH50PO30YWKKMO25HGYSB0NO24VX25LK4014JCA0B4LO10B0OKNOTSHH052004FGLORKPKTS34DGB0FH20TX35DCTSWSB030QKFHDCWXFCMKPOCDNLDGA054WSVW30HCLKWSB0ZWMKMLGDQPRO34B4XW5414OK45USA4WSTXXX44LKDGGDIGJGLOHC20RO14XSJDNPPOA5SSROZWA0USDCRPPKNOSS41KKWW04DHHG&cg=6616",
+          "localPath": "assets/files/doc-019.odt",
+          "ext": "ODT",
+          "size": 14486
+        }
+      ]
+    },
+    "50027": {
+      "slug": "50027",
+      "title": "會議紀錄",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-50027,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news.html",
+      "backLabel": "返回性平會最新消息",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "朝陽科技大學112學年度第1學期第1次.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHpOVE0yTWw4Mk1EazFOVFUyWHpVeE9EVTJMbkJrWmc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSW40HCWSB0DCICGGMPXWTS34MKB001USSSWXFCPOXW00KKDGA0NOXTZSDG40ICUSB024ICQPRL0440NK30YSDGOOOKGHQKSSWSB5050404MO14QOB4TSWW2024HGICML5130TSDCMKECB400POYWB0YWKKPPHHWW04DHHG&cg=6616",
+          "localPath": "assets/files/doc-014.pdf",
+          "ext": "PDF",
+          "size": 536578
+        },
+        {
+          "label": "朝陽科技大學112學年度第2學期第1次.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHpOVE0yTTE4MU56a3dOakkxWHpVeE9EVTNMbkJrWmc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSW40HCWSB0DCICGGMPXWTS34MKB001USSSWXFCPOXW00KKDGA0NOXTZSDG40ICUSB024ICQPRL0440YSQOYSDGOOOKGHQKSSWSB5050404MO14QOB4TSWW2024HGICML5130TSDCMKECB400POYWB0YWKKPPHHWW04DHHG&cg=6616",
+          "localPath": "assets/files/doc-015.pdf",
+          "ext": "PDF",
+          "size": 538102
+        },
+        {
+          "label": "朝陽科技大學113學年度第1學期第1次(公開).pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHpOVE0yTkY4ME16UTBPREV5WHpVeE9EVTNMbkJrWmc9PQ==&fname=WSGGHGGHWWCGA115HCPOWTMOZS30WTHGDGJC4010TXJDLK40OKJCFD54WW54FGOKPOPOGG01A404ROJGKOSW40HCWSB0DCIC00MPXWA034MKB001USSSWXFCPOXW00KKDGA0NOXTZSDG40ICUSB024ICQPRL0440NK30YSDGOOOKGHQKSSWSB5050404MO14QOB4TSWW2024HGICML5130TSDCMKECB450DC01SSNO00XX21EDA0NK24PKPKOO25RKFGGGMP00GDQP4434TS0154SS54PKSW&cg=6616",
+          "localPath": "assets/files/doc-016.pdf",
+          "ext": "PDF",
+          "size": 537310
+        }
+      ]
+    },
+    "66156": {
+      "slug": "66156",
+      "title": "115學年度第1學期法規小組會議召開日程表",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-66156,r578.php?Lang=zh-tw",
+      "section": "meetings",
+      "sectionTitle": "會議資訊",
+      "backUrl": "../meetings.html",
+      "backLabel": "返回會議資訊列表",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div><div class=\"table-responsive editorial-table-wrap\"><table class=\"table editorial-table\">\n\t<tbody>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><span><span>會議名稱<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>召開日期<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>提案送交<br />\n\t\t\t截止日期<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>地&nbsp; 點<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>審&nbsp; 議&nbsp; 提&nbsp; 案<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><span><span>第<span lang=\"EN-US\">1</span>次<span lang=\"EN-US\"></span><br />\n\t\t\t法規小組會議<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/10/7</span><br />\n\t\t\t<span lang=\"EN-US\"><span lang=\"EN-US\"></span></span><span><span>（三）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/9/24</span><br />\n\t\t\t<span><span>（四）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>行政大樓<span lang=\"EN-US\"></span><br />\n\t\t\t<span lang=\"EN-US\">4</span>樓會議室<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>擬提本學期第<span lang=\"EN-US\">2</span>次行政會議（<span lang=\"EN-US\">115.10.21</span>）暨<br />\n\t\t\t校務會議（<span lang=\"EN-US\">115.11.4</span>）訂修之法規<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><span><span>第<span lang=\"EN-US\">2</span>次<span lang=\"EN-US\"></span><br />\n\t\t\t法規小組會議<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/11/18</span><br />\n\t\t\t<span><span>（三）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/11/5</span><br />\n\t\t\t<span><span>（四）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>行政大樓<span lang=\"EN-US\"></span><br />\n\t\t\t<span lang=\"EN-US\">4</span>樓會議室<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>擬提本學期第<span lang=\"EN-US\">3</span>次行政會議（<span lang=\"EN-US\">115.12.2</span>）訂修之法規<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td>\n\t\t\t<p><span><span>第<span lang=\"EN-US\">3</span>次<span lang=\"EN-US\"></span><br />\n\t\t\t法規小組會議<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/12/30</span><br />\n\t\t\t<span><span>（三）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span lang=\"EN-US\">115/12/17</span><br />\n\t\t\t<span><span>（四）<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>行政大樓<span lang=\"EN-US\"></span><br />\n\t\t\t<span lang=\"EN-US\">4</span>樓會議室<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t\t<td>\n\t\t\t<p><span><span>擬提本學期<span lang=\"EN-US\">4</span>次行政會議（<span lang=\"EN-US\">116.1.13</span>）訂修之法規<span lang=\"EN-US\"></span></span></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t\t<tr>\n\t\t\t<td colspan=\"5\">\n\t\t\t<p>&nbsp;<span><span><span>說明：以上會議召開時間</span><u><span>均為下午</span></u><u><span lang=\"EN-US\">2</span></u><u><span>時</span></u><span>。若有異動，將另行通知。</span></span></span><span lang=\"EN-US\"></span></p>\n\t\t\t</td>\n\t\t</tr>\n\t</tbody>\n</table></div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "會議名稱 召開日期 提案送交 截止日期 地 點 審 議 提 案 第 1 次 法規小組會議 115/10/7 （三） 115/9/24 （四） 行政大樓 4 樓會議室 擬提本學期第 2 次行政會議（ 115.10.21 ）暨 校務會議（ 115.11.4 ）訂修之法規 第 2 次 法規小組會議 115/11/18 （三） 115/11/5 （四） 行政大樓 4 樓會議室 擬提本學期第 3 次行政會議（ 115.12.2 ）訂修之法規 第 3 次 法規小組會議 115/12/30 （三） 115/12/17 （四） 行政大樓 4 樓會議室 擬提本學期 4 次行政會議（ 116.1.13 ）訂修之法規 說明：以上會議召開時間 均為下午 2 時 。若有異動，將另行通知。",
+      "attachments": []
+    },
+    "66799": {
+      "slug": "66799",
+      "title": "教育部性別平等教育委員會受理學生提案作法",
+      "sourceUrl": "https://secret.cyut.edu.tw/p/406-1058-66799,r1584.php?Lang=zh-tw",
+      "section": "gender-equity-news",
+      "sectionTitle": "性平會最新消息",
+      "backUrl": "../gender-equity-news.html",
+      "backLabel": "返回性平會最新消息",
+      "bodyHtml": "<div>\n\t\n\t\t\n \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\n\t\n   <div></div>\n\t\n\t\n\t\n</div>",
+      "plainText": "",
+      "attachments": [
+        {
+          "label": "部性別平等教育委員會受理學生提案一案-函.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWODBOak0xTlY4M05UYzFNRE0xWHpBeE1EYzFMbkJrWmc9PQ==&fname=DGGGVWTSUSCCOOXXLOLKUSGDIGMOWTB1YSB0XSXSTXIDLK40FCNK24B4WS10JGEGSSWWHHLP2004XWLOZSXSTS14FGMO00LKGGMPXWTSYSMK45A4US5445FCDGLKHHJHDGA0HGZWTWJCDCICWSB044MK00GDQPROYSDCFCSWGGEC45US4444YTJH4410A0SXKO30B4ICQORONOICUT2504QP343020DGYSSS01QKSSWWTX10ED10SXMOXS30KK35KLB040XSUTRLDGB5NK30FCB4OOKKA0QKZTCCYX10VSTWDHDH&cg=6616",
+          "localPath": "assets/files/doc-011.pdf",
+          "ext": "PDF",
+          "size": 284010
+        },
+        {
+          "label": "教育部性別平等教育委員會受理學生提案流程圖.pdf",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWODBOak0xTmw4M05qSTFNek0yWHpBeE1EYzJMbkJrWmc9PQ==&fname=WSGGHGGHYW0011IH50PO30YWKKMO25HGYSB0NO24VX25LK4014JCA0B4LO10KLOKWWTS00IHA40405JGKOMOTSA1OPB0NOWSLPJDXWA0LKA4JG50FHHGB5PK44POCC11DGA0XWXTVWPK4025DGB0WSMPNPGDQPROXWECZS54IGOO01USTWLKLPXX4410A0SXKOJGMOHC20ROWSWS01A104VSYSB4GHDGDGKK01SSICQO45XTED10SXMOXS30KK35WSJCSSNKUTRLGGA5KPB4LOFGEC54FCFGPKPOTT3544POLK14PKJCUWXSECRO5035UTJDML4414NO1111&cg=6616",
+          "localPath": "assets/files/doc-012.pdf",
+          "ext": "PDF",
+          "size": 119100
+        },
+        {
+          "label": "部性別平等教育委員會受理學生提案-提案表.odt",
+          "originalUrl": "https://secret.cyut.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell6TDNCMFlWODBOak0xTjE4NU1qTXlOVE00WHpBeE1EYzJMbTlrZEE9PQ==&fname=DGGGVWTSUSCCOOXXLOLKUSGDIGMOWTB1YSB0XSXSTXIDLK40FCNK24B4WS10JGEGSSWWHHLP2004XWLOZSXSTS14FGMO00LKGGMPXWTSYSMK45A4US5445FCDGLKHHJHDGA0HGZWTWJCDCICWSB044MK00GDQPROYSDCFCSWGGEC45US4444YTJH4410A0SXKO30B4ICQORONOICUT2504QP343020DGYSSSDGA0YWXWXTJHLOHGRO24FCMO142520UWNO24IHIDDGA5ZWROFCB400KKA0SSGCCCVXZXVSTWDHDH&cg=6616",
+          "localPath": "assets/files/doc-013.odt",
+          "ext": "ODT",
+          "size": 11138
+        }
+      ]
+    }
+  }
+}
