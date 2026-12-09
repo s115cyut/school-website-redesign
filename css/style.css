@@ -369,13 +369,101 @@ body[data-lang="en"] .eyebrow-label {
   padding-bottom: 8px;
 }
 
+.brand-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 1rem;
+  min-width: 0;
+}
+
 .brand-logo-wrap {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
   padding: 0;
-  margin-right: 1rem;
+  margin-right: 0;
   min-width: 0;
+}
+
+.brand-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 1045;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  min-width: 12.75rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: 0 12px 30px -12px rgba(20, 20, 19, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -6px, 0);
+  transition: opacity 220ms var(--ease-out-expo), transform 260ms var(--ease-out-expo), visibility 220ms linear;
+}
+
+/* Invisible hover bridge so moving the cursor from logo to menu never drops hover */
+.brand-dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .brand-dropdown:hover .brand-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.brand-dropdown:has(:focus-visible) .brand-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.brand-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-charcoal);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-color) var(--ease-out-expo), color var(--dur-color) var(--ease-out-expo);
+}
+
+.brand-dropdown-item:hover,
+.brand-dropdown-item:focus-visible {
+  background-color: var(--bg-surface-card);
+  color: var(--accent);
+}
+
+.brand-dropdown-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+  transition: color var(--dur-color) var(--ease-out-expo);
+}
+
+.brand-dropdown-item:hover .brand-dropdown-icon,
+.brand-dropdown-item:focus-visible .brand-dropdown-icon {
+  color: var(--accent);
 }
 
 .brand-logo-img {
@@ -400,7 +488,7 @@ body[data-lang="en"] .eyebrow-label {
   }
 }
 
-/* Primary Nav Items (Anthropic pill discipline + independent stretchy spring underline, preserving Bootstrap dropdown caret ::after) */
+/* Primary Nav Items (Direct category links + independent stretchy spring underline) */
 .site-nav-wrap {
   position: relative;
 }
@@ -417,16 +505,6 @@ body[data-lang="en"] .eyebrow-label {
   align-items: center;
   gap: 2px;
   transition: background-color var(--dur-color) var(--ease-out-expo), color var(--dur-color) var(--ease-out-expo);
-}
-
-.site-nav .dropdown-toggle::after {
-  margin-left: 0.35em;
-  vertical-align: middle;
-  transition: transform var(--dur-color) var(--ease-out-expo);
-}
-
-.site-nav .dropdown-toggle[aria-expanded="true"]::after {
-  transform: rotate(180deg);
 }
 
 .site-nav .nav-link:hover,
@@ -464,46 +542,6 @@ body[data-lang="en"] .eyebrow-label {
   .site-nav-underline {
     display: none;
   }
-}
-
-/* Bootstrap Dropdown Menu harmonized (Concentric: 12px outer - 6px padding = 6px inner) */
-.site-nav .dropdown-menu {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--r-md);
-  padding: 6px;
-  margin-top: 8px;
-  box-shadow: 0 10px 28px -12px rgba(20, 20, 19, 0.14);
-  min-width: 13.5rem;
-}
-
-.site-nav .dropdown-item {
-  font-size: 0.875rem;
-  color: var(--ink-charcoal);
-  border-radius: 6px;
-  padding: 8px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  transition: background-color var(--dur-color) var(--ease-out-expo), color var(--dur-color) var(--ease-out-expo);
-}
-
-.site-nav .dropdown-item:hover,
-.site-nav .dropdown-item:focus-visible {
-  background-color: var(--bg-surface-card);
-  color: var(--ink);
-}
-
-.site-nav .dropdown-item.active {
-  background-color: var(--bg-surface-strong);
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.site-nav .dropdown-divider {
-  border-top-color: var(--hairline);
-  margin: 0.3rem 0;
 }
 
 /* Header Search Trigger & Mobile Toggler */
@@ -578,6 +616,61 @@ body[data-lang="en"] .eyebrow-label {
 .site-offcanvas .offcanvas-header {
   border-bottom: 1px solid var(--hairline);
   padding: 16px 20px;
+}
+
+.mobile-drawer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+
+.mobile-motion-btn {
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-drawer-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.mobile-drawer-logo {
+  height: 40px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mobile-drawer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-drawer-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .mobile-nav-group {
@@ -851,6 +944,14 @@ body[data-lang="en"] .eyebrow-label {
   background-color: var(--bg-surface-strong);
   overflow: hidden;
   contain: layout paint;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.hero-pager-view.is-dragging {
+  cursor: grabbing;
 }
 
 .hero-pager-strip {

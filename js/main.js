@@ -11,11 +11,10 @@
 
 (() => {
   /* ------------------------------------------------------------------------
-     0. Global Motion Preference Controller (OS + Header Toggle)
+     0. Global Motion Preference Controller (Default ON + Header/Sidebar Toggles)
      ------------------------------------------------------------------------ */
   const MOTION_STORAGE_KEY = 'cyut-reduce-motion';
-  const osMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motionToggleBtn = document.getElementById('motionToggleBtn');
+  const motionToggleBtns = [...document.querySelectorAll('.motion-toggle-btn')];
 
   const getStoredMotionPref = () => {
     try {
@@ -25,29 +24,33 @@
     }
   };
 
-  let motionReduced = (() => {
-    const stored = getStoredMotionPref();
-    if (stored === '1') return true;
-    if (stored === '0') return false;
-    return osMotionQuery.matches;
-  })();
+  // Default animations ON unless the user explicitly toggled animations off ('1')
+  let motionReduced = getStoredMotionPref() === '1';
 
   const isMotionReduced = () => motionReduced;
 
   const syncMotionToggleUI = () => {
     document.documentElement.classList.toggle('reduce-motion', motionReduced);
     document.documentElement.classList.toggle('motion-enabled', !motionReduced);
-    if (!motionToggleBtn) return;
+    if (motionToggleBtns.length === 0) return;
     const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
-    motionToggleBtn.classList.toggle('is-motion-off', motionReduced);
-    motionToggleBtn.setAttribute('aria-pressed', motionReduced ? 'true' : 'false');
-    if (motionReduced) {
-      motionToggleBtn.setAttribute('title', isEn ? 'Animations disabled (click to enable)' : '已取消動畫（點擊恢復）');
-      motionToggleBtn.setAttribute('aria-label', isEn ? 'Animations disabled, click to enable animations' : '已取消動畫，點擊恢復網站動畫');
-    } else {
-      motionToggleBtn.setAttribute('title', isEn ? 'Disable animations' : '取消動畫');
-      motionToggleBtn.setAttribute('aria-label', isEn ? 'Disable website animations' : '取消網站動畫');
-    }
+    motionToggleBtns.forEach((btn) => {
+      btn.classList.toggle('is-motion-off', motionReduced);
+      btn.setAttribute('aria-pressed', motionReduced ? 'true' : 'false');
+      if (motionReduced) {
+        btn.setAttribute('title', isEn ? 'Animations disabled (click to enable)' : '已取消動畫（點擊恢復）');
+        btn.setAttribute('aria-label', isEn ? 'Animations disabled, click to enable animations' : '已取消動畫，點擊恢復網站動畫');
+      } else {
+        btn.setAttribute('title', isEn ? 'Disable animations' : '取消動畫');
+        btn.setAttribute('aria-label', isEn ? 'Disable website animations' : '取消網站動畫');
+      }
+      const labelEl = btn.querySelector('.motion-toggle-label');
+      if (labelEl) {
+        labelEl.textContent = motionReduced
+          ? (isEn ? 'Motion: Off' : '動畫：關')
+          : (isEn ? 'Motion: On' : '動畫：開');
+      }
+    });
   };
 
   const setMotionReduced = (reduced, persist = true) => {
@@ -65,19 +68,11 @@
 
   syncMotionToggleUI();
 
-  if (motionToggleBtn) {
-    motionToggleBtn.addEventListener('click', () => {
+  motionToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
       setMotionReduced(!motionReduced, true);
     });
-  }
-
-  if (osMotionQuery.addEventListener) {
-    osMotionQuery.addEventListener('change', (e) => {
-      if (getStoredMotionPref() === null) {
-        setMotionReduced(e.matches, false);
-      }
-    });
-  }
+  });
 
   window.addEventListener('cyut:langchange', syncMotionToggleUI);
 
@@ -163,6 +158,13 @@
 
     window.addEventListener('cyut:langchange', () => syncLangPill(true));
     window.addEventListener('resize', () => syncLangPill(false));
+    const drawerHost = group.closest('.offcanvas');
+    if (drawerHost) {
+      drawerHost.addEventListener('show.bs.offcanvas', () => {
+        window.requestAnimationFrame(() => syncLangPill(false));
+      });
+      drawerHost.addEventListener('shown.bs.offcanvas', () => syncLangPill(false));
+    }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => syncLangPill(false));
     }
@@ -937,6 +939,11 @@
 
         const newTitle = doc.title || document.title;
         document.title = newTitle;
+        const curSourceLink = document.querySelector('.brand-source-link');
+        const nextSourceLink = doc.querySelector('.brand-source-link');
+        if (curSourceLink && nextSourceLink && nextSourceLink.getAttribute('href')) {
+          curSourceLink.setAttribute('href', nextSourceLink.getAttribute('href'));
+        }
         if (window.CYUT_I18N) {
           if (typeof window.CYUT_I18N.setOriginalTitle === 'function') {
             window.CYUT_I18N.setOriginalTitle(newTitle);
@@ -1092,6 +1099,15 @@
     let autoTimer = AUTOPLAY_SEC;
     let ready = false;
     let isHovered = false;
+    let isSwiping = false;
+    let dragActive = false;
+    let dragPointerId = null;
+    let dragLocked = null; // null | 'x' | 'y'
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragLastX = 0;
+    let dragStartTime = 0;
+    let dragViewW = 1;
     let lastTime = performance.now();
 
     const syncDotsAria = (idx) => {
@@ -1455,6 +1471,105 @@
       if (zoomState === 'open') heroPager.classList.remove('is-btn-near');
     });
 
+    // Touch & pointer horizontal swipe gesture to switch carousel slides
+    const resetSwipeState = () => {
+      dragActive = false;
+      isSwiping = false;
+      dragLocked = null;
+      dragPointerId = null;
+      heroPagerView.classList.remove('is-dragging');
+    };
+
+    heroPagerView.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target && e.target.closest('#heroInspectBtn')) return;
+      if (zoomState === 'closing') return;
+      dragActive = true;
+      isSwiping = true;
+      dragPointerId = e.pointerId;
+      dragLocked = null;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragLastX = e.clientX;
+      dragStartTime = performance.now();
+      dragViewW = Math.max(1, heroPagerView.getBoundingClientRect().width);
+    });
+
+    heroPagerView.addEventListener('pointermove', (e) => {
+      if (!dragActive || e.pointerId !== dragPointerId) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      dragLastX = e.clientX;
+
+      if (dragLocked === null) {
+        if (Math.hypot(dx, dy) < 8) return;
+        if (Math.abs(dx) > Math.abs(dy) * 1.1) {
+          dragLocked = 'x';
+          heroPagerView.classList.add('is-dragging');
+          try {
+            heroPagerView.setPointerCapture(e.pointerId);
+          } catch {
+            // ignore capture errors
+          }
+        } else {
+          dragLocked = 'y';
+          resetSwipeState();
+          return;
+        }
+      }
+
+      if (dragLocked === 'x') {
+        let deltaSlides = -dx / dragViewW;
+        if ((cur === 0 && deltaSlides < 0) || (cur === total - 1 && deltaSlides > 0)) {
+          deltaSlides *= 0.35;
+        }
+        if (!isMotionReduced()) {
+          P.x = cur + deltaSlides;
+          P.t = P.x;
+          P.v = 0;
+          renderPager(false);
+        }
+      }
+    });
+
+    const finishSwipe = (e, cancelled = false) => {
+      if (!dragActive || (e && e.pointerId !== dragPointerId)) return;
+      const wasHorizontal = dragLocked === 'x';
+      const endX = e && typeof e.clientX === 'number' ? e.clientX : dragLastX;
+      const dx = endX - dragStartX;
+      const elapsed = Math.max(16, performance.now() - dragStartTime);
+      const velocity = dx / elapsed; // px/ms
+
+      if (e && heroPagerView.hasPointerCapture && heroPagerView.hasPointerCapture(e.pointerId)) {
+        try {
+          heroPagerView.releasePointerCapture(e.pointerId);
+        } catch {
+          // ignore release errors
+        }
+      }
+
+      resetSwipeState();
+
+      if (!wasHorizontal) return;
+
+      const threshold = Math.min(72, dragViewW * 0.14);
+      if (!cancelled && (dx < -threshold || (dx < -22 && velocity < -0.32))) {
+        userGo((cur + 1) % total);
+      } else if (!cancelled && (dx > threshold || (dx > 22 && velocity > 0.32))) {
+        userGo((cur - 1 + total) % total);
+      } else {
+        go(cur, false);
+      }
+    };
+
+    heroPagerView.addEventListener('pointerup', (e) => finishSwipe(e, false));
+    heroPagerView.addEventListener('pointercancel', (e) => finishSwipe(e, true));
+
+    // Prevent browser horizontal scroll/navigation rubber-band while actively swiping carousel on touchscreens
+    heroPagerView.addEventListener('touchmove', (e) => {
+      if (dragLocked === 'x') e.preventDefault();
+    }, { passive: false });
+
     if (heroZoomBackdrop) {
       heroZoomBackdrop.addEventListener('click', closeHeroZoom);
     }
@@ -1525,7 +1640,7 @@
         clock += dt;
 
         // Keep auto-switching slides even when visual animations are disabled (snaps cleanly without spring glide)
-        if (!isHovered && zoomState === 'closed' && !document.querySelector('.modal.show')) {
+        if (!isHovered && !isSwiping && zoomState === 'closed' && !document.querySelector('.modal.show')) {
           if (clock >= userUntil) {
             autoTimer -= dt;
             if (autoTimer <= 0) {
@@ -1535,7 +1650,7 @@
           }
         }
 
-        if (!isMotionReduced()) {
+        if (!isMotionReduced() && dragLocked !== 'x') {
           const isSettled =
             Math.abs(P.x - P.t) < 0.0004 && Math.abs(P.v) < 0.001 &&
             Math.abs(A.x - A.t) < 0.08 && Math.abs(A.v) < 0.4 &&

@@ -18,6 +18,9 @@
     '回首頁': 'Home',
     '回朝陽首頁': 'CYUT Main Site',
     '聯絡我們': 'Contact Us',
+    '前往原網站': 'Original Website',
+    '快速連結': 'Quick Links',
+    '顯示與語系設定': 'Display & Language Settings',
     '搜尋': 'Search',
     '關鍵字': 'Keywords',
     '秘書處站內搜尋': 'Search Office of Secretariat',
@@ -341,8 +344,8 @@
         if (!parent) return NodeFilter.FILTER_REJECT;
         const tag = parent.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
-        // Skip switching buttons themselves so "繁中 / EN" stays fixed
-        if (parent.closest('.lang-switch-group')) return NodeFilter.FILTER_REJECT;
+        // Skip switching buttons themselves so "繁中 / EN" & motion toggle labels stay controlled directly
+        if (parent.closest('.lang-switch-group') || parent.closest('.motion-toggle-btn')) return NodeFilter.FILTER_REJECT;
         // Preserve long verbatim Chinese statutory/publication body prose as-is
         if (parent.closest('.reading-prose')) return NodeFilter.FILTER_REJECT;
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;

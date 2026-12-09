@@ -39,6 +39,7 @@ const ICONS = {
   motionOff: `<svg class="icon-motion-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="12" r="5"/><path d="M4 12h3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>`,
   menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
   external: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  mail: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
   download: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
   arrowLeft: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
   arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
@@ -429,31 +430,12 @@ function renderLayout({
     ? '朝陽科技大學秘書處官方網站，提供會議資訊、全校法規、性別平等教育委員會專區、組織編制與常用表單下載服務。'
     : `${pageTitle} — 朝陽科技大學秘書處（Office of Secretariat, CYUT）公開資訊、法規表單與業務窗口。`;
 
-  // Desktop Bootstrap 5 Navbar items
+  // Desktop Bootstrap 5 Navbar items (direct top-level links without dropdown menus or carets)
   const desktopNavHtml = NAV_TREE.map((item) => {
     const isActive = activeNav === item.id;
-    if (!item.children || item.children.length === 0) {
-      return `
-        <li class="nav-item">
-          <a class="nav-link${isActive ? ' active' : ''}" data-nav-id="${item.id}" href="${resolveHref(item.href, rootPrefix)}"${isActive ? ' aria-current="page"' : ''}>${esc(item.label)}</a>
-        </li>`;
-    }
-    const ddItems = item.children.map((sub) => {
-      const subActive = !sub.external && activePage === sub.href;
-      const href = resolveHref(sub.href, rootPrefix, sub.external);
-      const attrs = sub.external || sub.fileBadge ? ' target="_blank" rel="noopener noreferrer"' : '';
-      const trailing = sub.external
-        ? `<span class="text-muted">${ICONS.external}</span>`
-        : sub.fileBadge
-          ? `<span class="${chipClass(sub.fileBadge)}">${esc(sub.fileBadge)}</span>`
-          : '';
-      return `<li><a class="dropdown-item${subActive ? ' active' : ''}" href="${href}"${attrs}><span>${esc(sub.label)}</span>${trailing}</a></li>`;
-    }).join('');
-
     return `
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle${isActive ? ' active' : ''}" data-nav-id="${item.id}" href="${resolveHref(item.href, rootPrefix)}" role="button" data-bs-toggle="dropdown" aria-expanded="false">${esc(item.label)}</a>
-        <ul class="dropdown-menu">${ddItems}</ul>
+      <li class="nav-item">
+        <a class="nav-link${isActive ? ' active' : ''}" data-nav-id="${item.id}" href="${resolveHref(item.href, rootPrefix)}"${isActive ? ' aria-current="page"' : ''}>${esc(item.label)}</a>
       </li>`;
   }).join('');
 
@@ -498,7 +480,7 @@ function renderLayout({
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${rootPrefix}assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="${rootPrefix}css/style.css">
-  <script>try{var rm=localStorage.getItem('cyut-reduce-motion');if(rm==='1'){document.documentElement.classList.add('reduce-motion');}else if(rm==='0'){document.documentElement.classList.add('motion-enabled');}}catch(e){}</script>
+  <script>try{var rm=localStorage.getItem('cyut-reduce-motion');if(rm==='1'){document.documentElement.classList.add('reduce-motion');}else{document.documentElement.classList.add('motion-enabled');}}catch(e){document.documentElement.classList.add('motion-enabled');}</script>
 </head>
 <body data-root="${rootPrefix}">
   <div class="top-progress-bar" id="topProgressBar" aria-hidden="true"></div>
@@ -508,17 +490,24 @@ function renderLayout({
   <header class="site-header" id="siteHeader">
     <nav class="navbar navbar-expand-lg" aria-label="主要導覽">
       <div class="container-xl">
-        <a class="navbar-brand brand-logo-wrap" href="${rootPrefix}index.html" aria-label="朝陽科技大學秘書處首頁">
-          <img class="brand-logo-img" src="${rootPrefix}assets/images/logo-secretariat.png" alt="朝陽科技大學 CYUT 秘書處 OFFICE OF SECRETARIAT" width="1401" height="346">
-        </a>
+        <div class="brand-dropdown">
+          <a class="navbar-brand brand-logo-wrap" href="${rootPrefix}index.html" aria-label="朝陽科技大學秘書處首頁">
+            <img class="brand-logo-img" src="${rootPrefix}assets/images/logo-secretariat.png" alt="朝陽科技大學 CYUT 秘書處 OFFICE OF SECRETARIAT" width="1401" height="346">
+          </a>
+          <ul class="brand-dropdown-menu" role="menu" aria-label="快速連結">
+            <li role="none"><a class="brand-dropdown-item" role="menuitem" href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer"><span>回朝陽首頁</span><span class="brand-dropdown-icon">${ICONS.external}</span></a></li>
+            <li role="none"><a class="brand-dropdown-item" role="menuitem" href="mailto:secret@cyut.edu.tw"><span>聯絡我們</span><span class="brand-dropdown-icon">${ICONS.mail}</span></a></li>
+            <li role="none"><a class="brand-dropdown-item brand-source-link" role="menuitem" href="${esc(sourceUrl || data.sourceBase)}" target="_blank" rel="noopener noreferrer"><span>前往原網站</span><span class="brand-dropdown-icon">${ICONS.external}</span></a></li>
+          </ul>
+        </div>
 
         <div class="d-flex align-items-center gap-2 order-lg-3">
-          <div class="lang-switch-group" role="group" aria-label="語系切換">
+          <div class="lang-switch-group d-none d-lg-inline-flex" role="group" aria-label="語系切換">
             <span class="lang-switch-pill" aria-hidden="true"></span>
             <button type="button" class="lang-switch-btn is-active" data-set-lang="zh-tw" aria-pressed="true">繁中</button>
             <button type="button" class="lang-switch-btn" data-set-lang="en" aria-pressed="false">EN</button>
           </div>
-          <button type="button" class="btn-oat-icon btn-oat-square motion-toggle-btn" id="motionToggleBtn" aria-pressed="false" aria-label="取消網站動畫" title="取消動畫">
+          <button type="button" class="btn-oat-icon btn-oat-square motion-toggle-btn d-none d-lg-inline-flex" id="motionToggleBtn" aria-pressed="false" aria-label="取消網站動畫" title="取消動畫">
             ${ICONS.motionOn}${ICONS.motionOff}
           </button>
           <button type="button" class="btn-oat-icon btn-oat-square" data-bs-toggle="modal" data-bs-target="#siteSearchModal" aria-label="開啟站內搜尋" title="搜尋">
@@ -548,13 +537,26 @@ function renderLayout({
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉選單"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
+      <div class="mobile-drawer-controls" aria-label="顯示與語系設定">
+        <div class="lang-switch-group" role="group" aria-label="語系切換">
+          <span class="lang-switch-pill" aria-hidden="true"></span>
+          <button type="button" class="lang-switch-btn is-active" data-set-lang="zh-tw" aria-pressed="true">繁中</button>
+          <button type="button" class="lang-switch-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="btn-oat-icon motion-toggle-btn mobile-motion-btn" id="mobileMotionToggleBtn" aria-pressed="false" aria-label="取消網站動畫" title="取消動畫">
+          ${ICONS.motionOn}${ICONS.motionOff}<span class="motion-toggle-label">動畫：開</span>
+        </button>
+      </div>
       <nav aria-label="行動版導覽">
         ${mobileNavHtml}
       </nav>
-      <div class="mt-auto pt-4 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex flex-wrap gap-3 small">
-          <a class="link-editorial" href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer">回朝陽首頁 ${ICONS.external}</a>
-          <a class="link-editorial" href="mailto:secret@cyut.edu.tw">聯絡我們</a>
+      <div class="mobile-drawer-footer mt-auto pt-4 border-top">
+        <a class="mobile-drawer-brand" href="${rootPrefix}index.html" aria-label="朝陽科技大學秘書處首頁">
+          <img class="mobile-drawer-logo" src="${rootPrefix}assets/images/logo-secretariat.png" alt="朝陽科技大學 CYUT 秘書處 OFFICE OF SECRETARIAT" width="1401" height="346">
+        </a>
+        <div class="mobile-drawer-actions">
+          <a class="btn-oat mobile-drawer-btn" href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer"><span>回朝陽首頁</span>${ICONS.external}</a>
+          <a class="btn-paper mobile-drawer-btn" href="mailto:secret@cyut.edu.tw"><span>聯絡我們</span>${ICONS.mail}</a>
         </div>
       </div>
     </div>
