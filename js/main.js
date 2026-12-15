@@ -875,11 +875,13 @@
         else l.removeAttribute('aria-current');
       });
 
-      // Keep desktop navbar dropdown & mobile drawer sublink active highlights in sync
-      document.querySelectorAll('.site-nav .dropdown-item, .mobile-sublinks a').forEach((item) => {
+      // Keep desktop navbar dropdown & mobile drawer active highlights in sync
+      document.querySelectorAll('.site-nav .dropdown-item, .mobile-sublinks a, .mobile-nav-primary').forEach((item) => {
         if (!item.getAttribute('href') || item.target === '_blank') return;
         const match = normalizePath(item.href) === pathname;
         item.classList.toggle('active', match);
+        if (match) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
       });
     };
 
@@ -1818,6 +1820,88 @@
       e.preventDefault();
     }
   }, { passive: false });
+
+  /* ------------------------------------------------------------------------
+     6. Mobile Offcanvas Sidebar Collapsible Groups (Clean Accordion Hierarchy)
+     ------------------------------------------------------------------------ */
+  const mobileDrawer = document.getElementById('mobileNavDrawer');
+  if (mobileDrawer) {
+    const mobileGroups = [...mobileDrawer.querySelectorAll('.mobile-nav-group')];
+    const toggleRecords = [];
+
+    const syncToggleAria = (rec) => {
+      const expanded = rec.group.classList.contains('is-expanded');
+      const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+      const labelText = (rec.primary.textContent || '').trim();
+      rec.toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      rec.toggle.setAttribute('aria-label', isEn
+        ? `${expanded ? 'Collapse' : 'Expand'} ${labelText} submenu`
+        : `${expanded ? '收合' : '展開'}「${labelText}」子選單`);
+    };
+
+    const setGroupExpanded = (rec, expanded) => {
+      rec.group.classList.toggle('is-expanded', expanded);
+      syncToggleAria(rec);
+    };
+
+    mobileGroups.forEach((group, idx) => {
+      const primary = group.querySelector(':scope > .mobile-nav-primary');
+      const sublinks = group.querySelector(':scope > .mobile-sublinks');
+      if (!primary || !sublinks) return;
+
+      const head = document.createElement('div');
+      head.className = 'mobile-nav-head';
+      group.insertBefore(head, primary);
+      head.appendChild(primary);
+
+      const subId = `mobileSubNavGroup${idx + 1}`;
+      const collapseWrap = document.createElement('div');
+      collapseWrap.className = 'mobile-sublinks-collapse';
+      collapseWrap.id = subId;
+
+      const collapseInner = document.createElement('div');
+      collapseInner.className = 'mobile-sublinks-inner';
+      collapseInner.appendChild(sublinks);
+      collapseWrap.appendChild(collapseInner);
+      group.appendChild(collapseWrap);
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'mobile-nav-toggle';
+      toggle.setAttribute('aria-controls', subId);
+      toggle.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      head.appendChild(toggle);
+
+      const rec = { group, primary, toggle };
+      toggleRecords.push(rec);
+
+      const hasActive = !!group.querySelector('.mobile-nav-primary.active, .mobile-sublinks a.active');
+      setGroupExpanded(rec, hasActive);
+
+      toggle.addEventListener('click', () => {
+        const nextState = !group.classList.contains('is-expanded');
+        if (nextState) {
+          toggleRecords.forEach((other) => {
+            if (other !== rec) setGroupExpanded(other, false);
+          });
+        }
+        setGroupExpanded(rec, nextState);
+      });
+    });
+
+    mobileDrawer.addEventListener('show.bs.offcanvas', () => {
+      const activeRec = toggleRecords.find((rec) =>
+        rec.group.querySelector('.mobile-nav-primary.active, .mobile-sublinks a.active')
+      );
+      if (activeRec) {
+        toggleRecords.forEach((rec) => setGroupExpanded(rec, rec === activeRec));
+      }
+    });
+
+    window.addEventListener('cyut:langchange', () => {
+      toggleRecords.forEach(syncToggleAria);
+    });
+  }
 
   // Keyboard shortcut "/" or Cmd/Ctrl+K opens site search when not typing in an input
   document.addEventListener('keydown', (e) => {
