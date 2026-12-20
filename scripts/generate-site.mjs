@@ -537,23 +537,20 @@ function renderLayout({
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉選單"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
-      <div class="mobile-drawer-controls" aria-label="顯示與語系設定">
-        <div class="lang-switch-group" role="group" aria-label="語系切換">
-          <span class="lang-switch-pill" aria-hidden="true"></span>
-          <button type="button" class="lang-switch-btn is-active" data-set-lang="zh-tw" aria-pressed="true">繁中</button>
-          <button type="button" class="lang-switch-btn" data-set-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button type="button" class="btn-oat-icon motion-toggle-btn mobile-motion-btn" id="mobileMotionToggleBtn" aria-pressed="false" aria-label="取消網站動畫" title="取消動畫">
-          ${ICONS.motionOn}${ICONS.motionOff}<span class="motion-toggle-label">動畫：開</span>
-        </button>
-      </div>
       <nav aria-label="行動版導覽">
         ${mobileNavHtml}
       </nav>
-      <div class="mobile-drawer-footer mt-auto pt-4 border-top">
-        <a class="mobile-drawer-brand" href="${rootPrefix}index.html" aria-label="朝陽科技大學秘書處首頁">
-          <img class="mobile-drawer-logo" src="${rootPrefix}assets/images/logo-secretariat.png" alt="朝陽科技大學 CYUT 秘書處 OFFICE OF SECRETARIAT" width="1401" height="346">
-        </a>
+      <div class="mobile-drawer-footer mt-auto">
+        <div class="mobile-drawer-controls-row" aria-label="顯示與語系設定">
+          <div class="lang-switch-group" role="group" aria-label="語系切換">
+            <span class="lang-switch-pill" aria-hidden="true"></span>
+            <button type="button" class="lang-switch-btn is-active" data-set-lang="zh-tw" aria-pressed="true">繁中</button>
+            <button type="button" class="lang-switch-btn" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="btn-oat-icon motion-toggle-btn mobile-motion-btn" id="mobileMotionToggleBtn" aria-pressed="false" aria-label="取消網站動畫" title="取消動畫">
+            ${ICONS.motionOn}${ICONS.motionOff}<span class="motion-toggle-label">動畫：開</span>
+          </button>
+        </div>
         <div class="mobile-drawer-actions">
           <a class="btn-oat mobile-drawer-btn" href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer"><span>回朝陽首頁</span>${ICONS.external}</a>
           <a class="btn-paper mobile-drawer-btn" href="mailto:secret@cyut.edu.tw"><span>聯絡我們</span>${ICONS.mail}</a>
@@ -571,30 +568,15 @@ function renderLayout({
   <footer class="site-footer py-5 mt-5">
     <div class="container-xl">
       <div class="row g-4 g-lg-5">
-        <div class="col-12 col-lg-6">
-          <h2 class="font-serif h5 mb-3">朝陽科技大學 秘書處</h2>
+        <div class="col-12 col-md-6">
+          <h2 class="font-serif h5 mb-3">朝陽科技大學</h2>
           <p class="mb-2">地址：413310臺中市霧峰區吉峰東路168號<br>168, Jifeng E. Rd., Wufeng District, Taichung, 413310 Taiwan, R.O.C.</p>
-          <p class="mb-0">電話：886-4-23323000 ext. 3013-3018、3731-3736<br>傳真：886-4-23742311｜ 電子信箱：<a href="mailto:secret@cyut.edu.tw">secret@cyut.edu.tw</a></p>
+          <p class="mb-0">電話：886-4-23323000｜傳真：886-4-23742311<br>電子信箱：<a href="mailto:secret@cyut.edu.tw">secret@cyut.edu.tw</a></p>
         </div>
 
-        <div class="col-6 col-md-6 col-lg-3">
-          <h3>本處業務</h3>
-          <ul class="list-unstyled d-grid gap-2 mb-0">
-            <li><a href="${rootPrefix}secretary-general.html">秘書長</a></li>
-            <li><a href="${rootPrefix}organization.html">組織編制</a></li>
-            <li><a href="${rootPrefix}regulations.html">全校法規</a></li>
-            <li><a href="${rootPrefix}meetings.html">會議資訊</a></li>
-          </ul>
-        </div>
-
-        <div class="col-6 col-md-6 col-lg-3">
-          <h3>專區與下載</h3>
-          <ul class="list-unstyled d-grid gap-2 mb-0">
-            <li><a href="${rootPrefix}gender-equity.html">性別平等教育委員會</a></li>
-            <li><a href="${rootPrefix}downloads.html">資料下載</a></li>
-            <li><a href="${rootPrefix}links.html">相關連結</a></li>
-            <li><a href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer">回朝陽首頁</a></li>
-          </ul>
+        <div class="col-12 col-md-6">
+          <h2 class="font-serif h5 mb-3">朝陽科技大學 秘書處</h2>
+          <p class="mb-0">地點：行政大樓三樓<br>電話：(04)2332-3000 分機 3013–3018、3731–3736</p>
         </div>
       </div>
     </div>
@@ -798,9 +780,6 @@ function buildHomePage() {
     return `
     <div class="hero-pager-slide" data-caption="${esc(displayCaption)}" data-display-src="${displaySrc}" role="tabpanel" aria-label="第 ${i + 1} 張橫幅">
       <img class="hero-slide-img" src="${displaySrc}" alt="${esc(cleanAlt)}" width="2000" height="721" loading="eager" decoding="async" draggable="false">
-      <div class="hero-slide-caption-badge">
-        <span class="hero-slide-caption-text">${esc(displayCaption)}</span>
-      </div>
     </div>
   `;
   }).join('');
@@ -812,17 +791,9 @@ function buildHomePage() {
   const meetingPdf = data.standaloneFiles.meetingSchedulePdf;
 
   const body = `
-    <!-- Band 1: Clean Masthead + Pagination Dots Spring Carousel (Exact 6460x2330 Ratio) -->
+    <!-- Band 1: Pagination Dots Spring Carousel with Fixed Bottom-Left Brand Overlay -->
     <section class="home-hero-band py-4">
       <div class="container-xl">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-3">
-          <div>
-            <div class="eyebrow-label mb-1">OFFICE OF SECRETARIAT · CYUT</div>
-            <h1 class="page-title mb-0">朝陽科技大學 秘書處</h1>
-          </div>
-          <p class="hero-meta-line mb-0 font-mono-meta">行政大樓三樓 · 電話 (04)2332-3000 分機 3013–3018、3731–3736</p>
-        </div>
-
         <!-- Pagination Dots Spring Carousel (direct in-place spring zoom, no separate white-framed modal) -->
         <div class="hero-pager-slot" id="heroPagerSlot">
           <div class="hero-zoom-backdrop" id="heroZoomBackdrop" aria-hidden="true"></div>
@@ -830,6 +801,10 @@ function buildHomePage() {
             <div class="hero-pager-view" id="heroPagerView" role="region" aria-roledescription="carousel" aria-label="秘書處輪播橫幅">
               <div class="hero-pager-strip" id="heroPagerStrip">
                 ${slidesHtml}
+              </div>
+              <div class="hero-brand-overlay">
+                <div class="eyebrow-label hero-brand-eyebrow mb-1">OFFICE OF SECRETARIAT · CYUT</div>
+                <h1 class="hero-brand-title mb-0">朝陽科技大學 秘書處</h1>
               </div>
               <button type="button" class="hero-inspect-btn" id="heroInspectBtn" aria-expanded="false" aria-label="放大檢視此橫幅">
                 <span class="hero-inspect-icon-expand">${ICONS.expand}</span>
@@ -968,10 +943,102 @@ function buildHomePage() {
                 </div>
               </div>
             </div>
+
+            <!-- Integrated Featured Links (inside main col-lg-8 to match width above) -->
+            <div class="featured-links-integrated mt-5 pt-4 border-top" id="featuredLinksSection" data-reveal>
+              <div class="featured-links-layout">
+                <div class="featured-links-panel">
+                  <div class="featured-links-header mb-2">
+                    <div class="eyebrow-label mb-1">FEATURED LINKS</div>
+                    <div class="featured-links-title-row">
+                      <h2 class="section-heading mb-0">熱門連結</h2>
+                      <button type="button" class="btn-oat-icon swipe-deck-expand-btn d-lg-none" aria-expanded="false" aria-controls="featuredLinksDeck">
+                        ${ICONS.expand}<span class="swipe-deck-expand-label">全部顯示</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="swipe-deck-meta-bar">
+                    <p class="small text-muted mb-0 swipe-deck-hint-text">左右滑動卡片循環瀏覽，或切換全部顯示。</p>
+                    <div class="swipe-deck-toolbar d-none d-lg-inline-flex">
+                      <div class="swipe-deck-controls" aria-label="熱門連結卡片控制">
+                        <button type="button" class="btn-oat-icon btn-oat-square swipe-deck-btn" id="featuredDeckPrev" aria-label="上一張熱門連結">
+                          ${ICONS.chevronLeft}
+                        </button>
+                        <span class="swipe-deck-counter font-mono-meta" id="featuredDeckCounter" aria-live="polite">01 / 03</span>
+                        <button type="button" class="btn-oat-icon btn-oat-square swipe-deck-btn" id="featuredDeckNext" aria-label="下一張熱門連結">
+                          ${ICONS.chevronRight}
+                        </button>
+                      </div>
+                      <button type="button" class="btn-oat-icon swipe-deck-expand-btn" id="featuredDeckExpandBtn" aria-expanded="false" aria-controls="featuredLinksDeck">
+                        ${ICONS.expand}<span class="swipe-deck-expand-label">全部顯示</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="swipe-deck-stage">
+                <div class="swipe-deck" id="featuredLinksDeck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="熱門連結滑動卡片堆疊">
+                  <article class="swipe-deck-card" data-deck-index="0">
+                    <div class="swipe-deck-media">
+                      <img src="assets/images/link-cyut.jpg" alt="朝陽科技大學圖片" width="366" height="400" draggable="false">
+                    </div>
+                    <div class="swipe-deck-body">
+                      <h3 class="font-serif h5 mb-0">
+                        <a class="swipe-deck-title-link text-decoration-none" href="http://web.cyut.edu.tw/bin/home.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">朝陽科技大學</a>
+                      </h3>
+                      <ul class="swipe-deck-links list-unstyled mb-0">
+                        <li><a class="link-editorial" href="https://www.facebook.com/cyut.edu/?hc_ref=ARRfAGmM0ig8HHhdH_xGx3rjTLX03-bnLxvW9cVWh0himTlo73Ql-_IWDoNBLpRMZHk" target="_blank" rel="noopener noreferrer">朝陽官方FB ${ICONS.external}</a></li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <article class="swipe-deck-card" data-deck-index="1">
+                    <div class="swipe-deck-media">
+                      <img src="assets/images/link-alumni.jpg" alt="朝陽校友會圖片" width="366" height="400" draggable="false">
+                    </div>
+                    <div class="swipe-deck-body">
+                      <h3 class="font-serif h5 mb-0">
+                        <a class="swipe-deck-title-link text-decoration-none" href="http://www.cyutalumni.com.tw/" target="_blank" rel="noopener noreferrer">朝陽校友會</a>
+                      </h3>
+                      <ul class="swipe-deck-links list-unstyled mb-0">
+                        <li><a class="link-editorial" href="https://zh-tw.facebook.com/%E6%9C%9D%E9%99%BD%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E6%A0%A1%E5%8F%8B%E6%9C%83-276735632507471/" target="_blank" rel="noopener noreferrer">校友FB ${ICONS.external}</a></li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <article class="swipe-deck-card" data-deck-index="2">
+                    <div class="swipe-deck-media">
+                      <img src="assets/images/link-moe.jpg" alt="教育部圖片" width="365" height="400" draggable="false">
+                    </div>
+                    <div class="swipe-deck-body">
+                      <h3 class="font-serif h5 mb-0">
+                        <a class="swipe-deck-title-link text-decoration-none" href="https://www.edu.tw/" target="_blank" rel="noopener noreferrer">教育部</a>
+                      </h3>
+                      <ul class="swipe-deck-links list-unstyled mb-0">
+                        <li><a class="link-editorial" href="http://edu.law.moe.gov.tw/LawQuery.aspx" target="_blank" rel="noopener noreferrer">法令規章 ${ICONS.external}</a></li>
+                        <li><a class="link-editorial" href="http://edu.law.moe.gov.tw/index.aspx" target="_blank" rel="noopener noreferrer">最新消息 ${ICONS.external}</a></li>
+                      </ul>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- Tablet & Mobile Pagination Dots matching hero carousel -->
+                <div class="hero-pager-dots-row swipe-deck-dots-row d-flex d-lg-none">
+                  <div class="hero-pager-dots swipe-deck-dots" id="featuredDeckDots" role="tablist" aria-label="熱門連結頁碼">
+                    <span class="hero-pager-act" id="featuredDeckDotAct" aria-hidden="true"></span>
+                    <button type="button" class="hero-pager-dot is-active" data-deck-dot="0" role="tab" aria-selected="true" aria-label="第 1 張：朝陽科技大學"></button>
+                    <button type="button" class="hero-pager-dot" data-deck-dot="1" role="tab" aria-selected="false" aria-label="第 2 張：朝陽校友會"></button>
+                    <button type="button" class="hero-pager-dot" data-deck-dot="2" role="tab" aria-selected="false" aria-label="第 3 張：教育部"></button>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Right Institutional Directory Rail (Zero duplicate nav buttons) -->
-          <div class="col-12 col-lg-4">
+          <!-- Right Institutional Directory Rail (hidden on mobile and tablet) -->
+          <div class="col-12 col-lg-4 d-none d-lg-block">
             <div class="oat-panel mb-4" data-reveal>
               <div class="eyebrow-label mb-1">DOWNLOADS</div>
               <h2 class="font-serif h5 mb-2">常用表單下載</h2>
@@ -1023,71 +1090,6 @@ function buildHomePage() {
                 </li>
               </ul>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Band 3: 熱門連結 (Oat Surface Band, 3-col Bootstrap Grid) -->
-    <section class="band-oat py-5" data-reveal>
-      <div class="container-xl">
-        <div class="section-header-bar mb-4">
-          <div>
-            <div class="eyebrow-label">FEATURED LINKS</div>
-            <h2 class="section-heading">熱門連結</h2>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-12 col-md-4">
-            <article class="popular-link-card">
-              <a class="popular-thumb-frame" href="http://web.cyut.edu.tw/bin/home.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer" aria-label="朝陽科技大學（另開新視窗）">
-                <img src="assets/images/link-cyut.jpg" alt="朝陽科技大學圖片" width="366" height="400">
-              </a>
-              <div class="flex-grow-1 min-w-0">
-                <h3 class="font-serif h5 mb-2">
-                  <a class="text-decoration-none" href="http://web.cyut.edu.tw/bin/home.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">朝陽科技大學</a>
-                </h3>
-                <ul class="list-unstyled mb-0 d-grid gap-2 small">
-                  <li><a class="link-editorial" href="http://web.cyut.edu.tw/bin/home.php" target="_blank" rel="noopener noreferrer">朝陽首頁 ${ICONS.external}</a></li>
-                  <li><a class="link-editorial" href="https://www.facebook.com/cyut.edu/?hc_ref=ARRfAGmM0ig8HHhdH_xGx3rjTLX03-bnLxvW9cVWh0himTlo73Ql-_IWDoNBLpRMZHk" target="_blank" rel="noopener noreferrer">朝陽官方FB ${ICONS.external}</a></li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <article class="popular-link-card">
-              <a class="popular-thumb-frame" href="http://www.cyutalumni.com.tw/" target="_blank" rel="noopener noreferrer" aria-label="朝陽校友會（另開新視窗）">
-                <img src="assets/images/link-alumni.jpg" alt="朝陽校友會圖片" width="366" height="400">
-              </a>
-              <div class="flex-grow-1 min-w-0">
-                <h3 class="font-serif h5 mb-2">
-                  <a class="text-decoration-none" href="http://www.cyutalumni.com.tw/" target="_blank" rel="noopener noreferrer">朝陽校友會</a>
-                </h3>
-                <ul class="list-unstyled mb-0 d-grid gap-2 small">
-                  <li><a class="link-editorial" href="http://www.cyutalumni.com.tw/" target="_blank" rel="noopener noreferrer">校友專區 ${ICONS.external}</a></li>
-                  <li><a class="link-editorial" href="https://zh-tw.facebook.com/%E6%9C%9D%E9%99%BD%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E6%A0%A1%E5%8F%8B%E6%9C%83-276735632507471/" target="_blank" rel="noopener noreferrer">校友FB ${ICONS.external}</a></li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-12 col-md-4">
-            <article class="popular-link-card">
-              <a class="popular-thumb-frame" href="https://www.edu.tw/" target="_blank" rel="noopener noreferrer" aria-label="教育部（另開新視窗）">
-                <img src="assets/images/link-moe.jpg" alt="教育部圖片" width="365" height="400">
-              </a>
-              <div class="flex-grow-1 min-w-0">
-                <h3 class="font-serif h5 mb-2">
-                  <a class="text-decoration-none" href="https://www.edu.tw/" target="_blank" rel="noopener noreferrer">教育部</a>
-                </h3>
-                <ul class="list-unstyled mb-0 d-grid gap-2 small">
-                  <li><a class="link-editorial" href="http://edu.law.moe.gov.tw/LawQuery.aspx" target="_blank" rel="noopener noreferrer">法令規章 ${ICONS.external}</a></li>
-                  <li><a class="link-editorial" href="http://edu.law.moe.gov.tw/index.aspx" target="_blank" rel="noopener noreferrer">最新消息 ${ICONS.external}</a></li>
-                </ul>
-              </div>
-            </article>
           </div>
         </div>
       </div>
@@ -1219,7 +1221,7 @@ function buildSecretaryGeneralPages() {
   `;
 
   fs.writeFileSync(path.join(ROOT, 'secretary-general-bio.html'), renderLayout({
-    pageTitle: data.secretaryGeneral.bioTitle,
+    pageTitle: '學經歷與學術專長',
     activeNav: 'secretary-general',
     activePage: 'secretary-general-bio.html',
     sourceUrl: data.secretaryGeneral.bioSourceUrl,
@@ -1230,7 +1232,7 @@ function buildSecretaryGeneralPages() {
         { label: '學經歷與學術專長' }
       ],
       eyebrow: 'SECRETARY GENERAL · BIOGRAPHY',
-      title: data.secretaryGeneral.bioTitle,
+      title: '學經歷與學術專長',
       sidebarTitle: '秘書長',
       sidebarItems: sgSidebar,
       activePage: 'secretary-general-bio.html',
@@ -1250,7 +1252,7 @@ function buildSecretaryGeneralPages() {
   `;
 
   fs.writeFileSync(path.join(ROOT, 'secretary-general-publications.html'), renderLayout({
-    pageTitle: data.secretaryGeneral.pubTitle,
+    pageTitle: '研究成果及著作',
     activeNav: 'secretary-general',
     activePage: 'secretary-general-publications.html',
     sourceUrl: data.secretaryGeneral.pubSourceUrl,
@@ -1261,7 +1263,7 @@ function buildSecretaryGeneralPages() {
         { label: '研究成果及著作' }
       ],
       eyebrow: 'SECRETARY GENERAL · PUBLICATIONS',
-      title: data.secretaryGeneral.pubTitle,
+      title: '研究成果及著作',
       sidebarTitle: '秘書長',
       sidebarItems: sgSidebar,
       activePage: 'secretary-general-publications.html',
@@ -2151,8 +2153,8 @@ function buildSearchIndex() {
     { title: '115學年度第1學期法規小組會議召開日程表', section: '會議資訊', url: 'articles/66156.html', keywords: '法規小組 會議 召開 日程表 115 行政大樓' },
     { title: '115學年度第1學期行政暨學術主管聯席會議、校務會議、校務工作研（檢）討會召開日程表', section: '會議資訊', url: data.standaloneFiles.meetingSchedulePdf.local, badge: 'PDF', external: false, keywords: '行政會議 校務會議 學術主管 日程表 115' },
     { title: '秘書長：廖經芳 博士', section: '秘書長', url: 'secretary-general.html', keywords: '廖經芳 助理副校長 秘書長 A-306.1 3011 張筱筠 3014' },
-    { title: '廖經芳助理副校長兼秘書長-學經歷與學術專長', section: '秘書長', url: 'secretary-general-bio.html', keywords: '學歷 經歷 學術專長 廖經芳 Michigan 工業工程' },
-    { title: '廖經芳助理副校長兼秘書長-研究成果及著作', section: '秘書長', url: 'secretary-general-publications.html', keywords: '期刊論文 研究成果 著作 廖經芳' },
+    { title: '學經歷與學術專長', section: '秘書長', url: 'secretary-general-bio.html', keywords: '學歷 經歷 學術專長 廖經芳 Michigan 工業工程' },
+    { title: '研究成果及著作', section: '秘書長', url: 'secretary-general-publications.html', keywords: '期刊論文 研究成果 著作 廖經芳' },
     { title: '組織編制', section: '組織編制', url: 'organization.html', keywords: '行政庶務組 文書議事組 公共事務組 稽核組 性別平等教育委員會' },
     { title: '行政庶務組', section: '組織編制', url: 'org-admin.html', keywords: '郭士綸 張筱筠 楊慧苑 呂海芬 張永村 黃家珍 內部控制 校長室 副校長室' },
     { title: '文書議事組', section: '組織編制', url: 'org-document.html', keywords: '張菁玲 廖梓妍 陳玲君 張瀞文 印信 公文 檔案 校務會議 行政會議' },

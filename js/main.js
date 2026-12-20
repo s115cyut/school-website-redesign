@@ -1201,7 +1201,8 @@
       } else if (heroPagerSlot) {
         const sr = heroPagerSlot.getBoundingClientRect();
         origW = sr.width;
-        origH = sr.width * (2330 / 6460);
+        const liveAspect = zoomedRect.width > 0 ? zoomedRect.height / zoomedRect.width : (2330 / 6460);
+        origH = sr.width * liveAspect;
         origCenterX = sr.left + origW / 2;
         origCenterY = sr.top + origH / 2;
         origBottom = sr.top + origH;
@@ -1219,7 +1220,7 @@
       const zoomCenterX = zoomedRect.left + zoomedRect.width / 2;
       flipDx = origCenterX - zoomCenterX;
       flipDy = origCenterY - zoomedCenterY;
-      flipStartScale = clampNum(origW / zoomedRect.width, 0.25, 1);
+      flipStartScale = clampNum(origW / zoomedRect.width, 0.25, 1.5);
       heroPager.style.setProperty('--orig-view-w', `${origW.toFixed(2)}px`);
     };
 
@@ -1890,6 +1891,8 @@
     });
 
     mobileDrawer.addEventListener('show.bs.offcanvas', () => {
+      document.documentElement.classList.add('drawer-scroll-lock');
+      document.body.classList.add('drawer-scroll-lock');
       const activeRec = toggleRecords.find((rec) =>
         rec.group.querySelector('.mobile-nav-primary.active, .mobile-sublinks a.active')
       );
@@ -1898,10 +1901,624 @@
       }
     });
 
+    mobileDrawer.addEventListener('hidden.bs.offcanvas', () => {
+      document.documentElement.classList.remove('drawer-scroll-lock');
+      document.body.classList.remove('drawer-scroll-lock');
+    });
+
+    // Prevent wheel/touch scroll bleed to the page behind when the drawer is open
+    const blockBgScroll = (e) => {
+      if (!mobileDrawer.classList.contains('show')) return;
+      const bodyEl = mobileDrawer.querySelector('.offcanvas-body');
+      if (!bodyEl || !bodyEl.contains(e.target)) {
+        e.preventDefault();
+        return;
+      }
+      if (bodyEl.scrollHeight <= bodyEl.clientHeight) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener('wheel', blockBgScroll, { passive: false });
+    document.addEventListener('touchmove', blockBgScroll, { passive: false });
+
     window.addEventListener('cyut:langchange', () => {
       toggleRecords.forEach(syncToggleAria);
     });
   }
+
+  /* ------------------------------------------------------------------------
+     7. Integrated Featured Links — Swipe Deck (cyclic spring stack + 5s peek
+        hint + expandable fan-out grid + mobile hero-style pagination dots)
+     Matches db-swipe-deck.html spring physics:
+       drag: 900/50, return: 280/16, depth: 260/22, fly: 70/17, threshold: 110px
+     ------------------------------------------------------------------------ */
+  const initFeaturedSwipeDeck = () => {
+    const deck = document.getElementById('featuredLinksDeck');
+    if (!deck || deck.dataset.deckBound === '1') return;
+    deck.dataset.deckBound = '1';
+
+    const section = document.getElementById('featuredLinksSection') || deck.closest('.featured-links-integrated');
+    const cardEls = [...deck.querySelectorAll('.swipe-deck-card')];
+    if (cardEls.length < 2) return;
+
+    const prevBtn = document.getElementById('featuredDeckPrev');
+    const nextBtn = document.getElementById('featuredDeckNext');
+    const counterEl = document.getElementById('featuredDeckCounter');
+    const expandBtns = section ? [...section.querySelectorAll('.swipe-deck-expand-btn')] : [];
+    const dotsWrap = document.getElementById('featuredDeckDots');
+    const dotAct = document.getElementById('featuredDeckDotAct');
+    const dotBtns = dotsWrap ? [...dotsWrap.querySelectorAll('.hero-pager-dot')] : [];
+
+    const S = (x, k = 400, c = 30) => ({ x, v: 0, t: x, k, c });
+    const tune = (s, k, c) => {
+      s.k = k;
+      s.c = isMotionReduced() ? 2 * Math.sqrt(k) : c;
+    };
+    const stepSpring = (s, dt) => {
+      const a = -s.k * (s.x - s.t) - s.c * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+    };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    const T = {
+      drag: [900, 50],
+      back: [280, 16],
+      depth: [260, 22],
+      fly: [70, 17],
+      th: 110
+    };
+
+    const cards = cardEls.map((el, i) => ({
+      el,
+      idx: i,
+      x: S(0, ...T.drag),
+      y: S(0, ...T.drag),
+      d: S(i, ...T.depth),
+      grabSign: 1,
+      flying: false
+    }));
+
+    let order = [...cards];
+    let isExpanded = false;
+    let isTransitioning = false;
+    let isInView = false;
+    let hintTimeout = null;
+    let hintReturnTimeout = null;
+    let lastTs = performance.now();
+    const timers = [];
+
+    const syncDeckHeight = () => {
+      if (isExpanded) {
+        deck.style.height = '';
+        return;
+      }
+      // Measure natural height of each card so long English titles never clip or squeeze
+      let maxH = 124;
+      cards.forEach((c) => {
+        const prevH = c.el.style.height;
+        const prevBottom = c.el.style.bottom;
+        c.el.style.bottom = 'auto';
+        c.el.style.height = 'auto';
+        maxH = Math.max(maxH, Math.ceil(c.el.offsetHeight));
+        c.el.style.height = prevH;
+        c.el.style.bottom = prevBottom;
+      });
+      deck.style.height = `${maxH}px`;
+    };
+
+    const after = (sec, fn) => {
+      timers.push({ t: sec, fn });
+    };
+
+    const clearHintTimers = () => {
+      if (hintTimeout) {
+        window.clearTimeout(hintTimeout);
+        hintTimeout = null;
+      }
+      if (hintReturnTimeout) {
+        window.clearTimeout(hintReturnTimeout);
+        hintReturnTimeout = null;
+      }
+    };
+
+    const schedulePeekHint = (delayMs = 5000) => {
+      clearHintTimers();
+      if (isExpanded || !isInView || isMotionReduced()) return;
+      hintTimeout = window.setTimeout(() => {
+        hintTimeout = null;
+        if (isExpanded || !isInView || isMotionReduced() || drag) {
+          schedulePeekHint(5000);
+          return;
+        }
+        const top = order[0];
+        if (!top || top.flying) {
+          schedulePeekHint(5000);
+          return;
+        }
+        tune(top.x, 220, 20);
+        top.x.t = -48;
+        hintReturnTimeout = window.setTimeout(() => {
+          hintReturnTimeout = null;
+          if (!drag && !top.flying && !isExpanded) {
+            tune(top.x, ...T.back);
+            top.x.t = 0;
+          }
+          schedulePeekHint(5000);
+        }, 360);
+      }, delayMs);
+    };
+
+    const syncDots = () => {
+      if (!dotBtns.length) return;
+      const activeIdx = order[0] ? order[0].idx : 0;
+      dotBtns.forEach((btn, i) => {
+        const active = i === activeIdx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (dotAct && dotBtns[activeIdx]) {
+        const target = dotBtns[activeIdx];
+        const x = target.offsetLeft + target.offsetWidth / 2 - dotAct.offsetWidth / 2;
+        dotAct.style.transition = isMotionReduced()
+          ? 'none'
+          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
+        dotAct.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+      }
+    };
+
+    const updateCounter = () => {
+      if (counterEl) {
+        const top = order[0];
+        const num = String((top ? top.idx : 0) + 1).padStart(2, '0');
+        const total = String(cards.length).padStart(2, '0');
+        counterEl.textContent = `${num} / ${total}`;
+      }
+      syncDots();
+    };
+
+    const syncExpandLabel = () => {
+      if (!expandBtns.length) return;
+      const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+      const labelText = isExpanded
+        ? (isEn ? 'Collapse Deck' : '收合堆疊')
+        : (isEn ? 'Show All' : '全部顯示');
+      expandBtns.forEach((btn) => {
+        btn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        const label = btn.querySelector('.swipe-deck-expand-label');
+        if (label) label.textContent = labelText;
+      });
+    };
+
+    const markInteracted = () => {
+      clearHintTimers();
+      if (!isExpanded && isInView && !isMotionReduced()) {
+        schedulePeekHint(5000);
+      }
+    };
+
+    const render = () => {
+      if (isExpanded || isTransitioning) return;
+      const top = order[0];
+      const p = top && !top.flying ? clamp(Math.abs(top.x.x) / (T.th * 1.6), 0, 1) : 0;
+      cards.forEach((c) => {
+        const isTop = c === top;
+        c.el.classList.toggle('is-top', isTop);
+        const depth = Math.max(0, c.d.x - (isTop || c.flying ? 0 : p));
+        const s = 1 - Math.min(depth, 3) * 0.055;
+        const y = Math.min(depth, 3) * 14;
+        const rot = c.x.x * 0.065 * c.grabSign;
+        c.el.style.transform = `translate3d(${c.x.x.toFixed(2)}px, ${(c.y.x + y).toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+        c.el.style.opacity = String(clamp(3.6 - depth, 0, 1).toFixed(3));
+        c.el.style.filter = depth > 0.01 ? `brightness(${(1 - Math.min(depth, 3) * 0.1).toFixed(3)})` : '';
+        c.el.style.zIndex = String(c.flying ? 50 : 40 - Math.round(c.d.t));
+      });
+    };
+
+    const tick = (now) => {
+      if (!document.body.contains(deck)) return;
+      const dt = Math.min((now - lastTs) / 1000, 1 / 30);
+      lastTs = now;
+
+      for (let i = timers.length - 1; i >= 0; i -= 1) {
+        if ((timers[i].t -= dt) <= 0) {
+          const item = timers.splice(i, 1)[0];
+          item.fn();
+        }
+      }
+
+      if (!isExpanded && !isTransitioning) {
+        const sub = 4;
+        for (let k = 0; k < sub; k += 1) {
+          order.forEach((c, i) => { c.d.t = i; });
+          cards.forEach((c) => {
+            stepSpring(c.x, dt / sub);
+            stepSpring(c.y, dt / sub);
+            stepSpring(c.d, dt / sub);
+          });
+        }
+        render();
+      }
+      window.requestAnimationFrame(tick);
+    };
+
+    const goToIndex = (targetIdx) => {
+      if (isExpanded) return;
+      const pos = order.findIndex((c) => c.idx === targetIdx);
+      if (pos <= 0) return;
+      markInteracted();
+      order = [...order.slice(pos), ...order.slice(0, pos)];
+      if (isMotionReduced()) {
+        order.forEach((item, i) => {
+          item.d.x = item.d.t = i;
+          item.d.v = 0;
+          item.x.x = item.x.t = item.x.v = 0;
+          item.y.x = item.y.t = item.y.v = 0;
+        });
+      } else {
+        order.forEach((item, i) => {
+          item.flying = false;
+          tune(item.x, ...T.back);
+          tune(item.y, ...T.back);
+          item.x.t = 0;
+          item.y.t = 0;
+          if (i === 0) {
+            item.x.x = 64;
+            item.d.x = 0.2;
+          }
+          item.d.t = i;
+        });
+      }
+      updateCounter();
+    };
+
+    const fling = (dir, vx = 0, vy = 0) => {
+      if (isExpanded) return;
+      const c = order[0];
+      if (!c || c.flying) return;
+      markInteracted();
+
+      if (isMotionReduced()) {
+        order = [...order.slice(1), c];
+        order.forEach((item, i) => {
+          item.d.x = item.d.t = i;
+          item.d.v = 0;
+          item.x.x = item.x.t = item.x.v = 0;
+          item.y.x = item.y.t = item.y.v = 0;
+        });
+        updateCounter();
+        render();
+        return;
+      }
+
+      const p = clamp(Math.abs(c.x.x) / (T.th * 1.6), 0, 1);
+      order.forEach((o) => {
+        if (o !== c) o.d.x = Math.max(0, o.d.x - p);
+      });
+      c.flying = true;
+      tune(c.x, ...T.fly);
+      tune(c.y, ...T.fly);
+      c.x.v = dir * Math.max(Math.abs(vx), 1500);
+      c.x.t = dir * Math.max(window.innerWidth / 2 + 320, Math.abs(c.x.x) + 420);
+      c.y.t = c.y.x + clamp(vy * 0.2, -120, 120);
+
+      order = [...order.slice(1), c];
+      updateCounter();
+
+      after(0.42, () => {
+        c.flying = false;
+        tune(c.x, ...T.drag);
+        tune(c.y, ...T.drag);
+        c.x.x = c.x.t = c.x.v = 0;
+        c.y.x = c.y.t = c.y.v = 0;
+        c.d.x = order.length + 0.5;
+      });
+    };
+
+    const showPrev = () => {
+      if (isExpanded) return;
+      const last = order[order.length - 1];
+      if (!last || last.flying) return;
+      markInteracted();
+      order = [last, ...order.slice(0, -1)];
+      if (isMotionReduced()) {
+        order.forEach((item, i) => {
+          item.d.x = item.d.t = i;
+          item.d.v = 0;
+          item.x.x = item.x.t = item.x.v = 0;
+          item.y.x = item.y.t = item.y.v = 0;
+        });
+      } else {
+        tune(last.x, ...T.back);
+        tune(last.y, ...T.back);
+        last.x.x = -Math.min(260, window.innerWidth * 0.55);
+        last.x.t = 0;
+        last.x.v = 360;
+        last.y.x = 0;
+        last.y.t = 0;
+        last.d.x = 0;
+      }
+      updateCounter();
+    };
+
+    const toggleExpand = () => {
+      if (!section || isTransitioning) return;
+      const firstSnapshots = cards.map((c) => {
+        const rect = c.el.getBoundingClientRect();
+        const cs = window.getComputedStyle(c.el);
+        return {
+          rect,
+          opacity: parseFloat(cs.opacity) || 1,
+          filter: cs.filter === 'none' ? 'brightness(1)' : cs.filter
+        };
+      });
+
+      isExpanded = !isExpanded;
+      markInteracted();
+      section.classList.toggle('is-expanded', isExpanded);
+      syncExpandLabel();
+
+      // Sync target layout cleanly
+      if (isExpanded) {
+        deck.style.height = '';
+        cards.forEach((c) => {
+          c.flying = false;
+          c.x.x = c.x.t = c.x.v = 0;
+          c.y.x = c.y.t = c.y.v = 0;
+          c.el.style.transform = '';
+          c.el.style.opacity = '';
+          c.el.style.filter = '';
+          c.el.style.zIndex = '';
+        });
+      } else {
+        syncDeckHeight();
+        order.forEach((c, i) => {
+          c.flying = false;
+          c.d.x = c.d.t = i;
+          c.d.v = 0;
+          c.x.x = c.x.t = c.x.v = 0;
+          c.y.x = c.y.t = c.y.v = 0;
+          c.el.classList.toggle('is-top', i === 0);
+        });
+        syncDots();
+      }
+
+      if (isMotionReduced() || typeof deck.animate !== 'function') {
+        if (!isExpanded) render();
+        return;
+      }
+
+      // Compute exact end transform/opacity/filter for stacked vs expanded state
+      const targetMeta = cards.map((c) => {
+        if (isExpanded) {
+          return {
+            transform: 'translate3d(0px, 0px, 0px) scale(1, 1)',
+            opacity: 1,
+            filter: 'brightness(1)',
+            zIndex: '1'
+          };
+        }
+        const depth = order.indexOf(c);
+        const s = 1 - Math.min(depth, 3) * 0.055;
+        const y = Math.min(depth, 3) * 14;
+        return {
+          transform: `translate3d(0px, ${y.toFixed(2)}px, 0px) scale(${s.toFixed(4)})`,
+          opacity: clamp(3.6 - depth, 0, 1),
+          filter: depth > 0.01 ? `brightness(${(1 - Math.min(depth, 3) * 0.1).toFixed(3)})` : 'brightness(1)',
+          zIndex: String(40 - depth)
+        };
+      });
+
+      const lastRects = cards.map((c) => {
+        c.el.style.transform = 'none';
+        return c.el.getBoundingClientRect();
+      });
+
+      isTransitioning = true;
+      const anims = cards.map((c, i) => {
+        const first = firstSnapshots[i];
+        const last = lastRects[i];
+        const target = targetMeta[i];
+
+        const firstCx = first.rect.left + first.rect.width / 2;
+        const firstCy = first.rect.top + first.rect.height / 2;
+        const lastCx = last.left + last.width / 2;
+        const lastCy = last.top + last.height / 2;
+        const dx = firstCx - lastCx;
+        const dy = firstCy - lastCy;
+        const sx = last.width > 0 ? first.rect.width / last.width : 1;
+        const sy = last.height > 0 ? first.rect.height / last.height : 1;
+
+        c.el.style.zIndex = target.zIndex;
+
+        const anim = c.el.animate([
+          {
+            transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`,
+            opacity: first.opacity,
+            filter: first.filter
+          },
+          {
+            transform: target.transform,
+            opacity: target.opacity,
+            filter: target.filter
+          }
+        ], {
+          duration: isExpanded ? 520 : 480,
+          delay: isExpanded ? i * 45 : (order.length - 1 - order.indexOf(c)) * 28,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        });
+
+        return anim.finished.catch(() => {});
+      });
+
+      Promise.all(anims).then(() => {
+        isTransitioning = false;
+        cards.forEach((c) => {
+          c.el.getAnimations().forEach((a) => a.cancel());
+          if (isExpanded) {
+            c.el.style.transform = '';
+            c.el.style.opacity = '';
+            c.el.style.filter = '';
+            c.el.style.zIndex = '';
+          }
+        });
+        if (!isExpanded) {
+          render();
+          syncDots();
+        }
+      });
+    };
+
+    let drag = null;
+    let movedDist = 0;
+
+    const onDown = (e) => {
+      if (isExpanded) return;
+      const c = order[0];
+      if (e.currentTarget !== c.el || c.flying) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      markInteracted();
+      const r = c.el.getBoundingClientRect();
+      movedDist = 0;
+      drag = {
+        c,
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        x0: e.clientX - c.x.x,
+        y0: e.clientY - c.y.x,
+        lx: e.clientX,
+        ly: e.clientY,
+        lt: performance.now(),
+        vx: 0,
+        vy: 0
+      };
+      c.grabSign = e.clientY < r.top + r.height / 2 ? 1 : -1;
+      tune(c.x, ...T.drag);
+      tune(c.y, ...T.drag);
+      c.el.classList.add('is-dragging');
+    };
+
+    const onMove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - drag.lt) / 1000;
+      const dxTotal = Math.abs(e.clientX - drag.startX);
+      const dyTotal = Math.abs(e.clientY - drag.startY);
+      movedDist = Math.max(movedDist, Math.hypot(dxTotal, dyTotal));
+      if (movedDist > 8 && !drag.captured) {
+        drag.captured = true;
+        try { drag.c.el.setPointerCapture(e.pointerId); } catch {}
+      }
+      drag.vx = drag.vx * 0.5 + ((e.clientX - drag.lx) / dt) * 0.5;
+      drag.vy = drag.vy * 0.5 + ((e.clientY - drag.ly) / dt) * 0.5;
+      drag.lx = e.clientX;
+      drag.ly = e.clientY;
+      drag.lt = now;
+      drag.c.x.t = e.clientX - drag.x0;
+      drag.c.y.t = (e.clientY - drag.y0) * 0.45;
+    };
+
+    const onUp = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { c, vx, vy } = drag;
+      drag = null;
+      c.el.classList.remove('is-dragging');
+      const x = c.x.t;
+      const dir = Math.abs(x) > T.th
+        ? Math.sign(x)
+        : (Math.abs(vx) > 700 && Math.sign(vx) === Math.sign(x || vx) ? Math.sign(vx) : 0);
+      if (dir) {
+        fling(dir, vx, vy);
+      } else {
+        tune(c.x, ...T.back);
+        tune(c.y, ...T.back);
+        c.x.t = 0;
+        c.y.t = 0;
+      }
+    };
+
+    cards.forEach((c) => {
+      c.el.addEventListener('pointerdown', onDown);
+      c.el.addEventListener('pointermove', onMove);
+      c.el.addEventListener('pointerup', onUp);
+      c.el.addEventListener('pointercancel', onUp);
+      c.el.addEventListener('click', (e) => {
+        if (!isExpanded && movedDist > 8) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', showPrev);
+    if (nextBtn) nextBtn.addEventListener('click', () => fling(-1));
+    expandBtns.forEach((btn) => btn.addEventListener('click', toggleExpand));
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-deck-dot'));
+        goToIndex(idx);
+      });
+    });
+
+    deck.addEventListener('keydown', (e) => {
+      if (isExpanded) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        fling(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showPrev();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      syncDeckHeight();
+      syncDots();
+    });
+    window.addEventListener('cyut:langchange', () => {
+      syncExpandLabel();
+      window.requestAnimationFrame(() => {
+        syncDeckHeight();
+        syncDots();
+      });
+    });
+    window.addEventListener('cyut:motionchange', () => {
+      if (isMotionReduced()) clearHintTimers();
+      else schedulePeekHint(5000);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isInView = entry.isIntersecting;
+          if (isInView) {
+            schedulePeekHint(650);
+          } else {
+            clearHintTimers();
+          }
+        });
+      }, { threshold: 0.35 });
+      observer.observe(deck);
+    }
+
+    syncExpandLabel();
+    syncDeckHeight();
+    updateCounter();
+    render();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        syncDeckHeight();
+        syncDots();
+      });
+    }
+    lastTs = performance.now();
+    window.requestAnimationFrame(tick);
+  };
+
+  initFeaturedSwipeDeck();
 
   // Keyboard shortcut "/" or Cmd/Ctrl+K opens site search when not typing in an input
   document.addEventListener('keydown', (e) => {

@@ -94,8 +94,11 @@ html {
   scrollbar-gutter: stable;
 }
 
-html.modal-scroll-lock {
+html.modal-scroll-lock,
+html.drawer-scroll-lock,
+body.drawer-scroll-lock {
   overflow: hidden !important;
+  overscroll-behavior: none;
 }
 
 body.modal-open {
@@ -388,6 +391,7 @@ body[data-lang="en"] .eyebrow-label {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   margin-right: 1rem;
   min-width: 0;
 }
@@ -395,6 +399,7 @@ body[data-lang="en"] .eyebrow-label {
 .brand-logo-wrap {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   text-decoration: none;
   padding: 0;
   margin-right: 0;
@@ -534,6 +539,26 @@ body[data-lang="en"] .eyebrow-label {
   background-color: transparent;
 }
 
+/* English navbar typography & compact spacing so brand logo never gets squeezed */
+body[data-lang="en"] .site-nav .nav-link {
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  padding: 8px 10px;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  body[data-lang="en"] .site-nav .nav-link {
+    font-size: 0.8125rem;
+    padding: 7px 8px;
+  }
+  body[data-lang="en"] .brand-logo-img {
+    height: 40px;
+  }
+  body[data-lang="en"] .site-header.is-shrunk .brand-logo-img {
+    height: 34px;
+  }
+}
+
 .site-nav-underline {
   position: absolute;
   left: 0;
@@ -639,47 +664,32 @@ body[data-lang="en"] .eyebrow-label {
   overscroll-behavior: contain;
 }
 
-.mobile-drawer-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  background-color: var(--bg-surface-card);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-md);
-}
-
-.mobile-motion-btn {
-  padding: 0 12px;
-  gap: 6px;
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-
 .mobile-drawer-footer {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 16px !important;
-  border-top: 1px solid var(--hairline) !important;
+  gap: 10px;
+  padding: 14px 12px 12px !important;
+  margin-top: auto;
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--hairline) !important;
+  border-radius: var(--r-md);
 }
 
-.mobile-drawer-brand {
-  display: inline-flex;
+.mobile-drawer-controls-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  text-decoration: none;
-  max-width: 100%;
+  gap: 8px;
 }
 
-.mobile-drawer-logo {
-  height: 34px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  display: block;
+.mobile-motion-btn {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 0.8125rem;
+  background-color: var(--bg-canvas);
+  white-space: nowrap;
 }
 
 .mobile-drawer-actions {
@@ -697,6 +707,7 @@ body[data-lang="en"] .eyebrow-label {
   gap: 6px;
   text-align: center;
   white-space: normal;
+  justify-content: center;
 }
 
 .mobile-drawer-btn > svg {
@@ -704,6 +715,7 @@ body[data-lang="en"] .eyebrow-label {
 }
 
 @media (max-width: 359.98px) {
+  .mobile-drawer-controls-row,
   .mobile-drawer-actions {
     grid-template-columns: 1fr;
   }
@@ -996,9 +1008,37 @@ body[data-lang="en"] .eyebrow-label {
   border-bottom: 1px solid var(--hairline);
 }
 
+.hero-masthead-row {
+  row-gap: 8px;
+  column-gap: 24px;
+}
+
+.hero-masthead-heading {
+  min-width: 0;
+}
+
 .hero-meta-line {
   font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--ink-muted);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1200px) {
+  .hero-masthead-heading {
+    flex: 0 0 auto;
+  }
+  .hero-meta-line {
+    text-align: right;
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+  body[data-lang="en"] .hero-meta-line {
+    white-space: normal;
+  }
 }
 
 /* Outer slot preserves exact layout height while the real carousel lifts out & springs to center */
@@ -1138,41 +1178,42 @@ body[data-lang="en"] .eyebrow-label {
   -webkit-user-drag: none;
 }
 
-/* Per-slide caption anchored at bottom-left over soft feathered vignette (locked to final position with zero shift/jump) */
-.hero-slide-caption-badge {
+/* Unified fixed bottom-left brand overlay on hero carousel (desktop, tablet & mobile) */
+.hero-brand-overlay {
   position: absolute;
-  left: 24px;
-  bottom: 20px;
+  left: 28px;
+  bottom: 24px;
   z-index: 2;
   max-width: min(680px, calc(100% - 140px));
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: clamp(1.125rem, 2.2vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   opacity: var(--caption-vis, 1);
-  will-change: opacity;
+  will-change: opacity, transform;
 }
 
-/* Counter-scale caption while .hero-pager-view is zoomed/collapsing so font-size, wrap width, and corner offset never jump */
-.hero-pager-wrap.is-zoomed .hero-slide-caption-badge {
-  left: calc(24px * var(--zoom-inv-scale, 1));
-  bottom: calc(20px * var(--zoom-inv-scale, 1));
+/* Counter-scale brand overlay while .hero-pager-view is zooming/collapsing so font-size, wrap width, and corner offset never shift or jitter */
+.hero-pager-wrap.is-zoomed .hero-brand-overlay {
+  left: calc(28px * var(--zoom-inv-scale, 1));
+  bottom: calc(24px * var(--zoom-inv-scale, 1));
   max-width: min(680px, calc(var(--orig-view-w, 100%) - 140px));
   transform: scale(var(--zoom-inv-scale, 1));
   transform-origin: left bottom;
 }
 
-.hero-slide-caption-text {
-  display: block;
-  white-space: pre-line;
+.hero-brand-eyebrow {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+.hero-brand-title {
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(1.375rem, 2.8vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
   text-wrap: balance;
 }
 
@@ -1254,17 +1295,35 @@ body[data-lang="en"] .eyebrow-label {
 }
 
 @media (max-width: 575.98px) {
-  .hero-slide-caption-badge {
-    left: 14px;
-    bottom: 12px;
-    max-width: calc(100% - 104px);
-    font-size: 0.9375rem;
-    line-height: 1.28;
+  .home-hero-band {
+    padding-top: 12px !important;
+    padding-bottom: 16px !important;
   }
-  .hero-pager-wrap.is-zoomed .hero-slide-caption-badge {
+  .hero-pager-view {
+    aspect-ratio: 4 / 3;
+  }
+  .hero-pager-wrap.is-zoomed {
+    padding: 16px 8px;
+  }
+  .hero-pager-wrap.is-zoomed .hero-pager-view {
+    width: min(calc(100vw - 16px), calc((100dvh - 104px) * 4 / 3));
+  }
+  .hero-brand-overlay {
+    left: 14px;
+    bottom: 14px;
+    max-width: calc(100% - 100px);
+  }
+  .hero-pager-wrap.is-zoomed .hero-brand-overlay {
     left: calc(14px * var(--zoom-inv-scale, 1));
-    bottom: calc(12px * var(--zoom-inv-scale, 1));
-    max-width: calc(var(--orig-view-w, 100%) - 104px);
+    bottom: calc(14px * var(--zoom-inv-scale, 1));
+    max-width: calc(var(--orig-view-w, 100%) - 100px);
+  }
+  .hero-brand-eyebrow {
+    font-size: 0.6875rem;
+  }
+  .hero-brand-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
   }
   .hero-inspect-btn {
     right: 12px;
@@ -1341,11 +1400,21 @@ body[data-lang="en"] .eyebrow-label {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
   padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--ink);
   margin-bottom: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+.section-header-bar > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.section-header-bar > a {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .editorial-list {
@@ -2425,4 +2494,313 @@ html.reduce-motion .back-to-top-ring.is-visible:active {
   html:not(.motion-enabled) .editorial-row-link:hover .editorial-row-arrow {
     transform: none;
   }
+}
+
+/* ==========================================================================
+   Integrated Featured Links — Swipe Deck & Expandable Grid
+   Aligned strictly inside main col-lg-8 to match sections above
+   ========================================================================== */
+.featured-links-integrated {
+  border-top-color: var(--hairline) !important;
+}
+
+.featured-links-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.featured-links-panel {
+  min-width: 0;
+}
+
+.featured-links-header {
+  min-width: 0;
+}
+
+.featured-links-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.featured-links-title-row .section-heading {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .featured-links-integrated:not(.is-expanded) .featured-links-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .featured-links-integrated:not(.is-expanded) .featured-links-panel {
+    flex: 0 1 285px;
+  }
+  .featured-links-integrated:not(.is-expanded) .swipe-deck-stage {
+    flex: 1 1 0%;
+    min-width: 0;
+    align-items: flex-end;
+    padding: 8px 0 32px;
+  }
+}
+
+.swipe-deck-meta-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.swipe-deck-toolbar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swipe-deck-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swipe-deck-counter {
+  min-width: 56px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.swipe-deck-expand-btn {
+  height: 36px;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.swipe-deck-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 0 34px;
+  overflow: visible;
+}
+
+.swipe-deck {
+  position: relative;
+  width: min(100%, 420px);
+  min-height: 124px;
+  outline: none;
+}
+
+.swipe-deck:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: var(--r-md);
+}
+
+.swipe-deck-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  box-shadow: 0 12px 26px -18px rgba(20, 20, 19, 0.22);
+}
+
+.swipe-deck-card.is-dragging {
+  cursor: grabbing;
+}
+
+.swipe-deck-card:not(.is-top) {
+  pointer-events: none;
+}
+
+/* Compact square thumbnail — keeps full emblem/image visible without overwhelming height */
+.swipe-deck-media {
+  width: 88px;
+  height: 88px;
+  border-radius: calc(var(--r-md) - 4px);
+  border: 1px solid var(--hairline);
+  background-color: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.swipe-deck-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.swipe-deck-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.swipe-deck-title-link {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  transition: color var(--dur-color) var(--ease-out-expo);
+}
+
+.swipe-deck-title-link:hover,
+.swipe-deck-title-link:focus-visible {
+  color: var(--accent);
+}
+
+/* Clean borderless editorial text links below title */
+.swipe-deck-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 0.875rem;
+}
+
+.swipe-deck-links a {
+  overflow-wrap: break-word;
+}
+
+/* Mobile pagination dots matching homepage hero carousel */
+.swipe-deck-dots-row {
+  margin-top: 28px;
+}
+
+/* Expanded "Show All" Wrapped Layout — equal-width cards, 3rd card centered under 1st & 2nd */
+.featured-links-integrated.is-expanded .swipe-deck-hint-text,
+.featured-links-integrated.is-expanded .swipe-deck-controls,
+.featured-links-integrated.is-expanded .swipe-deck-dots-row {
+  display: none !important;
+}
+
+.featured-links-integrated.is-expanded .swipe-deck-meta-bar {
+  align-items: flex-start;
+}
+
+.featured-links-integrated.is-expanded .swipe-deck-stage {
+  padding: 4px 0 8px;
+  align-items: stretch;
+}
+
+.featured-links-integrated.is-expanded .swipe-deck {
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.featured-links-integrated.is-expanded .swipe-deck-card {
+  position: relative;
+  inset: auto;
+  flex: 0 0 calc((100% - 14px) / 2);
+  width: calc((100% - 14px) / 2);
+  max-width: none;
+  transform: none;
+  opacity: 1;
+  filter: none;
+  z-index: auto;
+  pointer-events: auto;
+  cursor: default;
+}
+
+@media (max-width: 991.98px) {
+  .swipe-deck-stage {
+    align-items: center;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-meta-bar {
+    display: none !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .swipe-deck-meta-bar {
+    margin-bottom: 12px !important;
+  }
+  .swipe-deck-stage {
+    align-items: center;
+    padding: 4px 4px 8px;
+  }
+  .swipe-deck {
+    width: 100%;
+    min-height: 112px;
+  }
+  .swipe-deck-card {
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .swipe-deck-media {
+    width: 72px;
+    height: 72px;
+  }
+  /* Mobile expanded view: equal-width 2+1 side-by-side layout (3rd card centered under 1st & 2nd) */
+  .featured-links-integrated.is-expanded .swipe-deck {
+    gap: 10px;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-card {
+    flex: 0 0 calc((100% - 10px) / 2);
+    width: calc((100% - 10px) / 2);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 12px 8px;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-media {
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-body {
+    align-items: center;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-title-link {
+    font-size: 0.8125rem;
+    line-height: 1.28;
+  }
+  .featured-links-integrated.is-expanded .swipe-deck-links {
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    gap: 3px;
+  }
+}
+
+html.reduce-motion .swipe-deck-card {
+  will-change: auto;
 }

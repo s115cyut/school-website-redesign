@@ -67,6 +67,11 @@
     '焦點新聞 NEWS': 'CYUT Featured News',
     '影音專區': 'Video Archive',
     '熱門連結': 'Featured Links',
+    '左右滑動卡片循環瀏覽，或切換全部顯示。': 'Swipe cards to browse, or expand to show all.',
+    '全部顯示': 'Show All',
+    '收合堆疊': 'Collapse Deck',
+    '上一張熱門連結': 'Previous featured link',
+    '下一張熱門連結': 'Next featured link',
     '常用表單下載': 'Common Forms',
     '全校法規查詢': 'CYUT Regulations Portal',
     '全校法規查詢入口': 'CYUT Regulations Portal',
@@ -234,6 +239,16 @@
     '證明書（條列式）': 'Certificate (Itemized Format)'
   };
 
+  // Compact English labels strictly for the sticky top navbar so the brand logo is never squeezed
+  const NAV_SHORT_EN = {
+    '秘書長': 'Secretary',
+    '組織編制': 'Organization',
+    '全校法規': 'Regulations',
+    '性別平等教育委員會': 'Gender Equity',
+    '資料下載': 'Downloads',
+    '相關連結': 'Links'
+  };
+
   // Dynamic pattern translations (counts, pagination, accordion titles, ext info)
   function translateDynamic(str) {
     const trimmed = str.trim();
@@ -397,6 +412,11 @@
             node.nodeValue = orig;
             continue;
           }
+        }
+        const isTopNavLink = !!(node.parentElement && node.parentElement.closest('.site-nav .nav-link'));
+        if (isTopNavLink && NAV_SHORT_EN[trimmed]) {
+          node.nodeValue = `${leading}${NAV_SHORT_EN[trimmed]}${trailing}`;
+          continue;
         }
         const translated = translateDynamic(orig);
         node.nodeValue = translated ? `${leading}${translated}${trailing}` : orig;

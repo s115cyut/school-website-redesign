@@ -20,13 +20,13 @@ window.CYUT_SEARCH_INDEX = [
     "keywords": "廖經芳 助理副校長 秘書長 A-306.1 3011 張筱筠 3014"
   },
   {
-    "title": "廖經芳助理副校長兼秘書長-學經歷與學術專長",
+    "title": "學經歷與學術專長",
     "section": "秘書長",
     "url": "secretary-general-bio.html",
     "keywords": "學歷 經歷 學術專長 廖經芳 Michigan 工業工程"
   },
   {
-    "title": "廖經芳助理副校長兼秘書長-研究成果及著作",
+    "title": "研究成果及著作",
     "section": "秘書長",
     "url": "secretary-general-publications.html",
     "keywords": "期刊論文 研究成果 著作 廖經芳"
