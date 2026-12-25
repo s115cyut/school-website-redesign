@@ -161,6 +161,12 @@ window.CYUT_SEARCH_INDEX = [
     "keywords": "文書處理手冊 公文程式條例 橫式書寫數字 國語辭典"
   },
   {
+    "title": "動態效果",
+    "section": "網站元件",
+    "url": "motion.html",
+    "keywords": "動態效果 互動元件 彈簧 動畫 Motion Library Bootstrap 輪播 分頁 進度條 搜尋 取消動畫"
+  },
+  {
     "title": "書函稿－校內",
     "section": "文書格式",
     "url": "articles/12291.html",

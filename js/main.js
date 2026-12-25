@@ -77,10 +77,8 @@
   window.addEventListener('cyut:langchange', syncMotionToggleUI);
 
   /* ------------------------------------------------------------------------
-     0b. Language Switcher Sliding Pill (Smooth Weighted Glide, Zero Bounce)
+     0b. Language Switcher Sliding Pill (db-tab-pill Two-Spring Physics)
      ------------------------------------------------------------------------ */
-  const easeOutExpoCurve = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
-
   document.querySelectorAll('.lang-switch-group').forEach((group) => {
     let pill = group.querySelector('.lang-switch-pill');
     if (!pill) {
@@ -92,68 +90,101 @@
     const btns = [...group.querySelectorAll('.lang-switch-btn')];
     if (btns.length === 0) return;
 
-    let curX = 0;
-    let curW = 0;
+    const LA = { x: 0, v: 0, t: 0, k: 400, c: 30 };
+    const LB = { x: 0, v: 0, t: 0, k: 400, c: 30 };
+    let curIdx = Math.max(0, btns.findIndex((b) => b.classList.contains('is-active')));
     let initialized = false;
     let langRaf = null;
+    let langLast = performance.now();
 
-    const renderLangPill = (x, w) => {
-      pill.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-      pill.style.width = `${Math.max(0, w).toFixed(2)}px`;
+    const tuneLang = (s, k, c) => {
+      s.k = k;
+      s.c = isMotionReduced() ? 2 * Math.sqrt(k) : c;
     };
 
-    const syncLangPill = (animate = false) => {
-      const activeBtn = btns.find((b) => b.classList.contains('is-active')) || btns[0];
-      if (!activeBtn || activeBtn.offsetWidth <= 0) return;
+    const stepLang = (s, dt) => {
+      const a = -s.k * (s.x - s.t) - s.c * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+    };
 
-      const targetX = activeBtn.offsetLeft;
-      const targetW = activeBtn.offsetWidth;
+    const renderLangPill = () => {
+      pill.style.transform = `translate3d(${LA.x.toFixed(2)}px, 0, 0)`;
+      pill.style.width = `${Math.max(0, LB.x - LA.x).toFixed(2)}px`;
+    };
 
-      if (langRaf) {
-        window.cancelAnimationFrame(langRaf);
+    const tickLang = (now) => {
+      const dt = Math.min((now - langLast) / 1000, 1 / 30);
+      langLast = now;
+
+      if (isMotionReduced()) {
+        LA.x = LA.t; LA.v = 0;
+        LB.x = LB.t; LB.v = 0;
+        renderLangPill();
         langRaf = null;
-      }
-
-      group.classList.add('has-pill');
-
-      if (!animate || !initialized || isMotionReduced() || (Math.abs(curX - targetX) < 0.5 && Math.abs(curW - targetW) < 0.5)) {
-        curX = targetX;
-        curW = targetW;
-        initialized = true;
-        renderLangPill(curX, curW);
         return;
       }
 
-      const startX = curX;
-      const startW = curW;
-      const startTime = performance.now();
-      const duration = 280;
+      const sub = 4;
+      for (let i = 0; i < sub; i++) {
+        stepLang(LA, dt / sub);
+        stepLang(LB, dt / sub);
+      }
+      renderLangPill();
 
-      const tick = (now) => {
-        if (isMotionReduced()) {
-          curX = targetX;
-          curW = targetW;
-          renderLangPill(curX, curW);
+      const settled =
+        Math.abs(LA.x - LA.t) < 0.15 && Math.abs(LA.v) < 0.5 &&
+        Math.abs(LB.x - LB.t) < 0.15 && Math.abs(LB.v) < 0.5;
+
+      if (!settled) {
+        langRaf = window.requestAnimationFrame(tickLang);
+      } else {
+        LA.x = LA.t; LA.v = 0;
+        LB.x = LB.t; LB.v = 0;
+        renderLangPill();
+        langRaf = null;
+      }
+    };
+
+    const syncLangPill = (animate = false) => {
+      const nextIdx = Math.max(0, btns.findIndex((b) => b.classList.contains('is-active')));
+      const activeBtn = btns[nextIdx] || btns[0];
+      if (!activeBtn || activeBtn.offsetWidth <= 0) return;
+
+      const targetA = activeBtn.offsetLeft;
+      const targetB = targetA + activeBtn.offsetWidth;
+      const dir = nextIdx >= curIdx ? 1 : -1;
+      curIdx = nextIdx;
+
+      group.classList.add('has-pill');
+
+      LA.t = targetA;
+      LB.t = targetB;
+
+      if (!animate || !initialized || isMotionReduced() || (Math.abs(LA.x - targetA) < 0.5 && Math.abs(LB.x - targetB) < 0.5)) {
+        if (langRaf) {
+          window.cancelAnimationFrame(langRaf);
           langRaf = null;
-          return;
         }
-        const rawT = Math.min(1, (now - startTime) / duration);
-        const e = easeOutExpoCurve(rawT);
-        curX = startX + (targetX - startX) * e;
-        curW = startW + (targetW - startW) * e;
-        renderLangPill(curX, curW);
+        LA.x = targetA; LA.v = 0;
+        LB.x = targetB; LB.v = 0;
+        initialized = true;
+        renderLangPill();
+        return;
+      }
 
-        if (rawT < 1) {
-          langRaf = window.requestAnimationFrame(tick);
-        } else {
-          curX = targetX;
-          curW = targetW;
-          renderLangPill(curX, curW);
-          langRaf = null;
-        }
-      };
+      if (dir > 0) {
+        tuneLang(LB, 620, 40);
+        tuneLang(LA, 170, 19);
+      } else {
+        tuneLang(LA, 620, 40);
+        tuneLang(LB, 170, 19);
+      }
 
-      langRaf = window.requestAnimationFrame(tick);
+      langLast = performance.now();
+      if (!langRaf) {
+        langRaf = window.requestAnimationFrame(tickLang);
+      }
     };
 
     window.addEventListener('cyut:langchange', () => syncLangPill(true));
@@ -356,7 +387,9 @@
   const syncScrollUI = () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     if (header) {
-      header.classList.toggle('is-shrunk', scrollTop > 36);
+      // Hysteresis band (48px shrink / 12px expand) prevents sticky header height-change oscillation
+      if (scrollTop > 48) header.classList.add('is-shrunk');
+      else if (scrollTop < 12) header.classList.remove('is-shrunk');
     }
     if (bttBtn) {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -382,10 +415,40 @@
     syncScrollUI();
   }
 
+  let bttScrollRaf = null;
+  const cancelBttScroll = () => {
+    if (bttScrollRaf) {
+      window.cancelAnimationFrame(bttScrollRaf);
+      bttScrollRaf = null;
+    }
+  };
+  const smoothScrollWindowToTop = () => {
+    cancelBttScroll();
+    const startY = window.scrollY || document.documentElement.scrollTop;
+    if (startY <= 0) return;
+    if (isMotionReduced()) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const duration = Math.min(620, Math.max(360, startY * 0.24));
+    const startTs = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo(0, Math.round(startY * (1 - eased)));
+      if (t < 1) {
+        bttScrollRaf = window.requestAnimationFrame(step);
+      } else {
+        bttScrollRaf = null;
+      }
+    };
+    bttScrollRaf = window.requestAnimationFrame(step);
+  };
+  window.addEventListener('wheel', cancelBttScroll, { passive: true });
+  window.addEventListener('touchstart', cancelBttScroll, { passive: true });
+
   if (bttBtn) {
-    bttBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: isMotionReduced() ? 'auto' : 'smooth' });
-    });
+    bttBtn.addEventListener('click', smoothScrollWindowToTop);
   }
 
   /* ------------------------------------------------------------------------
@@ -536,6 +599,14 @@
       window.addEventListener('resize', () => {
         if (document.body.contains(container)) selectTab(cur, true);
       });
+      window.addEventListener('cyut:langchange', () => {
+        window.requestAnimationFrame(() => {
+          if (document.body.contains(container)) selectTab(cur, true);
+        });
+      });
+      container._selectTab = (idx, snap = false) => selectTab(idx, snap);
+      container._getTabCount = () => tabs.length;
+      container._getCurTab = () => cur;
       selectTab(cur, true);
     });
   };
@@ -1001,6 +1072,84 @@
     bindSidebarLinks(sbLinks);
     bindSidebarLinks(mobileSidebarLinks);
 
+    // Same-page hash anchor links (e.g. motion.html category directory): glide pill on click & scroll
+    const anchorLinks = sbLinks.filter((l) => (l.getAttribute('href') || '').startsWith('#'));
+    if (anchorLinks.length > 0) {
+      const setActiveAnchor = (hash, animate = true) => {
+        const targetDesktop = anchorLinks.find((l) => l.getAttribute('href') === hash) || null;
+        if (targetDesktop && targetDesktop !== sbActive) {
+          anchorLinks.forEach((l) => {
+            const isAct = l === targetDesktop;
+            l.classList.toggle('active', isAct);
+            if (isAct) l.setAttribute('aria-current', 'page');
+            else l.removeAttribute('aria-current');
+          });
+          sbActive = targetDesktop;
+          movePillTo(targetDesktop, animate);
+        }
+        mobileSidebarLinks.forEach((l) => {
+          const isAct = l.getAttribute('href') === hash;
+          l.classList.toggle('active', isAct);
+          if (isAct) l.setAttribute('aria-current', 'page');
+          else l.removeAttribute('aria-current');
+        });
+      };
+
+      const bindAnchorClicks = (links) => {
+        links.forEach((link) => {
+          const hash = link.getAttribute('href') || '';
+          if (!hash.startsWith('#')) return;
+          link.addEventListener('click', (e) => {
+            const targetSection = document.querySelector(hash);
+            if (!targetSection) return;
+            e.preventDefault();
+            setActiveAnchor(hash, true);
+            targetSection.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'start' });
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, '', hash);
+            }
+            const mobileCollapse = document.getElementById('mobileSectionCollapse');
+            if (mobileCollapse && mobileCollapse.classList.contains('show') && window.bootstrap) {
+              const inst = window.bootstrap.Collapse.getInstance(mobileCollapse);
+              if (inst) inst.hide();
+            }
+          });
+        });
+      };
+
+      bindAnchorClicks(anchorLinks);
+      bindAnchorClicks(mobileSidebarLinks);
+
+      const anchorSections = anchorLinks
+        .map((l) => ({ hash: l.getAttribute('href'), el: document.querySelector(l.getAttribute('href')) }))
+        .filter((item) => item.el);
+
+      let anchorScrollRaf = false;
+      const syncAnchorOnScroll = () => {
+        anchorScrollRaf = false;
+        if (anchorSections.length === 0) return;
+        const offset = 150;
+        let currentHash = anchorSections[0].hash;
+        for (const item of anchorSections) {
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentHash = item.hash;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          currentHash = anchorSections[anchorSections.length - 1].hash;
+        }
+        setActiveAnchor(currentHash, true);
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!anchorScrollRaf) {
+          anchorScrollRaf = true;
+          window.requestAnimationFrame(syncAnchorOnScroll);
+        }
+      }, { passive: true });
+    }
+
     // Also allow header dropdown items & in-page buttons pointing to a sibling in the same sidebar group to glide seamlessly
     const siblingPaths = new Set(sbLinks.filter(isSameSectionInternalLink).map((l) => normalizePath(l.href)));
     document.addEventListener('click', (e) => {
@@ -1252,12 +1401,12 @@
         : clampNum(1 - visualO * 1.85, 0, 1);
       heroPager.style.setProperty('--caption-vis', captionVis.toFixed(3));
 
-      // Anchor dots row smoothly below live transformed bottom edge using monotonic gap interpolation (zero jitter)
+      // Anchor dots row smoothly below live transformed bottom edge on BOTH X & Y axes (zero horizontal lag on 2-col layouts)
       if (dotsRow && zoomedViewH > 0) {
         const liveBottom = zoomedCenterY + ty + (zoomedViewH * sc) / 2;
         const gap = origGap + (zoomedGap - origGap) * o;
         const dotsDy = (liveBottom + gap) - zoomedDotsTop;
-        dotsRow.style.transform = `translate3d(0, ${dotsDy.toFixed(2)}px, 0)`;
+        dotsRow.style.transform = `translate3d(${tx.toFixed(2)}px, ${dotsDy.toFixed(2)}px, 0)`;
       }
     };
 
@@ -1979,6 +2128,7 @@
       flying: false
     }));
 
+    const isMotionGalleryDeck = !!deck.closest('[data-motion-card="swipe-deck"]');
     let order = [...cards];
     let isExpanded = false;
     let isTransitioning = false;
@@ -1986,6 +2136,7 @@
     let hintTimeout = null;
     let hintReturnTimeout = null;
     let lastTs = performance.now();
+    let deckRafId = null;
     const timers = [];
 
     const syncDeckHeight = () => {
@@ -2024,7 +2175,7 @@
 
     const schedulePeekHint = (delayMs = 5000) => {
       clearHintTimers();
-      if (isExpanded || !isInView || isMotionReduced()) return;
+      if (isMotionGalleryDeck || isExpanded || !isInView || isMotionReduced()) return;
       hintTimeout = window.setTimeout(() => {
         hintTimeout = null;
         if (isExpanded || !isInView || isMotionReduced() || drag) {
@@ -2038,11 +2189,13 @@
         }
         tune(top.x, 220, 20);
         top.x.t = -48;
+        wakeDeck();
         hintReturnTimeout = window.setTimeout(() => {
           hintReturnTimeout = null;
           if (!drag && !top.flying && !isExpanded) {
             tune(top.x, ...T.back);
             top.x.t = 0;
+            wakeDeck();
           }
           schedulePeekHint(5000);
         }, 360);
@@ -2115,7 +2268,21 @@
       });
     };
 
+    const isDeckSettled = () => {
+      if (drag || timers.length > 0 || isExpanded || isTransitioning) return false;
+      return cards.every((c, idx) => {
+        const expectedD = order.indexOf(c);
+        return (
+          !c.flying &&
+          Math.abs(c.x.x - c.x.t) < 0.08 && Math.abs(c.x.v) < 0.4 &&
+          Math.abs(c.y.x - c.y.t) < 0.08 && Math.abs(c.y.v) < 0.4 &&
+          Math.abs(c.d.x - expectedD) < 0.004 && Math.abs(c.d.v) < 0.02
+        );
+      });
+    };
+
     const tick = (now) => {
+      deckRafId = null;
       if (!document.body.contains(deck)) return;
       const dt = Math.min((now - lastTs) / 1000, 1 / 30);
       lastTs = now;
@@ -2137,9 +2304,26 @@
             stepSpring(c.d, dt / sub);
           });
         }
+        if (isDeckSettled()) {
+          order.forEach((c, i) => {
+            c.x.x = c.x.t; c.x.v = 0;
+            c.y.x = c.y.t; c.y.v = 0;
+            c.d.x = i; c.d.t = i; c.d.v = 0;
+          });
+          render();
+          return;
+        }
         render();
       }
-      window.requestAnimationFrame(tick);
+      if (!isExpanded) {
+        deckRafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const wakeDeck = () => {
+      if (isExpanded || deckRafId) return;
+      lastTs = performance.now();
+      deckRafId = window.requestAnimationFrame(tick);
     };
 
     const goToIndex = (targetIdx) => {
@@ -2170,6 +2354,7 @@
         });
       }
       updateCounter();
+      wakeDeck();
     };
 
     const fling = (dir, vx = 0, vy = 0) => {
@@ -2212,7 +2397,9 @@
         c.x.x = c.x.t = c.x.v = 0;
         c.y.x = c.y.t = c.y.v = 0;
         c.d.x = order.length + 0.5;
+        wakeDeck();
       });
+      wakeDeck();
     };
 
     const showPrev = () => {
@@ -2239,6 +2426,7 @@
         last.d.x = 0;
       }
       updateCounter();
+      wakeDeck();
     };
 
     const toggleExpand = () => {
@@ -2398,6 +2586,7 @@
       tune(c.x, ...T.drag);
       tune(c.y, ...T.drag);
       c.el.classList.add('is-dragging');
+      wakeDeck();
     };
 
     const onMove = (e) => {
@@ -2436,6 +2625,7 @@
         tune(c.y, ...T.back);
         c.x.t = 0;
         c.y.t = 0;
+        wakeDeck();
       }
     };
 
@@ -2508,17 +2698,732 @@
     syncDeckHeight();
     updateCounter();
     render();
+    deck._autoFling = () => {
+      if (!drag && !isExpanded && !isMotionReduced()) fling(-1);
+    };
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         syncDeckHeight();
         syncDots();
       });
     }
-    lastTs = performance.now();
-    window.requestAnimationFrame(tick);
   };
 
   initFeaturedSwipeDeck();
+
+  /* ------------------------------------------------------------------------
+     8. Motion Gallery Interactive Demos (Auto-Play <-> Hover Takeover)
+     ------------------------------------------------------------------------ */
+  const initMotionShowcaseDemos = () => {
+    const galleryGrid = document.getElementById('motionGalleryGrid');
+    if (!galleryGrid) return;
+
+    // 8.0 Top Category Filter (driven by db-tab-pill)
+    const filterWrap = document.getElementById('motionFilterTabs');
+    const galleryCards = [...galleryGrid.querySelectorAll('.motion-spec-card')];
+    if (filterWrap) {
+      const filterBtns = [...filterWrap.querySelectorAll('[data-filter-cat]')];
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-filter-cat') || 'all';
+          galleryCards.forEach((card) => {
+            const match = cat === 'all' || card.getAttribute('data-category') === cat;
+            card.hidden = !match;
+          });
+          // Re-measure only cards that depend on offset geometry (avoid firing global window resize)
+          window.requestAnimationFrame(() => {
+            if (typeof resyncGalleryMetrics === 'function') resyncGalleryMetrics();
+          });
+        });
+      });
+    }
+
+    const galleryMetricSyncs = [];
+    const resyncGalleryMetrics = () => {
+      galleryMetricSyncs.forEach((fn) => fn());
+    };
+
+    // Shared Auto-Play Controller Factory (pauses on hover/focus/touch, resumes ~1s after leave)
+    let autoplaySeq = 0;
+    const registerAutoplay = (cardId, { step, onPause, onResume, interval = 2000 }) => {
+      const card = galleryGrid.querySelector(`[data-motion-card="${cardId}"]`);
+      if (!card) return null;
+      const staggerMs = 650 + (autoplaySeq++ % 5) * 320;
+      let hovered = false;
+      let inView = true;
+      let timerId = null;
+      let resumeDelayId = null;
+
+      const clearAll = () => {
+        if (timerId) { window.clearTimeout(timerId); timerId = null; }
+        if (resumeDelayId) { window.clearTimeout(resumeDelayId); resumeDelayId = null; }
+      };
+
+      const canPlay = () => !hovered && inView && !card.hidden && !isMotionReduced() && !document.hidden;
+
+      const scheduleNext = (ms = interval) => {
+        clearAll();
+        if (!canPlay()) return;
+        timerId = window.setTimeout(() => {
+          timerId = null;
+          if (!canPlay()) return;
+          const nextDelay = step();
+          scheduleNext(typeof nextDelay === 'number' ? nextDelay : interval);
+        }, ms);
+      };
+
+      const pauseNow = () => {
+        hovered = true;
+        clearAll();
+        if (onPause) onPause();
+      };
+
+      const scheduleResume = () => {
+        hovered = false;
+        clearAll();
+        if (!canPlay()) return;
+        resumeDelayId = window.setTimeout(() => {
+          resumeDelayId = null;
+          if (!canPlay()) return;
+          if (onResume) onResume();
+          scheduleNext(Math.min(700, interval));
+        }, 1000);
+      };
+
+      card.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') pauseNow();
+      });
+      card.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') scheduleResume();
+      });
+      card.addEventListener('pointerdown', pauseNow);
+      card.addEventListener('focusin', pauseNow);
+      card.addEventListener('focusout', () => {
+        window.setTimeout(() => {
+          if (!card.contains(document.activeElement) && !card.matches(':hover')) {
+            scheduleResume();
+          }
+        }, 0);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView && canPlay() && !timerId && !resumeDelayId) {
+              scheduleNext(900);
+            } else if (!inView) {
+              clearAll();
+              if (onPause) onPause();
+            }
+          });
+        }, { threshold: 0.25 });
+        io.observe(card);
+      }
+
+      window.addEventListener('cyut:motionchange', () => {
+        if (isMotionReduced()) {
+          clearAll();
+          if (onPause) onPause();
+        } else if (canPlay()) {
+          scheduleNext(800);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearAll();
+          if (onPause) onPause();
+        } else if (canPlay()) {
+          scheduleNext(800);
+        }
+      });
+
+      if (canPlay()) scheduleNext(staggerMs);
+      return { pauseNow, scheduleResume, isHovered: () => hovered, canPlay };
+    };
+
+    // Smooth programmatic scroll helper (cancels immediately on user takeover)
+    const createScrollDriver = (el) => {
+      let raf = null;
+      const stop = () => {
+        if (raf) { window.cancelAnimationFrame(raf); raf = null; }
+      };
+      const animateTo = (targetTop, duration = 1200, onDone) => {
+        stop();
+        const startTop = el.scrollTop;
+        const delta = targetTop - startTop;
+        if (Math.abs(delta) < 1 || isMotionReduced()) {
+          el.scrollTop = targetTop;
+          if (onDone) onDone();
+          return;
+        }
+        const startTs = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - startTs) / duration);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          el.scrollTop = startTop + delta * eased;
+          if (t < 1) {
+            raf = window.requestAnimationFrame(tick);
+          } else {
+            raf = null;
+            if (onDone) onDone();
+          }
+        };
+        raf = window.requestAnimationFrame(tick);
+      };
+      return { stop, animateTo };
+    };
+
+    // 8a. Sliding Tabs Auto-Play
+    const demoTabs = document.getElementById('demoSpringTabs');
+    if (demoTabs && typeof demoTabs._selectTab === 'function') {
+      galleryMetricSyncs.push(() => demoTabs._selectTab(demoTabs._getCurTab(), true));
+      registerAutoplay('tabs', {
+        interval: 1700,
+        step: () => {
+          const count = demoTabs._getTabCount();
+          const next = (demoTabs._getCurTab() + 1) % count;
+          demoTabs._selectTab(next, false);
+        }
+      });
+    }
+
+    // 8b. Mini Navbar Two-Edge Spring Underline
+    const demoNavWrap = document.getElementById('demoNavWrap');
+    const demoNavLine = document.getElementById('demoNavUnderline');
+    if (demoNavWrap && demoNavLine) {
+      const items = [...demoNavWrap.querySelectorAll('.demo-nav-item')];
+      let activeItem = items.find((b) => b.classList.contains('is-active')) || items[0];
+      let navIdx = items.indexOf(activeItem);
+      const DL = makeSpring(0, 400, 30);
+      const DR = makeSpring(0, 400, 30);
+      let baseW = 1;
+      let rafId = null;
+      let lastTs = performance.now();
+
+      const measureItem = (el) => {
+        const inset = 10;
+        const left = el.offsetLeft + inset;
+        const right = Math.max(left + 12, el.offsetLeft + el.offsetWidth - inset);
+        return { left, right };
+      };
+      const paintLine = () => {
+        const w = Math.max(1, DR.x - DL.x);
+        demoNavLine.style.transform = `translate3d(${DL.x.toFixed(2)}px, 0, 0) scaleX(${(w / baseW).toFixed(4)})`;
+      };
+      const tickLine = (now) => {
+        const dt = Math.min((now - lastTs) / 1000, 1 / 30);
+        lastTs = now;
+        if (isMotionReduced()) {
+          DL.x = DL.t; DL.v = 0;
+          DR.x = DR.t; DR.v = 0;
+          paintLine();
+          rafId = null;
+          return;
+        }
+        for (let i = 0; i < 4; i++) {
+          stepSpring(DL, dt / 4);
+          stepSpring(DR, dt / 4);
+        }
+        paintLine();
+        const done =
+          Math.abs(DL.x - DL.t) < 0.12 && Math.abs(DL.v) < 0.4 &&
+          Math.abs(DR.x - DR.t) < 0.12 && Math.abs(DR.v) < 0.4;
+        if (!done) rafId = window.requestAnimationFrame(tickLine);
+        else {
+          DL.x = DL.t; DL.v = 0;
+          DR.x = DR.t; DR.v = 0;
+          paintLine();
+          rafId = null;
+        }
+      };
+      const selectNavDemo = (el, animate = true) => {
+        if (!el) return;
+        const m = measureItem(el);
+        const movingRight = m.left >= DL.x;
+        if (movingRight) {
+          tuneSpring(DR, 520, 30);
+          tuneSpring(DL, 270, 26);
+        } else {
+          tuneSpring(DL, 520, 30);
+          tuneSpring(DR, 270, 26);
+        }
+        DL.t = m.left;
+        DR.t = m.right;
+        items.forEach((b, i) => {
+          const isAct = b === el;
+          if (isAct) navIdx = i;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        activeItem = el;
+        if (!animate || isMotionReduced()) {
+          if (rafId) { window.cancelAnimationFrame(rafId); rafId = null; }
+          baseW = Math.max(1, m.right - m.left);
+          demoNavLine.style.width = `${baseW.toFixed(2)}px`;
+          DL.x = m.left; DL.v = 0;
+          DR.x = m.right; DR.v = 0;
+          paintLine();
+          return;
+        }
+        lastTs = performance.now();
+        if (!rafId) rafId = window.requestAnimationFrame(tickLine);
+      };
+      items.forEach((b) => b.addEventListener('click', () => selectNavDemo(b, true)));
+      const resync = () => selectNavDemo(activeItem, false);
+      galleryMetricSyncs.push(resync);
+      window.addEventListener('resize', resync);
+      window.addEventListener('cyut:langchange', () => window.requestAnimationFrame(resync));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(resync);
+      selectNavDemo(activeItem, false);
+
+      registerAutoplay('navbar-line', {
+        interval: 1750,
+        step: () => {
+          const next = (navIdx + 1) % items.length;
+          selectNavDemo(items[next], true);
+        }
+      });
+    }
+
+    // 8c. Mini Sidebar Persistent Black Pill
+    const demoSbNav = document.getElementById('demoSidebarNav');
+    const demoSbPill = document.getElementById('demoSidebarPill');
+    if (demoSbNav && demoSbPill) {
+      const sbBtns = [...demoSbNav.querySelectorAll('.demo-sidebar-btn')];
+      let activeBtn = sbBtns.find((b) => b.classList.contains('is-active')) || sbBtns[0];
+      let sbIdx = sbBtns.indexOf(activeBtn);
+      const PY = makeSpring(0, 380, 28);
+      const PH = makeSpring(0, 380, 28);
+      let sbRaf = null;
+      let sbLast = performance.now();
+
+      const paintSb = () => {
+        demoSbPill.style.transform = `translate3d(0, ${PY.x.toFixed(2)}px, 0)`;
+        demoSbPill.style.height = `${Math.max(0, PH.x).toFixed(2)}px`;
+      };
+      const tickSb = (now) => {
+        const dt = Math.min((now - sbLast) / 1000, 1 / 30);
+        sbLast = now;
+        if (isMotionReduced()) {
+          PY.x = PY.t; PY.v = 0;
+          PH.x = PH.t; PH.v = 0;
+          paintSb();
+          sbRaf = null;
+          return;
+        }
+        for (let i = 0; i < 4; i++) {
+          stepSpring(PY, dt / 4);
+          stepSpring(PH, dt / 4);
+        }
+        paintSb();
+        const done =
+          Math.abs(PY.x - PY.t) < 0.08 && Math.abs(PY.v) < 0.35 &&
+          Math.abs(PH.x - PH.t) < 0.08 && Math.abs(PH.v) < 0.35;
+        if (!done) sbRaf = window.requestAnimationFrame(tickSb);
+        else {
+          PY.x = PY.t; PY.v = 0;
+          PH.x = PH.t; PH.v = 0;
+          paintSb();
+          sbRaf = null;
+        }
+      };
+      const moveSb = (btn, animate = true) => {
+        if (!btn) return;
+        PY.t = btn.offsetTop;
+        PH.t = btn.offsetHeight;
+        tuneSpring(PY, 380, 28);
+        tuneSpring(PH, 380, 28);
+        sbBtns.forEach((b, i) => {
+          const isAct = b === btn;
+          if (isAct) sbIdx = i;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        activeBtn = btn;
+        if (!animate || isMotionReduced()) {
+          if (sbRaf) { window.cancelAnimationFrame(sbRaf); sbRaf = null; }
+          PY.x = PY.t; PY.v = 0;
+          PH.x = PH.t; PH.v = 0;
+          paintSb();
+          return;
+        }
+        sbLast = performance.now();
+        if (!sbRaf) sbRaf = window.requestAnimationFrame(tickSb);
+      };
+      sbBtns.forEach((b) => b.addEventListener('click', () => moveSb(b, true)));
+      galleryMetricSyncs.push(() => moveSb(activeBtn, false));
+      window.addEventListener('resize', () => moveSb(activeBtn, false));
+      window.addEventListener('cyut:langchange', () => window.requestAnimationFrame(() => moveSb(activeBtn, false)));
+      moveSb(activeBtn, false);
+
+      registerAutoplay('sidebar-pill', {
+        interval: 1700,
+        step: () => {
+          const next = (sbIdx + 1) % sbBtns.length;
+          moveSb(sbBtns[next], true);
+        }
+      });
+    }
+
+    // 8d. Swipe Deck Auto-Play
+    const swipeDeckEl = document.getElementById('featuredLinksDeck');
+    if (swipeDeckEl && typeof swipeDeckEl._autoFling === 'function') {
+      registerAutoplay('swipe-deck', {
+        interval: 2500,
+        step: () => {
+          swipeDeckEl._autoFling();
+        }
+      });
+    }
+
+    // 8e. Shrinking Sticky Header (kj-117) + Auto-Scroll Loop
+    const demoHeaderVp = document.getElementById('demoHeaderViewport');
+    const demoMiniHeader = document.getElementById('demoMiniHeader');
+    if (demoHeaderVp && demoMiniHeader) {
+      const syncShrunk = () => {
+        demoMiniHeader.classList.toggle('is-shrunk', demoHeaderVp.scrollTop > 16);
+      };
+      demoHeaderVp.addEventListener('scroll', syncShrunk, { passive: true });
+      const driver = createScrollDriver(demoHeaderVp);
+      let headerDown = true;
+      registerAutoplay('shrinking-header', {
+        interval: 1900,
+        onPause: () => driver.stop(),
+        step: () => {
+          const maxScroll = Math.max(0, demoHeaderVp.scrollHeight - demoHeaderVp.clientHeight);
+          if (headerDown) {
+            driver.animateTo(Math.round(maxScroll * 0.72), 1100);
+          } else {
+            driver.animateTo(0, 950);
+          }
+          headerDown = !headerDown;
+          return 2200;
+        }
+      });
+    }
+
+    // 8f. Reading Progress Ring (kj-211) + Auto-Scroll & Pop-In Loop
+    const demoRingVp = document.getElementById('demoRingViewport');
+    const demoRingBtn = document.getElementById('demoRingBtn');
+    const demoRingArc = document.getElementById('demoRingArc');
+    if (demoRingVp && demoRingArc) {
+      const r = 25;
+      const circ = 2 * Math.PI * r;
+      demoRingArc.style.strokeDasharray = `${circ.toFixed(2)}`;
+      const syncDemoRing = () => {
+        const maxScroll = Math.max(1, demoRingVp.scrollHeight - demoRingVp.clientHeight);
+        const ratio = clampNum(demoRingVp.scrollTop / maxScroll, 0, 1);
+        demoRingArc.style.strokeDashoffset = (circ * (1 - ratio)).toFixed(2);
+        if (demoRingBtn) demoRingBtn.classList.toggle('is-visible', ratio > 0.08);
+      };
+      demoRingVp.addEventListener('scroll', syncDemoRing, { passive: true });
+      const driver = createScrollDriver(demoRingVp);
+      if (demoRingBtn) {
+        demoRingBtn.addEventListener('click', () => {
+          driver.animateTo(0, 520);
+        });
+      }
+      syncDemoRing();
+
+      let ringPhase = 0;
+      registerAutoplay('reading-ring', {
+        interval: 1500,
+        onPause: () => {
+          driver.stop();
+          if (demoRingBtn) demoRingBtn.classList.remove('is-pressed');
+        },
+        step: () => {
+          const maxScroll = Math.max(0, demoRingVp.scrollHeight - demoRingVp.clientHeight);
+          if (ringPhase === 0) {
+            driver.animateTo(maxScroll, 1500);
+            ringPhase = 1;
+            return 2200;
+          }
+          if (demoRingBtn) {
+            demoRingBtn.classList.add('is-pressed');
+            window.setTimeout(() => demoRingBtn.classList.remove('is-pressed'), 180);
+          }
+          driver.animateTo(0, 850);
+          ringPhase = 0;
+          return 1700;
+        }
+      });
+    }
+
+    // 8g. Scroll Reveal + Top Fine Progress Line + Auto-Scroll Loop
+    const demoRevealVp = document.getElementById('demoRevealViewport');
+    const demoRevealPbar = document.getElementById('demoRevealPbar');
+    if (demoRevealVp) {
+      const demoTiles = [...demoRevealVp.querySelectorAll('[data-demo-reveal]')];
+      const syncRevealBar = () => {
+        const maxScroll = Math.max(1, demoRevealVp.scrollHeight - demoRevealVp.clientHeight);
+        const ratio = clampNum(demoRevealVp.scrollTop / maxScroll, 0, 1);
+        if (demoRevealPbar) demoRevealPbar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        if (demoRevealVp.scrollTop <= 4) {
+          demoTiles.forEach((t) => t.classList.remove('is-revealed'));
+        }
+      };
+      if ('IntersectionObserver' in window) {
+        const vpObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+            } else if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom - 4) {
+              entry.target.classList.remove('is-revealed');
+            }
+          });
+        }, { root: demoRevealVp, threshold: 0.25 });
+        demoTiles.forEach((t) => vpObserver.observe(t));
+      } else {
+        demoTiles.forEach((t) => t.classList.add('is-revealed'));
+      }
+      demoRevealVp.addEventListener('scroll', syncRevealBar, { passive: true });
+
+      const driver = createScrollDriver(demoRevealVp);
+      let revealDown = true;
+      registerAutoplay('scroll-reveal', {
+        interval: 1600,
+        onPause: () => driver.stop(),
+        step: () => {
+          const maxScroll = Math.max(0, demoRevealVp.scrollHeight - demoRevealVp.clientHeight);
+          if (revealDown) {
+            driver.animateTo(maxScroll, 1600);
+            revealDown = false;
+            return 2500;
+          }
+          driver.animateTo(0, 750);
+          revealDown = true;
+          return 1500;
+        }
+      });
+    }
+
+    // 8h. Solid Loading Progress Bar + Auto-Play
+    const topProgressBtn = document.getElementById('demoTopProgressBtn');
+    const demoProgressFill = document.getElementById('demoProgressFill');
+    let progressDemoTimer = null;
+    let demoFillRaf = null;
+    if (topProgressBtn && demoProgressFill) {
+      const runSolidProgress = () => {
+        if (progressDemoTimer) window.clearTimeout(progressDemoTimer);
+        if (demoFillRaf) window.cancelAnimationFrame(demoFillRaf);
+
+        let val = 0.16;
+        let phase = 'trickle';
+        let last = performance.now();
+        let pStart = last;
+        let pStartVal = val;
+        const paintFill = (v, op) => {
+          demoProgressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, v)).toFixed(4)})`;
+          demoProgressFill.style.opacity = `${Math.max(0, Math.min(1, op)).toFixed(3)}`;
+        };
+        const tickFill = (now) => {
+          const dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+          if (phase === 'trickle') {
+            val += (0.86 - val) * (1 - Math.exp(-3.4 * dt));
+            paintFill(val, 1);
+            demoFillRaf = window.requestAnimationFrame(tickFill);
+          } else if (phase === 'complete') {
+            const t = Math.min(1, (now - pStart) / (isMotionReduced() ? 60 : 210));
+            const v = pStartVal + (1 - pStartVal) * (1 - Math.pow(1 - t, 3));
+            paintFill(v, 1);
+            if (t < 1) demoFillRaf = window.requestAnimationFrame(tickFill);
+            else {
+              phase = 'fade';
+              pStart = now;
+              demoFillRaf = window.requestAnimationFrame(tickFill);
+            }
+          } else {
+            const t = Math.min(1, Math.max(0, (now - pStart - 85) / (isMotionReduced() ? 80 : 240)));
+            paintFill(1, 1 - t);
+            if (t < 1) demoFillRaf = window.requestAnimationFrame(tickFill);
+            else {
+              paintFill(0, 0);
+              demoFillRaf = null;
+            }
+          }
+        };
+        demoFillRaf = window.requestAnimationFrame(tickFill);
+        progressDemoTimer = window.setTimeout(() => {
+          phase = 'complete';
+          pStart = performance.now();
+          pStartVal = val;
+          progressDemoTimer = null;
+        }, isMotionReduced() ? 180 : 620);
+      };
+
+      topProgressBtn.addEventListener('click', runSolidProgress);
+      registerAutoplay('loading-bar', {
+        interval: 2400,
+        step: () => {
+          runSolidProgress();
+          return 2500;
+        }
+      });
+    }
+
+    // 8i. List Hover Highlight (kj-282) + Auto-Highlight Cycle
+    const demoListCard = document.getElementById('demoListCard');
+    if (demoListCard) {
+      const listLinks = [...demoListCard.querySelectorAll('.editorial-row-link')];
+      let listIdx = -1;
+      const clearDemoHover = () => listLinks.forEach((l) => l.classList.remove('is-demo-hover'));
+      registerAutoplay('list-hover', {
+        interval: 1300,
+        onPause: clearDemoHover,
+        step: () => {
+          listIdx = (listIdx + 1) % listLinks.length;
+          listLinks.forEach((l, i) => l.classList.toggle('is-demo-hover', i === listIdx));
+        }
+      });
+    }
+
+    // 8j. Self-Contained Search Modal + Auto Open / Filter / Close Loop
+    const demoSearchFrame = document.getElementById('demoSearchFrame');
+    const demoOpenSearchBtn = document.getElementById('demoOpenSearchBtn');
+    const demoCloseSearchBtn = document.getElementById('demoCloseSearchBtn');
+    const demoSearchBackdrop = document.getElementById('demoSearchBackdrop');
+    const demoSearchInput = document.getElementById('demoSearchInput');
+    const demoSearchResults = document.getElementById('demoSearchResults');
+    if (demoSearchFrame && demoOpenSearchBtn && demoSearchBackdrop && demoSearchInput && demoSearchResults) {
+      const sampleRecords = [
+        { zh: '會議資訊日程表', en: 'Meeting Schedules', tag: '會議' },
+        { zh: '行政庶務組', en: 'Administration Affairs', tag: '組織' },
+        { zh: '文書格式下載', en: 'Document Formats', tag: '表單' },
+        { zh: '印信管理申請單', en: 'Seal Management Forms', tag: '表單' },
+        { zh: '全校法規查詢', en: 'CYUT Regulations', tag: '法規' }
+      ];
+      const renderDemoSearch = () => {
+        const q = demoSearchInput.value.trim().toLowerCase();
+        const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+        const matched = sampleRecords.filter((item) =>
+          !q || item.zh.toLowerCase().includes(q) || item.en.toLowerCase().includes(q) || item.tag.includes(q)
+        );
+        if (matched.length === 0) {
+          demoSearchResults.innerHTML = `<li class="stage-search-empty">${isEn ? 'No results' : '查無符合項目'}</li>`;
+          return;
+        }
+        demoSearchResults.innerHTML = matched
+          .map((item) => `<li><span>${isEn ? item.en : item.zh}</span><span class="stage-search-tag">${item.tag}</span></li>`)
+          .join('');
+      };
+      const setModalOpen = (open, focusInput = false) => {
+        demoSearchFrame.classList.toggle('is-modal-open', open);
+        demoSearchBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open) {
+          renderDemoSearch();
+          if (focusInput) demoSearchInput.focus();
+        }
+      };
+      demoOpenSearchBtn.addEventListener('click', () => setModalOpen(true, true));
+      if (demoCloseSearchBtn) demoCloseSearchBtn.addEventListener('click', () => setModalOpen(false));
+      demoSearchBackdrop.addEventListener('click', (e) => {
+        if (e.target === demoSearchBackdrop) setModalOpen(false);
+      });
+      demoSearchInput.addEventListener('input', renderDemoSearch);
+      window.addEventListener('cyut:langchange', () => {
+        if (demoSearchFrame.classList.contains('is-modal-open')) renderDemoSearch();
+      });
+
+      let searchStage = 0;
+      registerAutoplay('search-modal', {
+        interval: 1500,
+        step: () => {
+          const isEn = window.CYUT_I18N && window.CYUT_I18N.getLang() === 'en';
+          if (searchStage === 0) {
+            demoSearchInput.value = '';
+            setModalOpen(true, false);
+            searchStage = 1;
+            return 1200;
+          }
+          if (searchStage === 1) {
+            demoSearchInput.value = isEn ? 'Form' : '表單';
+            renderDemoSearch();
+            searchStage = 2;
+            return 1600;
+          }
+          setModalOpen(false);
+          demoSearchInput.value = '';
+          searchStage = 0;
+          return 1300;
+        }
+      });
+    }
+
+    // 8k. Self-Contained Hover Menu + Side Drawer + Auto Showcase Cycle
+    const demoDrawerFrame = document.getElementById('demoDrawerFrame');
+    const demoBrandDd = document.getElementById('demoBrandDd');
+    const demoOpenDrawerBtn = document.getElementById('demoOpenDrawerBtn');
+    const demoCloseDrawerBtn = document.getElementById('demoCloseDrawerBtn');
+    const demoDrawerBackdrop = document.getElementById('demoDrawerBackdrop');
+    const demoDrawerPanel = document.getElementById('demoDrawerPanel');
+    const demoGroup2 = document.getElementById('demoDrawerGroup2');
+    if (demoDrawerFrame && demoOpenDrawerBtn && demoDrawerPanel) {
+      const setDrawerOpen = (open) => {
+        demoDrawerFrame.classList.toggle('is-drawer-open', open);
+        demoDrawerPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (open && demoBrandDd) demoBrandDd.classList.remove('is-auto-open');
+      };
+      const toggleGroup = (group, open) => {
+        if (!group) return;
+        group.classList.toggle('is-open', open);
+        const btn = group.querySelector('.stage-drawer-group-btn');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      demoOpenDrawerBtn.addEventListener('click', () => setDrawerOpen(true));
+      if (demoCloseDrawerBtn) demoCloseDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+      if (demoDrawerBackdrop) demoDrawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+      demoDrawerPanel.querySelectorAll('.stage-drawer-group-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.closest('.stage-drawer-group');
+          if (group) toggleGroup(group, !group.classList.contains('is-open'));
+        });
+      });
+
+      let menuStep = 0;
+      registerAutoplay('menu-drawer', {
+        interval: 1400,
+        onPause: () => {
+          if (demoBrandDd) demoBrandDd.classList.remove('is-auto-open');
+        },
+        step: () => {
+          if (menuStep === 0) {
+            setDrawerOpen(false);
+            if (demoBrandDd) demoBrandDd.classList.add('is-auto-open');
+            menuStep = 1;
+            return 1400;
+          }
+          if (menuStep === 1) {
+            if (demoBrandDd) demoBrandDd.classList.remove('is-auto-open');
+            toggleGroup(demoGroup2, false);
+            setDrawerOpen(true);
+            menuStep = 2;
+            return 1100;
+          }
+          if (menuStep === 2) {
+            toggleGroup(demoGroup2, true);
+            menuStep = 3;
+            return 1400;
+          }
+          setDrawerOpen(false);
+          toggleGroup(demoGroup2, false);
+          menuStep = 0;
+          return 1200;
+        }
+      });
+    }
+
+    // 8l. Prevent no-op demo links from jumping scroll
+    document.querySelectorAll('[data-demo-noop="1"]').forEach((a) => {
+      a.addEventListener('click', (e) => e.preventDefault());
+    });
+  };
+
+  initMotionShowcaseDemos();
 
   // Keyboard shortcut "/" or Cmd/Ctrl+K opens site search when not typing in an input
   document.addEventListener('keydown', (e) => {

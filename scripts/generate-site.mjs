@@ -48,7 +48,8 @@ const ICONS = {
   expand: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
   compress: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
   chevronLeft: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
-  chevronRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`
+  chevronRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+  layers: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
 };
 
 /* ============================================================================
@@ -410,7 +411,7 @@ const OFFICIAL_DOC_LINKS = [
    Shared Chrome (Header, Mobile Offcanvas, Search Modal, Footer, Back-to-Top)
    ============================================================================ */
 function resolveHref(href, rootPrefix, external = false) {
-  if (external || /^https?:\/\/|^mailto:/i.test(href)) return href;
+  if (external || /^https?:\/\/|^mailto:|^#/i.test(href)) return href;
   return `${rootPrefix}${href}`;
 }
 
@@ -497,7 +498,6 @@ function renderLayout({
           <ul class="brand-dropdown-menu" role="menu" aria-label="快速連結">
             <li role="none"><a class="brand-dropdown-item" role="menuitem" href="http://www.cyut.edu.tw/" target="_blank" rel="noopener noreferrer"><span>回朝陽首頁</span><span class="brand-dropdown-icon">${ICONS.external}</span></a></li>
             <li role="none"><a class="brand-dropdown-item" role="menuitem" href="mailto:secret@cyut.edu.tw"><span>聯絡我們</span><span class="brand-dropdown-icon">${ICONS.mail}</span></a></li>
-            <li role="none"><a class="brand-dropdown-item brand-source-link" role="menuitem" href="${esc(sourceUrl || data.sourceBase)}" target="_blank" rel="noopener noreferrer"><span>前往原網站</span><span class="brand-dropdown-icon">${ICONS.external}</span></a></li>
           </ul>
         </div>
 
@@ -576,7 +576,11 @@ function renderLayout({
 
         <div class="col-12 col-md-6">
           <h2 class="font-serif h5 mb-3">朝陽科技大學 秘書處</h2>
-          <p class="mb-0">地點：行政大樓三樓<br>電話：(04)2332-3000 分機 3013–3018、3731–3736</p>
+          <p class="mb-2">地點：行政大樓三樓<br>電話：(04)2332-3000 分機 3013–3018、3731–3736</p>
+          <div class="footer-links-stack">
+            <a class="footer-source-link brand-source-link" href="${esc(sourceUrl || data.sourceBase)}" target="_blank" rel="noopener noreferrer"><span>前往原網站</span>${ICONS.external}</a>
+            <a class="footer-source-link${activePage === 'motion.html' ? ' is-current' : ''}" href="${rootPrefix}motion.html"${activePage === 'motion.html' ? ' aria-current="page"' : ''}><span>動態效果</span>${ICONS.layers}</a>
+          </div>
         </div>
       </div>
     </div>
@@ -2146,6 +2150,520 @@ function buildArticleDetailPages() {
 }
 
 /* ============================================================================
+   9b. MOTION & INTERACTIVE COMPONENTS GALLERY (motion.html)
+   ============================================================================ */
+function buildMotionPage() {
+  const heroDemoSlides = data.banners.slice(0, 3);
+  const heroDemoSlidesHtml = heroDemoSlides.map((b, i) => {
+    const displaySrc = b.src.replace(/\.jpg$/i, '-display.jpg');
+    const cleanAlt = b.alt.replace(/\s{2,}/g, ' ');
+    const displayCaption = b.alt.replace(/\s{2,}/g, '\n');
+    return `
+    <div class="hero-pager-slide" data-caption="${esc(displayCaption)}" data-display-src="${displaySrc}" role="tabpanel" aria-label="第 ${i + 1} 張橫幅">
+      <img class="hero-slide-img" src="${displaySrc}" alt="${esc(cleanAlt)}" width="2000" height="721" loading="eager" decoding="async" draggable="false">
+    </div>
+  `;
+  }).join('');
+  const heroDemoDotsHtml = heroDemoSlides.map((b, i) => `
+    <button type="button" class="hero-pager-dot" role="tab" data-slide-index="${i}" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="切換至第 ${i + 1} 張橫幅：${esc(b.alt)}"></button>
+  `).join('');
+
+  const renderCard = ({
+    id,
+    category,
+    title,
+    techs = [],
+    stageHtml = '',
+    stageClass = ''
+  }) => `
+    <article class="motion-spec-card" data-motion-card="${esc(id)}" data-category="${esc(category)}">
+      <div class="motion-stage${stageClass ? ` ${stageClass}` : ''}" data-motion-stage="${esc(id)}">
+        ${stageHtml}
+      </div>
+      <div class="motion-card-meta">
+        <h2 class="motion-card-title">${esc(title)}</h2>
+        <div class="motion-spec-tags" aria-label="使用技術">
+          ${techs.map(t => `<span class="motion-tech-chip font-mono-meta">${esc(t)}</span>`).join('')}
+        </div>
+      </div>
+    </article>
+  `;
+
+  const bodyContent = `
+    <section class="page-header-band">
+      <div class="container-xl">
+        <nav aria-label="目前位置">
+          <ol class="breadcrumb editorial-breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">首頁</a></li>
+            <li class="breadcrumb-item active" aria-current="page">動態效果</li>
+          </ol>
+        </nav>
+        <div class="eyebrow-label mb-1">MOTION & INTERACTIONS</div>
+        <h1 class="page-title mb-0">動態效果</h1>
+      </div>
+    </section>
+
+    <section class="py-4 py-lg-5">
+      <div class="container-xl">
+        <div class="motion-filter-bar mb-4">
+          <div class="spring-tabs-wrap" id="motionFilterTabs" data-spring-tabs="motionGalleryFilter" role="tablist" aria-label="動態效果分類篩選">
+            <span class="spring-tab-pill" aria-hidden="true"></span>
+            <button type="button" class="spring-tab-btn" role="tab" aria-selected="true" data-filter-cat="all">全部</button>
+            <button type="button" class="spring-tab-btn" role="tab" aria-selected="false" data-filter-cat="spring">彈簧動效</button>
+            <button type="button" class="spring-tab-btn" role="tab" aria-selected="false" data-filter-cat="scroll">捲動與載入</button>
+            <button type="button" class="spring-tab-btn" role="tab" aria-selected="false" data-filter-cat="menu">選單與列表</button>
+          </div>
+        </div>
+
+        <div class="motion-gallery-grid" id="motionGalleryGrid">
+          ${renderCard({
+            id: 'hero-carousel',
+            category: 'spring',
+            title: '橫幅輪播',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-hero',
+            stageHtml: `
+              <div class="hero-pager-slot motion-hero-demo" id="heroPagerSlot">
+                <div class="hero-zoom-backdrop" id="heroZoomBackdrop" aria-hidden="true"></div>
+                <div class="hero-pager-wrap" id="heroPager">
+                  <div class="hero-pager-view" id="heroPagerView" role="region" aria-roledescription="carousel" aria-label="橫幅輪播示範">
+                    <div class="hero-pager-strip" id="heroPagerStrip">
+                      ${heroDemoSlidesHtml}
+                    </div>
+                    <button type="button" class="hero-inspect-btn" id="heroInspectBtn" aria-expanded="false" aria-label="放大檢視此橫幅">
+                      <span class="hero-inspect-icon-expand">${ICONS.expand}</span>
+                      <span class="hero-inspect-icon-collapse">${ICONS.compress}</span>
+                      <span class="hero-inspect-label">檢視</span>
+                    </button>
+                  </div>
+                  <div class="hero-pager-dots-row">
+                    <div class="hero-pager-dots" id="heroPagerDots" role="tablist" aria-label="輪播頁碼">
+                      <span class="hero-pager-act" id="heroPagerAct" aria-hidden="true"></span>
+                      ${heroDemoDotsHtml}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'tabs',
+            category: 'spring',
+            title: '滑動分頁',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-center',
+            stageHtml: `
+              <div class="spring-tabs-wrap" id="demoSpringTabs" data-spring-tabs="motionDemoTabs" role="tablist" aria-label="滑動分頁示範">
+                <span class="spring-tab-pill" aria-hidden="true"></span>
+                <button type="button" class="spring-tab-btn" role="tab" aria-selected="true">總覽</button>
+                <button type="button" class="spring-tab-btn" role="tab" aria-selected="false">公告</button>
+                <button type="button" class="spring-tab-btn" role="tab" aria-selected="false">表單</button>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'navbar-line',
+            category: 'spring',
+            title: '導覽列底線',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-center',
+            stageHtml: `
+              <div class="demo-nav-stage">
+                <div class="demo-nav-wrap" id="demoNavWrap" role="tablist" aria-label="導覽列底線示範">
+                  <button type="button" class="demo-nav-item is-active" role="tab" aria-selected="true">秘書長</button>
+                  <button type="button" class="demo-nav-item" role="tab" aria-selected="false">組織編制</button>
+                  <button type="button" class="demo-nav-item" role="tab" aria-selected="false">全校法規</button>
+                  <span class="demo-nav-underline" id="demoNavUnderline" aria-hidden="true"></span>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'sidebar-pill',
+            category: 'spring',
+            title: '側欄選單',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-center',
+            stageHtml: `
+              <div class="demo-sidebar-nav demo-sidebar-solo" id="demoSidebarNav" role="tablist" aria-label="側欄選單示範">
+                <span class="demo-sidebar-pill" id="demoSidebarPill" aria-hidden="true"></span>
+                <button type="button" class="demo-sidebar-btn is-active" role="tab" aria-selected="true" data-demo-sb="0">行政庶務組</button>
+                <button type="button" class="demo-sidebar-btn" role="tab" aria-selected="false" data-demo-sb="1">文書議事組</button>
+                <button type="button" class="demo-sidebar-btn" role="tab" aria-selected="false" data-demo-sb="2">公共事務組</button>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'swipe-deck',
+            category: 'spring',
+            title: '卡片堆疊',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-center',
+            stageHtml: `
+              <div class="featured-links-integrated motion-deck-demo" id="featuredLinksSection">
+                <div class="swipe-deck-stage">
+                  <div class="swipe-deck" id="featuredLinksDeck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="卡片堆疊示範">
+                    <article class="swipe-deck-card" data-deck-index="0">
+                      <div class="swipe-deck-media">
+                        <img src="assets/images/link-cyut.jpg" alt="朝陽科技大學圖片" width="366" height="400" draggable="false">
+                      </div>
+                      <div class="swipe-deck-body">
+                        <h3 class="font-serif h6 mb-0">
+                          <a class="swipe-deck-title-link text-decoration-none" href="#featuredLinksDeck" data-demo-noop="1">朝陽科技大學</a>
+                        </h3>
+                        <ul class="swipe-deck-links list-unstyled mb-0">
+                          <li><a class="link-editorial" href="#featuredLinksDeck" data-demo-noop="1">朝陽官方FB</a></li>
+                        </ul>
+                      </div>
+                    </article>
+
+                    <article class="swipe-deck-card" data-deck-index="1">
+                      <div class="swipe-deck-media">
+                        <img src="assets/images/link-alumni.jpg" alt="朝陽校友會圖片" width="366" height="400" draggable="false">
+                      </div>
+                      <div class="swipe-deck-body">
+                        <h3 class="font-serif h6 mb-0">
+                          <a class="swipe-deck-title-link text-decoration-none" href="#featuredLinksDeck" data-demo-noop="1">朝陽校友會</a>
+                        </h3>
+                        <ul class="swipe-deck-links list-unstyled mb-0">
+                          <li><a class="link-editorial" href="#featuredLinksDeck" data-demo-noop="1">校友FB</a></li>
+                        </ul>
+                      </div>
+                    </article>
+
+                    <article class="swipe-deck-card" data-deck-index="2">
+                      <div class="swipe-deck-media">
+                        <img src="assets/images/link-moe.jpg" alt="教育部圖片" width="365" height="400" draggable="false">
+                      </div>
+                      <div class="swipe-deck-body">
+                        <h3 class="font-serif h6 mb-0">
+                          <a class="swipe-deck-title-link text-decoration-none" href="#featuredLinksDeck" data-demo-noop="1">教育部</a>
+                        </h3>
+                        <ul class="swipe-deck-links list-unstyled mb-0">
+                          <li><a class="link-editorial" href="#featuredLinksDeck" data-demo-noop="1">法令規章</a></li>
+                        </ul>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'shrinking-header',
+            category: 'scroll',
+            title: '捲動縮小頁首',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-flush',
+            stageHtml: `
+              <div class="stage-scroll" id="demoHeaderViewport" tabindex="0" aria-label="捲動縮小頁首示範">
+                <div class="stage-shd" id="demoMiniHeader">
+                  <span class="stage-shd-logo">CYUT</span>
+                  <span class="stage-shd-nav" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="stage-bento">
+                  <div class="stage-bento-hero">
+                    <span class="skel-pill w-28"></span>
+                    <span class="skel-line w-62"></span>
+                    <span class="skel-line w-44"></span>
+                  </div>
+                  <div class="stage-bento-card">
+                    <span class="skel-line w-55"></span>
+                    <span class="skel-line w-85"></span>
+                  </div>
+                  <div class="stage-bento-card">
+                    <span class="skel-line w-48"></span>
+                    <span class="skel-line w-78"></span>
+                  </div>
+                  <div class="stage-bento-card stage-bento-wide">
+                    <span class="skel-line w-40"></span>
+                    <span class="skel-line w-90"></span>
+                    <span class="skel-line w-68"></span>
+                  </div>
+                  <div class="stage-bento-card">
+                    <span class="skel-line w-60"></span>
+                    <span class="skel-line w-82"></span>
+                  </div>
+                  <div class="stage-bento-card">
+                    <span class="skel-line w-50"></span>
+                    <span class="skel-line w-74"></span>
+                  </div>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'reading-ring',
+            category: 'scroll',
+            title: '閱讀進度按鈕',
+            techs: ['HTML', 'CSS', 'SVG', 'JavaScript'],
+            stageClass: 'motion-stage-flush',
+            stageHtml: `
+              <div class="stage-scroll" id="demoRingViewport" tabindex="0" aria-label="閱讀進度按鈕示範">
+                <div class="stage-article">
+                  <div class="stage-article-kicker font-mono-meta">OFFICE OF SECRETARIAT</div>
+                  <div class="stage-article-title">閱讀進度</div>
+                  <div class="stage-article-para" aria-hidden="true">
+                    <span class="skel-line w-100"></span>
+                    <span class="skel-line w-88"></span>
+                    <span class="skel-line w-64"></span>
+                  </div>
+                  <div class="stage-article-para" aria-hidden="true">
+                    <span class="skel-line w-96"></span>
+                    <span class="skel-line w-100"></span>
+                    <span class="skel-line w-72"></span>
+                  </div>
+                  <div class="stage-article-para" aria-hidden="true">
+                    <span class="skel-line w-92"></span>
+                    <span class="skel-line w-84"></span>
+                    <span class="skel-line w-58"></span>
+                  </div>
+                  <div class="stage-article-para" aria-hidden="true">
+                    <span class="skel-line w-100"></span>
+                    <span class="skel-line w-78"></span>
+                    <span class="skel-line w-52"></span>
+                  </div>
+                  <div class="stage-article-para" aria-hidden="true">
+                    <span class="skel-line w-94"></span>
+                    <span class="skel-line w-66"></span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="stage-ring-btn" id="demoRingBtn" aria-label="返回示範頂部">
+                <svg class="stage-ring-svg" viewBox="0 0 56 56" aria-hidden="true">
+                  <circle class="stage-ring-bg" cx="28" cy="28" r="25"></circle>
+                  <circle class="stage-ring-track" cx="28" cy="28" r="25"></circle>
+                  <circle class="stage-ring-arc" id="demoRingArc" cx="28" cy="28" r="25"></circle>
+                </svg>
+                ${ICONS.arrowUp}
+              </button>
+            `
+          })}
+
+          ${renderCard({
+            id: 'scroll-reveal',
+            category: 'scroll',
+            title: '捲動淡入',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-flush',
+            stageHtml: `
+              <div class="stage-pbar" aria-hidden="true"><i id="demoRevealPbar"></i></div>
+              <div class="stage-scroll" id="demoRevealViewport" tabindex="0" aria-label="捲動淡入示範">
+                <div class="stage-reveal-stream">
+                  <div class="stage-reveal-card is-revealed">
+                    <span class="stage-reveal-num font-mono-meta">01</span>
+                    <div class="stage-reveal-lines" aria-hidden="true">
+                      <span class="skel-line w-46 skel-strong"></span>
+                      <span class="skel-line w-82"></span>
+                    </div>
+                  </div>
+                  <div class="stage-reveal-card is-revealed">
+                    <span class="stage-reveal-num font-mono-meta">02</span>
+                    <div class="stage-reveal-lines" aria-hidden="true">
+                      <span class="skel-line w-52 skel-strong"></span>
+                      <span class="skel-line w-76"></span>
+                    </div>
+                  </div>
+                  <div class="stage-reveal-card" data-demo-reveal>
+                    <span class="stage-reveal-num font-mono-meta">03</span>
+                    <div class="stage-reveal-lines" aria-hidden="true">
+                      <span class="skel-line w-44 skel-strong"></span>
+                      <span class="skel-line w-88"></span>
+                    </div>
+                  </div>
+                  <div class="stage-reveal-card" data-demo-reveal>
+                    <span class="stage-reveal-num font-mono-meta">04</span>
+                    <div class="stage-reveal-lines" aria-hidden="true">
+                      <span class="skel-line w-58 skel-strong"></span>
+                      <span class="skel-line w-72"></span>
+                    </div>
+                  </div>
+                  <div class="stage-reveal-card" data-demo-reveal>
+                    <span class="stage-reveal-num font-mono-meta">05</span>
+                    <div class="stage-reveal-lines" aria-hidden="true">
+                      <span class="skel-line w-48 skel-strong"></span>
+                      <span class="skel-line w-80"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'loading-bar',
+            category: 'scroll',
+            title: '載入進度條',
+            techs: ['HTML', 'CSS', 'JavaScript'],
+            stageClass: 'motion-stage-flush stage-flush-col',
+            stageHtml: `
+              <div class="demo-progress-track" aria-hidden="true">
+                <div class="demo-progress-fill" id="demoProgressFill"></div>
+              </div>
+              <div class="stage-load-body">
+                <div class="stage-load-skel" aria-hidden="true">
+                  <span class="skel-line w-38"></span>
+                  <span class="skel-line w-68"></span>
+                </div>
+                <button type="button" class="btn-ink btn-sm stage-load-btn" id="demoTopProgressBtn">載入</button>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'list-hover',
+            category: 'menu',
+            title: '清單滑過高亮',
+            techs: ['HTML', 'CSS'],
+            stageClass: 'motion-stage-center',
+            stageHtml: `
+              <div class="stage-list-card" id="demoListCard">
+                <ul class="editorial-list stage-editorial-list">
+                  <li class="editorial-list-item">
+                    <a class="editorial-row-link" href="#demoListCard" data-demo-noop="1">
+                      <div class="editorial-row-main">
+                        <div class="editorial-row-title">法規小組會議召開日程表</div>
+                        <div class="editorial-row-meta"><span>會議資訊</span></div>
+                      </div>
+                      <span class="editorial-row-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                  <li class="editorial-list-item">
+                    <a class="editorial-row-link" href="#demoListCard" data-demo-noop="1">
+                      <div class="editorial-row-main">
+                        <div class="editorial-row-title">文書格式常用表單下載</div>
+                        <div class="editorial-row-meta"><span class="format-chip format-chip-pdf">PDF</span></div>
+                      </div>
+                      <span class="editorial-row-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                  <li class="editorial-list-item">
+                    <a class="editorial-row-link" href="#demoListCard" data-demo-noop="1">
+                      <div class="editorial-row-main">
+                        <div class="editorial-row-title">印信管理申請相關表單</div>
+                        <div class="editorial-row-meta"><span class="format-chip">DOC</span></div>
+                      </div>
+                      <span class="editorial-row-arrow" aria-hidden="true">→</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'search-modal',
+            category: 'menu',
+            title: '即時搜尋彈窗',
+            techs: ['HTML', 'CSS', 'JavaScript', 'Bootstrap 5'],
+            stageClass: 'motion-stage-flush stage-flush-col',
+            stageHtml: `
+              <div class="stage-overlay-host" id="demoSearchFrame">
+                <div class="stage-mini-bar">
+                  <span class="stage-bar-logo">CYUT</span>
+                  <button type="button" class="stage-search-btn" id="demoOpenSearchBtn" aria-label="開啟搜尋">${ICONS.search}</button>
+                </div>
+                <div class="stage-bg-skel" aria-hidden="true">
+                  <span class="skel-pill w-28"></span>
+                  <span class="skel-line w-68"></span>
+                  <span class="skel-line w-90"></span>
+                  <span class="skel-line w-54"></span>
+                  <div class="stage-bg-cards">
+                    <span></span><span></span>
+                  </div>
+                </div>
+                <div class="stage-modal-backdrop" id="demoSearchBackdrop" aria-hidden="true">
+                  <div class="stage-modal-dialog" role="dialog" aria-label="秘書處站內搜尋示範">
+                    <div class="stage-modal-head">
+                      <span class="stage-modal-title">秘書處站內搜尋</span>
+                      <button type="button" class="stage-close-btn" id="demoCloseSearchBtn" aria-label="關閉搜尋">×</button>
+                    </div>
+                    <div class="stage-modal-body">
+                      <input type="search" class="stage-search-field" id="demoSearchInput" placeholder="輸入關鍵字">
+                      <ul class="stage-search-results" id="demoSearchResults"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+          })}
+
+          ${renderCard({
+            id: 'menu-drawer',
+            category: 'menu',
+            title: '懸停選單與抽屜',
+            techs: ['HTML', 'CSS', 'JavaScript', 'Bootstrap 5'],
+            stageClass: 'motion-stage-flush stage-flush-col',
+            stageHtml: `
+              <div class="stage-overlay-host" id="demoDrawerFrame">
+                <div class="stage-mini-bar">
+                  <div class="brand-dropdown stage-brand-dd" id="demoBrandDd">
+                    <button type="button" class="stage-menu-trigger" id="demoMenuBtn">選單</button>
+                    <ul class="brand-dropdown-menu stage-dd-menu" role="menu" aria-label="快速連結示範">
+                      <li role="none"><a class="brand-dropdown-item" role="menuitem" href="#demoDrawerFrame" data-demo-noop="1"><span>回朝陽首頁</span><span class="brand-dropdown-icon">${ICONS.external}</span></a></li>
+                      <li role="none"><a class="brand-dropdown-item" role="menuitem" href="#demoDrawerFrame" data-demo-noop="1"><span>聯絡我們</span><span class="brand-dropdown-icon">${ICONS.mail}</span></a></li>
+                      <li role="none"><a class="brand-dropdown-item" role="menuitem" href="#demoDrawerFrame" data-demo-noop="1"><span>動態效果</span><span class="brand-dropdown-icon">${ICONS.layers}</span></a></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="stage-icon-btn" id="demoOpenDrawerBtn" aria-label="開啟側邊抽屜">${ICONS.menu}</button>
+                </div>
+                <div class="stage-bg-skel" aria-hidden="true">
+                  <span class="skel-pill w-28"></span>
+                  <span class="skel-line w-62"></span>
+                  <span class="skel-line w-86"></span>
+                  <span class="skel-line w-48"></span>
+                  <div class="stage-bg-cards">
+                    <span></span><span></span>
+                  </div>
+                </div>
+                <div class="stage-drawer-backdrop" id="demoDrawerBackdrop" aria-hidden="true"></div>
+                <aside class="stage-drawer-panel" id="demoDrawerPanel" aria-label="側邊抽屜示範" aria-hidden="true">
+                  <div class="stage-drawer-head">
+                    <span class="stage-drawer-title">導覽選單</span>
+                    <button type="button" class="stage-close-btn" id="demoCloseDrawerBtn" aria-label="關閉抽屜">×</button>
+                  </div>
+                  <div class="stage-drawer-body">
+                    <div class="stage-drawer-group is-open" id="demoDrawerGroup1">
+                      <button type="button" class="stage-drawer-group-btn" aria-expanded="true"><span>組織編制</span><span class="stage-drawer-chev">▾</span></button>
+                      <ul class="stage-drawer-sub">
+                        <li><a href="#demoDrawerFrame" data-demo-noop="1">行政庶務組</a></li>
+                        <li><a href="#demoDrawerFrame" data-demo-noop="1">文書議事組</a></li>
+                        <li><a href="#demoDrawerFrame" data-demo-noop="1">公共事務組</a></li>
+                      </ul>
+                    </div>
+                    <div class="stage-drawer-group" id="demoDrawerGroup2">
+                      <button type="button" class="stage-drawer-group-btn" aria-expanded="false"><span>資料下載</span><span class="stage-drawer-chev">▾</span></button>
+                      <ul class="stage-drawer-sub">
+                        <li><a href="#demoDrawerFrame" data-demo-noop="1">文書格式</a></li>
+                        <li><a href="#demoDrawerFrame" data-demo-noop="1">印信管理相關表單</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            `
+          })}
+        </div>
+      </div>
+    </section>
+  `;
+
+  fs.writeFileSync(path.join(ROOT, 'motion.html'), renderLayout({
+    pageTitle: '動態效果',
+    activeNav: '',
+    activePage: 'motion.html',
+    sourceUrl: data.sourceBase,
+    bodyContent
+  }), 'utf8');
+}
+
+/* ============================================================================
    10. CLIENT-SIDE SEARCH INDEX (js/search-index.js)
    ============================================================================ */
 function buildSearchIndex() {
@@ -2175,7 +2693,8 @@ function buildSearchIndex() {
     { title: '會議提案相關表單（4 項）', section: '資料下載', url: 'downloads-proposal.html', keywords: '行政會議 校務會議 法規小組 提案表 法規格式 對照表' },
     { title: '電子看板播放申請表', section: '資料下載', url: data.standaloneFiles.ledBoardFormDoc.local, badge: 'DOC', keywords: '電子看板 播放 申請表' },
     { title: '相關連結', section: '相關連結', url: 'links.html', keywords: '公文相關 全國法規資料庫 檔案管理局 台中市政府 紀念品申請系統' },
-    { title: '公文相關', section: '相關連結', url: 'links-official-doc.html', keywords: '文書處理手冊 公文程式條例 橫式書寫數字 國語辭典' }
+    { title: '公文相關', section: '相關連結', url: 'links-official-doc.html', keywords: '文書處理手冊 公文程式條例 橫式書寫數字 國語辭典' },
+    { title: '動態效果', section: '網站元件', url: 'motion.html', keywords: '動態效果 互動元件 彈簧 動畫 Motion Library Bootstrap 輪播 分頁 進度條 搜尋 取消動畫' }
   ];
 
   // Add all 35 detail articles & forms
@@ -2222,6 +2741,7 @@ buildGenderEquityPages();
 buildDownloadPages();
 buildLinksPages();
 buildArticleDetailPages();
+buildMotionPage();
 const indexCount = buildSearchIndex();
 
 const topHtml = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).length;

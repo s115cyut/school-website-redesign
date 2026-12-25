@@ -236,7 +236,37 @@
     '獎狀': 'Certificate of Merit',
     '感謝狀': 'Certificate of Appreciation',
     '證明書（敘述式）': 'Certificate (Narrative Format)',
-    '證明書（條列式）': 'Certificate (Itemized Format)'
+    '證明書（條列式）': 'Certificate (Itemized Format)',
+
+    // Motion & Interactive Components Showcase (motion.html)
+    '動態效果': 'Motion & Interactions',
+    '網站元件': 'Site Components',
+    '全部': 'All',
+    '彈簧動效': 'Spring Motion',
+    '捲動與載入': 'Scroll & Loading',
+    '選單與列表': 'Menus & Lists',
+    '橫幅輪播': 'Banner Carousel',
+    '滑動分頁': 'Sliding Tabs',
+    '導覽列底線': 'Navbar Underline',
+    '側欄選單': 'Sidebar Menu',
+    '卡片堆疊': 'Swipe Deck',
+    '捲動縮小頁首': 'Shrinking Header',
+    '閱讀進度按鈕': 'Reading Progress Ring',
+    '載入進度條': 'Loading Progress Bar',
+    '捲動淡入': 'Scroll Reveal',
+    '清單滑過高亮': 'List Hover Highlight',
+    '即時搜尋彈窗': 'Live Search Modal',
+    '懸停選單與抽屜': 'Hover Menu & Drawer',
+    '表單': 'Forms',
+    '總覽': 'Overview',
+    '公告': 'News',
+    '載入': 'Load',
+    '閱讀進度': 'Reading Progress',
+    '法規小組會議召開日程表': 'Regulation Committee Meeting Schedule',
+    '文書格式常用表單下載': 'Common Document Format Forms',
+    '印信管理申請相關表單': 'Seal Management Application Forms',
+    '選單': 'Menu',
+    '導覽選單': 'Menu'
   };
 
   // Compact English labels strictly for the sticky top navbar so the brand logo is never squeezed
@@ -344,7 +374,11 @@
     'GENDER EQUITY · DOWNLOADS': '性平會 · 下載專區',
     'LINKS': '相關連結',
     'LINKS · OFFICIAL DOCUMENTS': '相關連結 · 公文相關',
-    'RELATED FORMS': '相關表單'
+    'RELATED FORMS': '相關表單',
+    'MOTION & INTERACTIONS': '動態效果',
+    'SPRING PHYSICS': '彈簧動效',
+    'SCROLL & LOADING': '捲動與載入',
+    'MENUS & LISTS': '選單與列表'
   };
 
   // Remember original text nodes once so switching back to zh-tw is 100% lossless
@@ -413,7 +447,7 @@
             continue;
           }
         }
-        const isTopNavLink = !!(node.parentElement && node.parentElement.closest('.site-nav .nav-link'));
+        const isTopNavLink = !!(node.parentElement && node.parentElement.closest('.site-nav .nav-link, .demo-nav-item'));
         if (isTopNavLink && NAV_SHORT_EN[trimmed]) {
           node.nodeValue = `${leading}${NAV_SHORT_EN[trimmed]}${trailing}`;
           continue;
